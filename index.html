@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP1 Lernplattform</title>
+<meta name="claude:search" content="Lern-App zur Vorbereitung auf die IHK-Abschlussprüfung Teil 1 (AP1) für IT-Berufe. Man lernt die Themen des Prüfungskatalogs in Lektionen mit Kontrollfragen, übt mit Aufgaben, Rechnern und Karteikarten mit verteilter Wiederholung und simuliert Prüfungen mit Timer. Ruhiges Design mit Dashboard, Fortschrittsbalken, Lernserie und Erfolgen, hell und dunkel.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/app.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#heute"><span class="logo" aria-hidden="true">AP1</span><span>Lernplattform</span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#heute" data-v="heute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Heute</span></a>
+      <a href="#lernen" data-v="lernen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-5a2 2 0 00-2 2v13a2 2 0 012-2h5z"/></svg><span>Lernen</span></a>
+      <a href="#ueben" data-v="ueben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Üben</span></a>
+      <a href="#pruefung" data-v="pruefung"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/></svg><span>Prüfung</span></a>
+      <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Plan</span></a>
+      <a href="#profil" data-v="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Profil</span></a>
+    </nav>
+    <div id="sidelang"></div>
+    <a class="save" href="#datenschutz"><span id="savestate" data-w="loading">verbinde …</span></a>
+  </aside>
+  <main id="main" tabindex="-1"><section class="band"><p>Lade Lerninhalte …</p></section></main>
+</div>
+<noscript>Diese Lern-App braucht JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
