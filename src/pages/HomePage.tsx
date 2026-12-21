@@ -1,0 +1,204 @@
+// Startseite: Countdown zur Prüfung, was heute dran ist, Fortschritt, Stärken und Schwächen
+import { Link, useNavigate } from 'react-router';
+import { Bar } from '@/components/Bar';
+import { Countdown } from '@/components/Countdown';
+import { TopicList } from '@/components/TopicList';
+import { FRAGENKOMPLEXE } from '@/content/catalog';
+import { formatDate, formatLong, formatShort, today } from '@/lib/dates';
+import { isLearnDay } from '@/lib/plan';
+import { streak, XP } from '@/lib/progress';
+import { dueItems, fkProgress, nextLesson, planFor, settingsOf, topicStats } from '@/state/selectors';
+import { buildSession, useSession, type PracticeMode } from '@/state/session';
+import { useData, useStore } from '@/state/store';
+import { useUi } from '@/state/ui';
+
+/** Übung starten und zur Übungsseite wechseln */
+export function useStartPractice() {
+  const navigate = useNavigate();
+  return (mode: PracticeMode, fk?: string, lesson?: string) => {
+    const session = buildSession(mode, fk, lesson);
+    if (!session)
+      return useStore
+        .getState()
+        .toast(mode === 'due' ? 'Gerade ist nichts fällig.' : 'Schließe zuerst eine Lektion ab.');
+    useSession.setState({ session });
+    navigate('/ueben/sitzung');
+  };
+}
+
+export function HomePage() {
+  const data = useData();
+  const startPractice = useStartPractice();
+  const settings = settingsOf(data);
+  const plan = planFor(data, settings);
+  const t = today();
+  const due = dueItems(data).length;
+  const next = nextLesson(data);
+  const week =
+    plan.weeks.find((w) => t >= w.from && t <= w.to) ??
+    (plan.weeks[0] && t < plan.weeks[0].from ? plan.weeks[0] : null);
+  const xpToday = data.xpDay[t] ?? 0;
+  const days = streak(data.days);
+  const tried = topicStats(data)
+    .filter((x) => x.value !== null)
+    .sort((a, b) => a.value! - b.value!);
+  const weak = tried.slice(0, 3);
+  const strong = tried
+    .slice(-3)
+    .reverse()
+    .filter((x) => x.value! >= 0.8);
+  const editSettings = () => useUi.getState().openDialog('settings');
+
+  return (
+    <>
+      <section className="hero">
+        <div className="count">
+          {settings.date ? (
+            <>
+              <Countdown exam={settings.date} />
+              <p className="when">
+                {formatLong(settings.date)}{' '}
+                <button type="button" className="linkbtn" onClick={editSettings}>
+                  ändern
+                </button>
+              </p>
+              <p className="sub">
+                {plan.status === 'done' ? (
+                  'Alle Themen gelernt. Jetzt wiederholen und Prüfungen simulieren.'
+                ) : settings.start > t ? (
+                  `Dein Lernstart ist am ${formatDate(settings.start)}. Bis dahin kannst du schon reinschauen.`
+                ) : (
+                  <>
+                    {isLearnDay(t, settings.days) ? (
+                      <>
+                        Heute: ca. <b>{plan.minutesPerDay} Minuten</b> lernen.
+                      </>
+                    ) : (
+                      'Heute ist laut deinem Plan ein freier Tag.'
+                    )}{' '}
+                    Fertig mit allen Themen am {formatDate(plan.finish)}.
+                    {plan.status !== 'ok' && (
+                      <>
+                        {' '}
+                        <Link className="linkbtn" to="/plan">
+                          Achtung: Zeit wird knapp, Plan ansehen
+                        </Link>
+                      </>
+                    )}
+                  </>
+                )}
+              </p>
+              {week && (
+                <div className="week">
+                  <span>
+                    Diese Woche · {formatShort(week.from)} bis {formatShort(week.to)}
+                  </span>
+                  <b>{week.text}</b>
+                  <Link className="linkbtn" to="/plan">
+                    ganzen Lernplan ansehen
+                  </Link>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="cap">Trage dein Prüfungsdatum ein. Dann berechnet die App deinen Lernplan.</div>
+              <div className="row">
+                <button type="button" className="btn" onClick={editSettings}>
+                  Prüfungsdatum eintragen
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+        <div className="todo">
+          <h2>Heute</h2>
+          {next ? (
+            <Link className="task main" to={`/lernen/${next.fk.id}/${next.lesson.id}`}>
+              <span className="k">
+                Weiterlernen · {next.fk.nr} {next.fk.title}
+              </span>
+              <b>{next.lesson.title}</b>
+              <span className="m">ca. {next.lesson.min} Minuten</span>
+            </Link>
+          ) : (
+            <div className="task">
+              <b>Alle verfügbaren Lektionen erledigt.</b>
+              <span className="m">Übe und wiederhole, bis neue Inhalte da sind.</span>
+            </div>
+          )}
+          <button type="button" className="task" disabled={!due} onClick={() => startPractice('due')}>
+            <span className="k">Wiederholen</span>
+            <b>{due ? `${due} fällig` : 'Nichts fällig'}</b>
+            <span className="m">
+              {due ? 'Kurz bevor du es vergisst' : 'Neue Wiederholungen entstehen, wenn du Lektionen abschließt'}
+            </span>
+          </button>
+          <div className="goal">
+            <div className="gl">
+              <span>Tagesziel</span>
+              <span>
+                {xpToday} / {XP.dailyGoal} XP
+              </span>
+            </div>
+            <Bar value={xpToday / XP.dailyGoal} label="Tagesziel" />
+            <div className="gl">
+              <span>Lernserie</span>
+              <span>
+                {days} {days === 1 ? 'Tag' : 'Tage'}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <h2>Fortschritt pro Fragenkomplex</h2>
+        <div className="prog">
+          {FRAGENKOMPLEXE.map((f) => {
+            const p = fkProgress(data, f.id);
+            return (
+              <Link
+                key={f.id}
+                className={`pr ${f.data ? '' : 'soon'}`}
+                to={f.data ? `/lernen/${f.id}` : '/lernen'}
+                style={{ '--h': f.hue } as React.CSSProperties}
+              >
+                <span className="nr">{f.nr}</span>
+                <span className="nm">{f.title}</span>
+                <Bar value={p} label={`Fortschritt ${f.nr} ${f.title}`} />
+                <span className="pc">
+                  {f.data ? `${Math.round(p * 100)} %` : `ab ${formatShort(plan.spans[f.id]?.from ?? t)}`}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="band two">
+        <div>
+          <h2>Schwächen</h2>
+          {weak.length ? (
+            <>
+              <TopicList topics={weak} />
+              <button type="button" className="btn sec" onClick={() => startPractice('weak')}>
+                Schwächen trainieren
+              </button>
+            </>
+          ) : (
+            <p className="muted">Sobald du Aufgaben gelöst hast, siehst du hier deine schwächsten Themen.</p>
+          )}
+        </div>
+        <div>
+          <h2>Stärken</h2>
+          {strong.length ? (
+            <TopicList topics={strong} />
+          ) : (
+            <p className="muted">Ein Thema gilt als stark ab 80 % richtig in den letzten Versuchen.</p>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,28 +1,58 @@
-# FachByte – AP1 Lernplattform
+# FachByte: AP1 Lernplattform
 
-Interaktive Lernplattform für die IHK-Abschlussprüfung Teil 1 (AP1) „Einrichten eines IT-gestützten Arbeitsplatzes“ für IT-Berufe (Fachinformatiker, AO 2020).
+Lern-App für die IHK-Abschlussprüfung Teil 1 (AP1) der Fachinformatiker (AO 2020), Teil 1 „Einrichten eines IT-gestützten Arbeitsplatzes“.
+Die Themen folgen dem Prüfungskatalog: 7 Fragenkomplexe, von den Grundlagen bis zum Prüfungsniveau.
 
-- Themen in der Reihenfolge des Prüfungskatalogs (Fragenkomplexe 01–07)
-- Lektionen mit Kontrollfragen, Zusammenfassung und „In eigenen Worten erklären“
-- Übungsaufgaben, Rechner, Karteikarten mit verteilter Wiederholung (FSRS)
-- Prüfungssimulation mit Timer und Note nach IHK-Schlüssel
-- Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit
-- Übersetzung direkt im Browser (Chrome/Edge Translator API, auf dem Gerät)
+- **Lernen:** Lektionen mit Kontrollfragen nach jedem Abschnitt, Zusammenfassung und „Erkläre es in eigenen Worten“
+- **Üben:** Aufgabenmix, Rechentrainer, Karteikarten mit verteilter Wiederholung (FSRS), Schwächen trainieren
+- **Prüfung:** Mini-Prüfungen mit Timer und Auswertung nach IHK-Notenschlüssel
+- **Plan:** persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit, passt sich dem Fortschritt an
+- **Sprache:** Übersetzung direkt im Browser (Chrome, Edge), Fachbegriffe bleiben auf Deutsch sichtbar
 
 Alle Aufgaben sind eigene Übungsaufgaben im IHK-Stil, keine Original-Prüfungsaufgaben.
 
-## Starten
+## Datenschutz und Sicherheit
 
-Reine HTML/CSS/JavaScript-App ohne Build-Schritt. Lokal mit einem einfachen Webserver starten:
+- Gespeichert wird nur der Lernstand, im Browser (oder bei Claude im privaten Bereich des eigenen Kontos). Kein Name, keine E-Mail, keine Cookies.
+- Kein Tracking, keine Werbung, keine fremden Server. Schriften liegen in der App.
+- Content-Security-Policy: Nur eigene Dateien dürfen geladen werden, Inline-Skripte sind gesperrt.
+- Gespeicherte Daten werden beim Laden geprüft; beschädigte oder veränderte Werte werden verworfen.
+
+## Technik
+
+React 19, TypeScript, Vite, Tailwind CSS, Zustand (Zustand-Verwaltung), React Router. Tests mit Vitest und Puppeteer, Barrierefreiheit mit axe.
 
 ```
-python -m http.server 8000
+src/
+  content/     Lerninhalte je Fragenkomplex (fk01.ts, fk03.ts …) und Katalog
+  lib/         reine Logik ohne Oberfläche: Datum, Lernplan, Bewertung, Wiederholung, Fortschritt
+  state/       Lernstand: Speichern, Aktionen, abgeleitete Werte, Erfolge
+  components/  wiederverwendbare Bausteine (Aufgabe, Dialoge, Balken …)
+  widgets/     interaktive Elemente in Lektionen (OSI-Modell, Rechner, Gantt, Netzplan)
+  pages/       die Seiten der App
+  i18n/        Übersetzung im Browser
+  styles/      Gestaltung (Farben, Schriften, Layout)
+e2e/           Browser-Test der kompletten App
 ```
 
-Dann `http://localhost:8000` im Browser öffnen. Für GitHub Pages: Settings → Pages → Branch `main`, Ordner `/`.
+## Befehle
 
-## Datenschutz
+```bash
+npm install          # einmalig
+npm run dev          # Entwicklung mit automatischem Neuladen
+npm test             # Logik- und Inhaltstests
+npm run build        # fertige App in dist/
+npm run test:e2e     # kompletter Browser-Test (nach build)
+npm run lint         # Code-Prüfung
+```
 
-Keine Tracker, keine Werbung, keine externen Server. Schriften sind lokal eingebunden. Der Lernfortschritt wird nur im Browser der Nutzerin oder des Nutzers gespeichert und kann im Profil gelöscht werden.
+## Neuen Fragenkomplex hinzufügen
 
-Schriften: Inter und JetBrains Mono (SIL Open Font License, siehe `fonts/`).
+1. `src/content/fkNN.ts` nach dem Muster von `fk01.ts` anlegen (Lektionen, Aufgaben, Karteikarten, Zuordnung `map`).
+2. In `src/content/catalog.ts` importieren und bei `data` eintragen.
+3. `npm test` prüft automatisch, ob alle Lösungen gültig sind und jede Aufgabe zu einer Lektion gehört.
+
+## Veröffentlichen
+
+Bei jedem Push auf `main` testet GitHub Actions die App und veröffentlicht sie auf GitHub Pages
+(einmalig in den Repository-Einstellungen unter „Pages“ als Quelle „GitHub Actions“ wählen).

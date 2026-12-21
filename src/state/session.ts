@@ -1,0 +1,77 @@
+// Übungssitzungen: Welche Aufgaben und Karten in welcher Reihenfolge geübt werden.
+import { create } from 'zustand';
+import { getFk } from '@/content/catalog';
+import { pickWeighted, shuffle } from '@/lib/random';
+import { allItems, dueItems, isLearned, scoreOf, type StudyItem } from './selectors';
+import { useStore } from './store';
+
+export type PracticeMode = 'due' | 'mix' | 'cards' | 'calc' | 'weak' | 'lesson';
+
+export interface PracticeSession {
+  title: string;
+  items: StudyItem[];
+  index: number;
+  /** beantwortet (bei vorzeitigem Beenden weniger als items.length) */
+  answered: number;
+  correct: number;
+  xp: number;
+}
+
+export const PRACTICE_TITLES: Record<PracticeMode, string> = {
+  due: 'Wiederholung',
+  mix: 'Aufgabenmix',
+  cards: 'Karteikarten',
+  calc: 'Rechentrainer',
+  weak: 'Schwächen trainieren',
+  lesson: 'Aufgaben zur Lektion',
+};
+
+/** Schwache und noch nie geübte Aufgaben kommen häufiger dran */
+const weight = (item: StudyItem) => {
+  const v = scoreOf(useStore.getState().data, item.key);
+  return v === null ? 2 : 0.4 + (1 - v) * 2.6;
+};
+
+export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): PracticeSession | null {
+  const s = useStore.getState().data;
+  const pool = allItems().filter((i) => !fk || i.fk === fk);
+  const questions = pool.filter((i) => i.kind === 'q' && isLearned(s, i));
+  let items: StudyItem[];
+  switch (mode) {
+    case 'due':
+      items = shuffle(dueItems(s).slice(0, 30));
+      break;
+    case 'cards':
+      items = pool
+        .filter((i) => i.kind === 'c' && isLearned(s, i))
+        .sort((a, b) => (s.srs[a.key]?.due ?? '0').localeCompare(s.srs[b.key]?.due ?? '0'))
+        .slice(0, 20);
+      break;
+    case 'calc':
+      items = pickWeighted(
+        questions.filter((q) => q.kind === 'q' && q.type === 'num'),
+        8,
+        weight,
+      );
+      break;
+    case 'weak':
+      items = pickWeighted(
+        questions.filter((q) => (scoreOf(s, q.key) ?? 1) < 0.8),
+        10,
+        weight,
+      );
+      break;
+    case 'lesson': {
+      const ids = (fk && lesson && getFk(fk)?.data?.map[lesson]) || [];
+      items = shuffle(pool.filter((i) => i.kind === 'q' && ids.includes(i.id))).sort((a, b) => lv(a) - lv(b));
+      break;
+    }
+    default:
+      items = pickWeighted(questions, 10, weight).sort((a, b) => lv(a) - lv(b));
+  }
+  return items.length ? { title: PRACTICE_TITLES[mode], items, index: 0, answered: 0, correct: 0, xp: 0 } : null;
+}
+
+const lv = (i: StudyItem) => (i.kind === 'q' ? i.lv : 0);
+
+export const useSession = create<{ session: PracticeSession | null }>(() => ({ session: null }));
