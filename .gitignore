@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+e2e/out
+e2e/dbg.mjs
+dist-artifact
+e2e/out-*.png
+*.tsbuildinfo

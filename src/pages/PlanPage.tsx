@@ -1,0 +1,97 @@
+// Lernplan: Einstellungen mit Live-Berechnung, Zeitplan je Fragenkomplex und Woche für Woche
+import { useEffect, useState } from 'react';
+import { Bar } from '@/components/Bar';
+import { PlanSummary, SettingsFields } from '@/components/SettingsForm';
+import { FRAGENKOMPLEXE } from '@/content/catalog';
+import { formatShort, today } from '@/lib/dates';
+import { formatHours } from '@/lib/numbers';
+import { STUDY_FACTOR } from '@/lib/plan';
+import { saveSettings } from '@/state/actions';
+import { fkProgress, openMinutes, planFor, settingsError, settingsOf } from '@/state/selectors';
+import { useData } from '@/state/store';
+
+export function PlanPage() {
+  const data = useData();
+  const [value, setValue] = useState(() => settingsOf(data));
+  const [saved, setSaved] = useState(false);
+  const error = settingsError(value);
+
+  // automatisch speichern, kurz nachdem sich etwas geändert hat
+  useEffect(() => {
+    const stored = settingsOf(data);
+    if (error || JSON.stringify(stored) === JSON.stringify(value)) return;
+    const id = setTimeout(() => {
+      saveSettings(value);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 1500);
+    }, 500);
+    return () => clearTimeout(id);
+  }, [value, error, data]);
+
+  const plan = error ? null : planFor(data, value);
+  const left = openMinutes(data);
+  const t = today();
+  return (
+    <>
+      <section className="band">
+        <h1>Dein Lernplan</h1>
+        <p className="lead">
+          Stelle ein, wann deine Prüfung ist und wie viel Zeit du hast. Der Plan rechnet sofort neu und passt sich jeden
+          Tag an deinen Fortschritt an.
+        </p>
+        <form noValidate onSubmit={(e) => e.preventDefault()}>
+          <SettingsFields value={value} onChange={setValue} />
+        </form>
+        <div aria-live="polite">
+          <PlanSummary settings={value} />
+        </div>
+        <p className="muted" aria-live="polite">
+          {saved ? 'Gespeichert.' : ''}
+        </p>
+      </section>
+      {plan && (
+        <>
+          <section className="band">
+            <h2>Fragenkomplexe</h2>
+            <div className="fkplan">
+              {FRAGENKOMPLEXE.map((f) => {
+                const span = plan.spans[f.id];
+                return (
+                  <div key={f.id} className="fkp" style={{ '--h': f.hue } as React.CSSProperties}>
+                    <span className="nr">{f.nr}</span>
+                    <span className="nm">
+                      <b>{f.title}</b>
+                      <span>
+                        {span
+                          ? `${formatShort(span.from)} bis ${formatShort(span.to)} · noch ca. ${formatHours(Math.round(left[f.id] * STUDY_FACTOR))} Std.`
+                          : 'erledigt'}
+                      </span>
+                    </span>
+                    <Bar value={fkProgress(data, f.id)} label={`Fortschritt ${f.nr} ${f.title}`} />
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+          <section className="band">
+            <h2>Woche für Woche</h2>
+            <ol className="weeks">
+              {plan.weeks.map((w) => {
+                const cur = t >= w.from && t <= w.to;
+                return (
+                  <li key={w.from} className={`${cur ? 'cur' : w.to < t ? 'past' : ''} ${w.fks.length ? '' : 'rev'}`}>
+                    <span className="wd">
+                      {formatShort(w.from)} bis {formatShort(w.to)}
+                      {cur && ' · diese Woche'}
+                    </span>
+                    <b>{w.text}</b>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        </>
+      )}
+    </>
+  );
+}
