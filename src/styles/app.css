@@ -1617,6 +1617,7 @@
     padding: 4px;
   }
   .dlg {
+    margin: auto;
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--panel);
