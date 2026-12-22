@@ -146,6 +146,8 @@ log('\n1. Erster Start: Sprache, Prüfungsdatum, Lernplan');
   const p = await newPage();
   await go(p, '/');
   check(!!(await p.$('dialog[open]')), 'Sprachfenster erscheint beim ersten Öffnen');
+  const box = await p.$eval('dialog[open]', (e) => e.getBoundingClientRect().toJSON());
+  check(Math.abs(box.x + box.width / 2 - 640) < 2 && box.y > 100, 'Fenster steht mittig auf dem Bildschirm');
   check((await p.$$eval('dialog[open] option', (o) => o.length)) >= 40, 'mindestens 40 Sprachen auswählbar');
   await p.select('dialog[open] select', 'de');
   await clickText(p, 'Weiter · Continue');
