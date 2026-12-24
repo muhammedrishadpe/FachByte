@@ -504,6 +504,49 @@ const after = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-
 check(after.xp === 0 && Object.keys(after.lessons).length === 0, 'Fortschritt vollständig gelöscht');
 await p.close();
 
+// ======================================================================= 7b. Rechnen
+log('\n7b. Rechnen: alle Rechenarten mit Anleitung und Übung');
+{
+  const p = await newPage({ state: { v: 1, exam: { date: '2027-02-24' }, lang: 'de' } });
+  await go(p, '/rechnen');
+  const items = await p.$$eval('.calc-item', (x) => x.map((a) => a.getAttribute('href')));
+  check(items.length >= 15, `Liste mit ${items.length} Rechenarten`);
+  let solved = 0;
+  for (const href of items) {
+    await go(p, href.replace(/^#/, ''));
+    const guide = await text(p, '.lsec .body');
+    const qt = await text(p, '.calc-q .qt');
+    if (guide.length < 200 || !qt) {
+      check(false, `Rechenart ${href}: Anleitung und Aufgabe vorhanden`);
+      continue;
+    }
+    await p.type('.calc-q input.num', '987654321');
+    await clickText(p, 'Prüfen', '.calc-q');
+    const first = await text(p, '.calc-q .res');
+    await p.$eval('.calc-q input.num', (e) => (e.value = ''));
+    await p.click('.calc-q input.num', { clickCount: 3 });
+    await p.type('.calc-q input.num', '987654322');
+    await clickText(p, 'Prüfen', '.calc-q');
+    const second = await text(p, '.calc-q .res');
+    const steps = (await p.$$('.calc-steps li')).length;
+    if (first.startsWith('Noch nicht richtig') && second.includes('Lösung:') && steps > 0) solved++;
+    // richtige Lösung aus der Anzeige übernehmen und an einer neuen Aufgabe nicht prüfen, nur „Neue Aufgabe“
+    await clickText(p, 'Neue Aufgabe', '.calc-q');
+    const fresh = await p.$eval('.calc-q input.num', (e) => !e.disabled && e.value === '');
+    if (!fresh) solved -= 100;
+  }
+  check(
+    solved === items.length,
+    `jede Rechenart: erst Hinweis, dann Lösung mit Lösungsweg, dann neue Aufgabe (${solved}/${items.length})`,
+  );
+  const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
+  check(
+    Object.keys(stored.answers).filter((k) => k.startsWith('calc:')).length === items.length,
+    'Ergebnisse je Rechenart gespeichert',
+  );
+  await p.close();
+}
+
 // ======================================================================= 8. Übersetzung
 log('\n8. Sprachauswahl und Übersetzung (simulierte Browser-Übersetzung)');
 {
@@ -563,6 +606,8 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     '/plan',
     '/profil',
     '/datenschutz',
+    '/rechnen',
+    '/rechnen/netzplan',
   ];
   for (const r of routes) {
     await go(m, r);

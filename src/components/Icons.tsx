@@ -9,6 +9,12 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M12 9v4l3 2M10 3h4" />
     </>
   ),
+  rechnen: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M8 7h8M8.5 12h1M12 12h1M15 12h1M8.5 16h1M12 16h1M15 16h1" />
+    </>
+  ),
   plan: (
     <>
       <rect x="4" y="5" width="16" height="15" rx="2" />
