@@ -308,6 +308,13 @@ log('\n3. Lektion: Sperre, falsche Antwort, Widgets');
 
 // ======================================================================= 4. Üben
 log('\n4. Alle Übungsarten');
+/** XP-Zahl aus dem Punktestand in der Seitenleiste */
+const badgeXp = async (pg) => Number((await text(pg, '.score-badge .sb-num')).replace(/\D/g, ''));
+for (const r of ['/', '/lernen', '/lernen/fk01/l1', '/ueben', '/pruefung', '/plan', '/profil']) {
+  await go(p, r);
+  const visible = await p.$eval('.score-badge', (e) => !!e.offsetParent).catch(() => false);
+  check(visible && (await badgeXp(p)) >= 0, `Punktestand in der Seitenleiste sichtbar: ${r}`);
+}
 async function runPractice(tile, { wrongEvery = 0 } = {}) {
   await go(p, '/ueben');
   await clickText(p, tile);
@@ -316,6 +323,7 @@ async function runPractice(tile, { wrongEvery = 0 } = {}) {
   let points = 0;
   let max = null;
   const panelPoints = async () => (await text(p, '.score-panel .sp-num')).replace(/\s+/g, '');
+  const xpBefore = await badgeXp(p);
   for (let k = 0; k < 60; k++) {
     if (await p.$('.score')) break;
     max ??= (await panelPoints()).split('/')[1];
@@ -344,6 +352,11 @@ async function runPractice(tile, { wrongEvery = 0 } = {}) {
   const score = await text(p, '.score');
   if (!score.includes(`${points} von ${max} Punkten`))
     fails.push(`${tile}: Punkte in der Auswertung falsch (${score})`);
+  const gained = Number(score.match(/\+(\d+) XP/)?.[1] ?? NaN);
+  if ((await badgeXp(p)) !== xpBefore + gained)
+    fails.push(
+      `${tile}: Punkte in der Seitenleiste nicht um ${gained} XP gestiegen (${xpBefore} → ${await badgeXp(p)})`,
+    );
   log(`  ${tile}: ${n} Aufgaben/Karten, Ergebnis ${score}`);
   return { n, score, wrongCount };
 }
@@ -525,6 +538,12 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
   const panelTop = await m.$eval('.score-panel', (e) => e.getBoundingClientRect().top);
   const stageTop = await m.$eval('.stage', (e) => e.getBoundingClientRect().top);
   check(sw <= 391 && panelTop < stageTop, 'Handy: Punktestand als Leiste über der Aufgabe, ohne seitliches Scrollen');
+  const badge = await m.$eval('.score-badge', (e) => e.getBoundingClientRect().toJSON());
+  const navTop = await m.$eval('.nav', (e) => e.getBoundingClientRect().top);
+  check(
+    badge.height > 0 && badge.bottom <= navTop + 1 && badge.bottom <= 844 && badge.right <= 391,
+    'Handy: Gesamtpunkte immer sichtbar direkt über der unteren Navigation',
+  );
   await m.screenshot({ path: 'e2e/out-mobile-exam.png' });
   await go(m, '/');
   await m.screenshot({ path: 'e2e/out-mobile.png' });

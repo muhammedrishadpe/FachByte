@@ -6,6 +6,7 @@ import { useUi } from '@/state/ui';
 import { NavIcon } from './Icons';
 import { LanguageDialog } from './LanguageDialog';
 import { LanguagePicker } from './LanguagePicker';
+import { ScoreBadge } from './ScoreBadge';
 import { SettingsDialog } from './SettingsDialog';
 import { Toasts } from './Toasts';
 
@@ -57,6 +58,7 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        <ScoreBadge />
         <div className="sidelang">
           <LanguagePicker />
         </div>
