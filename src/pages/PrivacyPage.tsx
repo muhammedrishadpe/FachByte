@@ -1,5 +1,6 @@
 // Datenschutzerklärung und Lizenzhinweise. Kurz und ehrlich: Was passiert mit welchen Daten?
 import { Link } from 'react-router';
+import { syncAvailable } from '@/sync/remote';
 
 export function PrivacyPage() {
   return (
@@ -7,8 +8,9 @@ export function PrivacyPage() {
       <section className="band legal">
         <h1>Datenschutz</h1>
         <p className="lead">
-          FachByte speichert deinen Lernstand nur auf deinem eigenen Gerät. Es gibt kein Konto, keine Cookies, kein
-          Tracking und keine Werbung.
+          FachByte speichert deinen Lernstand auf deinem eigenen Gerät
+          {syncAvailable && ' und nur auf deinen Wunsch zusätzlich verschlüsselt online'}. Es gibt kein Konto, keine
+          Cookies, kein Tracking und keine Werbung.
         </p>
 
         <h2>Verantwortlich</h2>
@@ -31,14 +33,50 @@ export function PrivacyPage() {
         <p>
           Erledigte Lektionen, Antworten, Wiederholungstermine, XP, Lerntage, Prüfungsergebnisse, Erfolge, Prüfungsdatum
           Sprache und Farbschema (hell oder dunkel) werden im <b>Speicher deines Browsers</b> (localStorage) abgelegt.
-          Das ist nötig, damit die App funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG), und wird nirgendwohin gesendet. Kein
-          Name, keine E-Mail-Adresse, keine Gerätedaten. Löschen kannst du alles jederzeit unter{' '}
+          Das ist nötig, damit die App funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG), und wird nicht gesendet
+          {syncAvailable && ', solange du den Live-Abgleich nicht einschaltest'}. Kein Name, keine E-Mail-Adresse, keine
+          Gerätedaten. Löschen kannst du alles jederzeit unter{' '}
           <Link to="/profil#datenschutz">Profil → Alles zurücksetzen</Link> oder über die Browserdaten.
         </p>
         <p>
           Nutzt du die App innerhalb von Claude (claude.ai), wird der Lernstand stattdessen im privaten Speicherbereich
           deines Claude-Kontos gespeichert. Dafür gilt die Datenschutzerklärung von Anthropic.
         </p>
+
+        {syncAvailable && (
+          <>
+            <h2>Live-Abgleich zwischen deinen Geräten (freiwillig)</h2>
+            <p>
+              Der Abgleich ist ausgeschaltet, bis du ihn unter <Link to="/profil#geraete">Profil</Link> einschaltest
+              oder ein Gerät verbindest. Dann speichert die App eine Kopie deines Lernstands in der Firebase Realtime
+              Database von Google (für Nutzer in Europa: Google Cloud EMEA Limited, Irland). Der gewählte Speicherort
+              ist Belgien (europe-west1).
+            </p>
+            <ul>
+              <li>
+                <b>Verschlüsselt:</b> Dein Gerät verschlüsselt den Lernstand vor dem Senden (AES-256-GCM). Der Schlüssel
+                entsteht aus deinem Geräte-Code und wird nie an Google oder den Betreiber gesendet. Beide können den
+                Inhalt nicht lesen.
+              </li>
+              <li>
+                <b>Was Google sieht:</b> deine IP-Adresse und Browserkennung (laut Google in der Regel wenige Tage
+                gespeichert), eine zufällige Kennung, die Zeitpunkte und die Größe der verschlüsselten Daten. Kein Name,
+                keine E-Mail-Adresse, kein Konto.
+              </li>
+              <li>
+                <b>Rechtsgrundlage:</b> Bereitstellung der von dir gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO).
+                Der Geräte-Code liegt dafür im Speicher deines Browsers (§ 25 Abs. 2 Nr. 2 TDDDG). Google handelt als
+                Auftragsverarbeiter. Ein Zugriff aus den USA lässt sich nicht völlig ausschließen; dafür gelten die
+                Datenverarbeitungsbedingungen von Firebase mit Standardvertragsklauseln.
+              </li>
+              <li>
+                <b>Speicherdauer:</b> bis du die Online-Kopie löschst (Profil → Online-Kopie löschen). Kopien, die 12
+                Monate nicht benutzt wurden, darf der Betreiber löschen. „Gerät trennen“ beendet den Abgleich nur auf
+                diesem Gerät.
+              </li>
+            </ul>
+          </>
+        )}
 
         <h2>Übertragung auf ein anderes Gerät</h2>
         <p>
@@ -58,15 +96,16 @@ export function PrivacyPage() {
         <p>
           Alle Dateien, auch die Schriften, liegen in der App selbst. Es werden keine Inhalte von fremden Servern
           geladen, keine Cookies gesetzt und keine Analyse- oder Werbedienste eingebunden. Eine Content-Security-Policy
-          verhindert technisch, dass die Seite andere Server kontaktiert.
+          verhindert technisch, dass die Seite andere Server kontaktiert
+          {syncAvailable && ' (Ausnahme: die Datenbank, wenn du den Live-Abgleich nutzt)'}.
         </p>
 
         <h2>Deine Rechte</h2>
         <p>
           Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch (Art.
-          15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Da der Betreiber
-          keine Daten über dich speichert, kannst du deinen Lernstand selbst einsehen (Profil → Meine Daten anzeigen)
-          und löschen.
+          15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Der Betreiber
+          {syncAvailable ? ' kann keine lesbaren Daten über dich einsehen' : ' speichert keine Daten über dich'}. Du
+          kannst deinen Lernstand selbst einsehen (Profil → Meine Daten anzeigen) und löschen.
         </p>
       </section>
 

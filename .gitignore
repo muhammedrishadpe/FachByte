@@ -4,5 +4,6 @@ dist
 e2e/out
 e2e/dbg.mjs
 dist-artifact
+dist-sync*
 e2e/out-*.png
 *.tsbuildinfo

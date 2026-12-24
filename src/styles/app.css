@@ -2187,6 +2187,31 @@
   }
 }
 
+/* Live-Abgleich zwischen Geräten */
+@layer components {
+  .sync {
+    margin-bottom: 22px;
+  }
+  .codeinput {
+    flex: 1 1 240px;
+    max-width: 380px;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .codeinput::placeholder {
+    color: var(--ink2);
+  }
+  .synccode {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+}
+
 /* Datenschutz und Lizenzen */
 @layer components {
   .legal h2 {

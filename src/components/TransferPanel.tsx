@@ -120,7 +120,7 @@ function Sender() {
 }
 
 /** QR-Code als SVG. Jedes dunkle Feld ist ein kleines Quadrat im Pfad. */
-function QrCode({ text }: { text: string }) {
+export function QrCode({ text, label = 'QR-Code mit deinem Lernstand' }: { text: string; label?: string }) {
   const { size, path } = useMemo(() => {
     const qr = encode(text, { ecc: 'L', border: 2 });
     let d = '';
@@ -132,7 +132,7 @@ function QrCode({ text }: { text: string }) {
     return { size: qr.size, path: d };
   }, [text]);
   return (
-    <svg className="qr" viewBox={`0 0 ${size} ${size}`} role="img" aria-label="QR-Code mit deinem Lernstand">
+    <svg className="qr" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label}>
       <rect width={size} height={size} fill="#fff" />
       <path d={path} fill="#000" shapeRendering="crispEdges" />
     </svg>

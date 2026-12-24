@@ -15,16 +15,23 @@ import { PlanPage } from './pages/PlanPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ReceivePage } from './pages/ReceivePage';
+import { ConnectPage } from './pages/ConnectPage';
 import { SessionPage } from './pages/SessionPage';
 import { settingsOf } from './state/selectors';
 import { useStore } from './state/store';
 import { useUi } from './state/ui';
+import { readLocal } from './state/persistence';
+import { resumeSync } from './sync/sync';
 
 /** Lernstand laden, dann nach Sprache und Prüfungsdatum fragen, falls noch nicht gesetzt */
 async function start() {
+  const hadState = readLocal() !== null;
   await useStore.getState().init();
+  // Fehlt der Lernstand hier, erst vom anderen Gerät holen, dann nach fehlenden Angaben fragen
+  const resumed = resumeSync(hadState);
+  if (!hadState) await resumed;
   // Beim Empfang per QR-Link erst übertragen, Sprache und Datum kommen dann vom anderen Gerät
-  if (/^#\/(s\/|empfangen)/.test(location.hash)) return;
+  if (/^#\/(s\/|empfangen|verbinden)/.test(location.hash)) return;
   const data = useStore.getState().data;
   const lang = (LANGUAGES as readonly string[]).includes(data.lang) ? data.lang : null;
   if (!lang) return useUi.getState().openDialog('language');
@@ -56,6 +63,8 @@ export default function App() {
           <Route path="datenschutz" element={<PrivacyPage />} />
           <Route path="s/:frame" element={<ReceivePage />} />
           <Route path="empfangen" element={<ReceivePage />} />
+          <Route path="verbinden" element={<ConnectPage />} />
+          <Route path="verbinden/:code" element={<ConnectPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
