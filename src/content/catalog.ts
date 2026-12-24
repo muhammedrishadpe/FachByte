@@ -1,6 +1,7 @@
 // Aufbau nach dem IHK-Prüfungskatalog AP1 (AO 2020), Teil 1 „Einrichten eines IT-gestützten Arbeitsplatzes“.
 // Ein neuer Fragenkomplex: Datei in src/content anlegen, hier importieren und bei `data` eintragen.
 import fk01 from './fk01';
+import fk02 from './fk02';
 import fk03 from './fk03';
 import type { FkContent } from './types';
 
@@ -37,6 +38,7 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     lf: 'LF 1, 2',
     hue: 330,
     estimate: 150,
+    data: fk02,
   },
   {
     id: 'fk03',

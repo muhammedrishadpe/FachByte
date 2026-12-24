@@ -56,3 +56,13 @@ for (const f of readyFks()) {
     });
   });
 }
+
+describe('Inhalte aller Fragenkomplexe', () => {
+  it('Jeder Aufgabentext kommt nur einmal vor (sonst sind Aufgaben nicht unterscheidbar)', () => {
+    const texts = readyFks().flatMap((f) => [
+      ...f.data.questions.map((q) => q.q),
+      ...f.data.lessons.flatMap((l) => l.sections.flatMap((s) => (s.check ? [s.check.q] : []))),
+    ]);
+    expect(texts.filter((t, i) => texts.indexOf(t) !== i)).toEqual([]);
+  });
+});

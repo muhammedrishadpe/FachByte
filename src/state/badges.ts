@@ -24,6 +24,12 @@ export const BADGES: Badge[] = [
     test: (s) => fkProgress(s, 'fk01') === 1,
   },
   {
+    id: 'fk02',
+    name: 'Kundenberater',
+    text: 'Alle Lektionen von Fragenkomplex 02',
+    test: (s) => fkProgress(s, 'fk02') === 1,
+  },
+  {
     id: 'fk03',
     name: 'Systemkenner',
     text: 'Alle Lektionen von Fragenkomplex 03',
