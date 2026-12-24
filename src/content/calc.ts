@@ -237,7 +237,8 @@ export const CALC: CalcKind[] = [
   {
     id: 'raid',
     title: 'RAID: nutzbare Kapazität',
-    fk: 'FK 03 / FK 06',
+    fk: 'FK 06, TK 4',
+    lesson: '/lernen/fk06/l8',
     short: 'Wie viel Platz bleibt bei RAID 0, 1, 5, 6, 10?',
     guide: `<p>Ein RAID verbindet mehrere gleich große Festplatten. Je nach Level geht Platz für Sicherheit verloren:</p>
 <table class="t"><thead><tr><th>Level</th><th>nutzbar</th><th>min. Platten</th><th>darf ausfallen</th></tr></thead><tbody>
