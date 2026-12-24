@@ -7,7 +7,7 @@ import { useSync } from '@/sync/sync';
 import { NavIcon } from './Icons';
 import { LanguageDialog } from './LanguageDialog';
 import { LanguagePicker } from './LanguagePicker';
-import { ThemeSwitch } from './ThemeSwitch';
+import { ThemeSwitch, ThemeToggle } from './ThemeSwitch';
 import { ScoreBadge } from './ScoreBadge';
 import { SettingsDialog } from './SettingsDialog';
 import { Toasts } from './Toasts';
@@ -54,6 +54,7 @@ export function Layout() {
       <a className="skip" href="#inhalt" onClick={(e) => (e.preventDefault(), main.current?.focus())}>
         Zum Inhalt springen
       </a>
+      <ThemeToggle />
       <aside className="side">
         <Link className="brand" to="/">
           <span className="logo" aria-hidden="true">
@@ -61,6 +62,7 @@ export function Layout() {
           </span>
           <span>Lernplattform</span>
         </Link>
+        <ThemeSwitch />
         <nav className="nav" aria-label="Hauptnavigation">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'}>
@@ -72,7 +74,6 @@ export function Layout() {
         <ScoreBadge />
         <div className="sidelang">
           <LanguagePicker />
-          <ThemeSwitch />
         </div>
         <Link className="save" to="/profil#datenschutz">
           <span className="savestate" data-w={where}>

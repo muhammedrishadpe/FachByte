@@ -2657,6 +2657,7 @@
     color: var(--panel);
   }
   .side .theme-switch {
+    margin: 16px 0 4px;
     border-color: rgb(255 255 255 / 0.14);
     background: rgb(255 255 255 / 0.06);
   }
@@ -2701,5 +2702,31 @@
   }
   .body svg.uml.org {
     max-width: 420px;
+  }
+}
+
+/* Handy: Farbschema-Knopf oben rechts (auf dem Laptop steht der Umschalter oben in der Seitenleiste) */
+@layer components {
+  .theme-fab {
+    display: none;
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 40;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+  }
+  @media (max-width: 900px) {
+    .theme-fab {
+      display: inline-flex;
+    }
   }
 }
