@@ -7,9 +7,9 @@ import { mergeFromBase, mergeStates, sameData } from '@/state/merge';
 import { useStore } from '@/state/store';
 import { sanitize, type LearnState } from '@/state/types';
 import { deriveKeys, hex, newCode, open, seal, type Keys } from './crypto';
-import { deleteDoc, fetchDoc, fetchRev, listen, putDoc, syncAvailable } from './remote';
+import { createDoc, deleteDoc, fetchDoc, fetchRev, listen, putDoc, syncAvailable } from './remote';
 
-export type SyncStatus = 'off' | 'busy' | 'live' | 'offline' | 'error';
+export type SyncStatus = 'off' | 'busy' | 'live' | 'offline' | 'full' | 'error';
 
 /** Was dieses Gerät sich über die Verbindung merkt */
 interface Saved {
@@ -24,6 +24,10 @@ interface Saved {
 const KEY = 'fachbyte-sync-v1';
 const COLLECT_MS = 500;
 const RETRY_MS = 30_000;
+const RETRY_FULL_MS = 15 * 60_000;
+
+/** Heute wurden schon so viele neue Speicherplätze angelegt, wie die Datenbank pro Tag erlaubt */
+class DailyLimitError extends Error {}
 
 export const useSync = create<{ status: SyncStatus; code: string }>()(() => ({ status: 'off', code: '' }));
 const setStatus = (status: SyncStatus) => useSync.setState({ status });
@@ -100,6 +104,11 @@ export function syncNow(): Promise<void> {
       if (saved) setStatus('live');
     } catch (e) {
       if (!saved) return;
+      if (e instanceof DailyLimitError) {
+        setStatus('full');
+        schedule(RETRY_FULL_MS);
+        return;
+      }
       // fetch meldet fehlende Verbindung als TypeError, Zeitüberschreitung als TimeoutError
       const offline = e instanceof TypeError || (e instanceof DOMException && e.name === 'TimeoutError');
       setStatus(offline ? 'offline' : 'error');
@@ -129,7 +138,10 @@ async function round() {
       return;
     }
     delete link.sent;
-    if (!(await push(link, k, mine))) again = true;
+    if (await push(link, k, mine)) return;
+    // Abgelehnt: Entweder war ein anderes Gerät schneller, oder die Tagesgrenze ist erreicht
+    if ((await fetchRev(k.id)) === null) throw new DailyLimitError();
+    again = true;
     return;
   }
 
@@ -164,7 +176,8 @@ async function push(link: Saved, k: Keys, state: LearnState): Promise<boolean> {
   if (saved !== link) return true;
   link.sent = { rev, state };
   persist();
-  const ok = await putDoc(k.id, { r: rev, p: link.rev, d });
+  const doc = { r: rev, p: link.rev, d };
+  const ok = await (link.rev ? putDoc(k.id, doc) : createDoc(k.id, doc));
   if (saved !== link) return true;
   if (ok) confirmSent(link);
   else {

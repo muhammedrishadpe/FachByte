@@ -11,6 +11,7 @@ const STATUS = {
   busy: 'Wird abgeglichen …',
   live: 'Eingeschaltet. Alle verbundenen Geräte sind aktuell.',
   offline: 'Keine Verbindung. Du kannst weiterlernen, der Abgleich wird automatisch nachgeholt.',
+  full: 'Für heute ist die Höchstzahl neuer Verbindungen erreicht. Dein Lernstand ist auf diesem Gerät sicher. Solange FachByte geöffnet ist, versucht die App es weiter.',
   error: 'Der Abgleich ist gerade gestört. Dein Lernstand ist auf diesem Gerät sicher, die App versucht es weiter.',
 };
 
@@ -24,7 +25,7 @@ function SyncOff() {
   const enable = async () => {
     setBusy(true);
     await enableSync();
-    useStore.getState().toast('Live-Abgleich eingeschaltet.');
+    if (useSync.getState().status === 'live') useStore.getState().toast('Live-Abgleich eingeschaltet.');
   };
   return (
     <div className="sync">

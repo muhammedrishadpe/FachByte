@@ -34,11 +34,16 @@ const listeners = new Map(); // id → offene Live-Verbindungen
 const traffic = []; // alles, was die App sendet
 let down = false;
 const HEX = /^[0-9a-f]{32}$/;
-const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,PUT,DELETE' };
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,PUT,PATCH,DELETE' };
 
-function allowed(id, next) {
+const DAY_LIMIT = 100;
+const counter = { c: 0, t: 0 };
+const day = (t) => Math.floor(t / 864e5);
+
+function allowed(id, next, counted) {
   const old = docs.get(id);
   if (!next) return true;
+  if (!old && !counted) return false;
   const fields = Object.keys(next).sort().join() === 'd,p,r,t' && HEX.test(next.r) && next.d.length <= 200_000;
   return fields && next.p === (old ? old.r : '');
 }
@@ -70,8 +75,22 @@ const db = createServer(async (req, res) => {
     }
     return;
   }
-  const [, id, field] = /^\/v\/([^/.]+)(\/r)?\.json$/.exec(url.pathname) ?? [];
   const send = (status, value) => res.writeHead(status, cors).end(status === 204 ? undefined : JSON.stringify(value));
+  // Neuer Speicherplatz: eine Anfrage schreibt Eintrag und Tageszähler zusammen
+  if (req.method === 'PATCH' && url.pathname === '/.json') {
+    const { n, ...rest } = JSON.parse(body);
+    const [path] = Object.keys(rest);
+    const newId = path?.slice(2);
+    const c = typeof n?.c === 'object' ? counter.c + 1 : n?.c;
+    const next = day(counter.t) === day(Date.now()) ? counter.c + 1 : 1;
+    const ok = Object.keys(rest).length === 1 && HEX.test(newId) && n?.id === newId && c === next && c <= DAY_LIMIT;
+    if (!ok || !allowed(newId, rest[path], true)) return send(401, { error: 'Permission denied' });
+    Object.assign(counter, { c, t: Date.now() });
+    docs.set(newId, rest[path]);
+    for (const tell of listeners.get(newId) ?? []) tell();
+    return send(204);
+  }
+  const [, id, field] = /^\/v\/([^/.]+)(\/r)?\.json$/.exec(url.pathname) ?? [];
   if (!id || !HEX.test(id)) return send(401, { error: 'Permission denied' });
   const value = () => (field ? (docs.get(id)?.r ?? null) : (docs.get(id) ?? null));
   if (stream) {
@@ -284,15 +303,61 @@ check(
   'gelöschte Kopie entsteht nicht neu',
 );
 if (EMULATOR) {
-  const bad = async (name, path, value) =>
-    check((await raw(path, { method: 'PUT', body: JSON.stringify(value) })).status === 401, `abgelehnt: ${name}`);
   const t = { '.sv': 'timestamp' };
+  const bad = async (name, path, value) => {
+    // Neue Einträge mit gültigem Zähler anlegen, damit wirklich die genannte Regel ablehnt
+    const [, slot] = /^v\/([^/]+)\.json$/.exec(path) ?? [];
+    const n = { c: { '.sv': { increment: 1 } }, t, id: slot };
+    const res = await (slot
+      ? raw('.json', { method: 'PATCH', body: JSON.stringify({ [`v/${slot}`]: value, n }) })
+      : raw(path, { method: 'PUT', body: JSON.stringify(value) }));
+    check(res.status === 401, `abgelehnt: ${name}`);
+  };
   await bad('zu große Daten', `v/${hex()}.json`, { r: hex(), p: '', d: 'x'.repeat(200_001), t });
   await bad('zusätzliche Felder', `v/${hex()}.json`, { r: hex(), p: '', d: 'x', t, name: 'y' });
   await bad('falsche Kennung', `v/kurz.json`, { r: hex(), p: '', d: 'x', t });
   await bad('erfundener Zeitpunkt', `v/${hex()}.json`, { r: hex(), p: '', d: 'x', t: 1 });
   await bad('anderer Speicherort', `anderes.json`, 'x');
   await bad('nur ein Teil geändert', `v/${id}/d.json`, 'x');
+  await bad('Zähler zurücksetzen', 'n.json', { c: 1, t, id: hex() });
+  await bad('Zähler löschen', 'n.json', null);
+  await bad('Zähler ohne Kennung', 'n.json', { c: { '.sv': { increment: 1 } }, t });
+  await bad('Zähler mit zusätzlichen Feldern', 'n.json', { c: { '.sv': { increment: 1 } }, t, id: hex(), x: 'y' });
+  check((await raw('n.json')).status === 401, 'Zähler ist nicht lesbar');
+}
+/** Angriff: Speicherplätze anlegen wie die App, aber ohne sie zu brauchen */
+const create = (ids, c = { '.sv': { increment: 1 } }) =>
+  raw('.json', {
+    method: 'PATCH',
+    body: JSON.stringify({
+      ...Object.fromEntries(ids.map((x) => [`v/${x}`, JSON.parse(doc(''))])),
+      n: { c, t: { '.sv': 'timestamp' }, id: ids[0] },
+    }),
+  });
+check((await raw(`v/${hex()}.json`, { method: 'PUT', body: doc('') })).status === 401, 'kein Anlegen ohne Zähler');
+check((await create([hex(), hex()])).status === 401, 'pro Zählerschritt nur ein Eintrag');
+let made = 0;
+while (made < 200 && (await create([hex()])).ok) made++;
+check(made === 99, `Tagesgrenze: nach ${made + 1} neuen Einträgen ist Schluss`);
+check((await create([hex()], 1)).status === 401, 'Tagesgrenze lässt sich nicht zurücksetzen');
+const xpFull = (await read(laptop)).xp;
+await learn(laptop);
+check(
+  await until(async () => {
+    const a = (await read(laptop)).xp;
+    return a > xpFull && (await read(phone)).xp === a;
+  }),
+  'Tagesgrenze erreicht: verbundene Geräte gleichen weiter ab',
+);
+{
+  const late = await device(start);
+  await go(late, '/profil');
+  await click(late, 'Live-Abgleich einschalten');
+  check(
+    await until(async () => (await body(late)).includes('Höchstzahl neuer Verbindungen')),
+    'Tagesgrenze erreicht: verständlicher Hinweis',
+  );
+  await late.close();
 }
 await laptop.setBypassCSP(true);
 for (const route of ['/profil', '/verbinden', '/datenschutz']) {

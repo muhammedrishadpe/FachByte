@@ -46,4 +46,7 @@ describe('Gespeicherte Daten prüfen', () => {
     expect(s.stats).toEqual({ calcOk: 0, reviews: 0, correct: 0, wrong: 0 });
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
+  it('ein Datum in ferner Zukunft wird verworfen, weil der Lernplan sonst endlos rechnet', () => {
+    expect(sanitize({ exam: { date: '9999-12-31', start: '0000-01-01' } }).exam).toEqual({});
+  });
 });

@@ -35,12 +35,35 @@ async function read<T>(address: string): Promise<T | null> {
 export const fetchDoc = (id: string) => read<RemoteDoc>(url(id));
 export const fetchRev = (id: string) => read<string>(url(id, '/r'));
 
-/** true = gespeichert, false = abgelehnt, weil es inzwischen eine andere Fassung gibt */
-export async function putDoc(id: string, doc: RemoteDoc): Promise<boolean> {
-  const body = JSON.stringify({ ...doc, t: { '.sv': 'timestamp' } });
+const serverTime = { '.sv': 'timestamp' };
+
+async function write(address: string, method: 'PUT' | 'PATCH', value: unknown): Promise<boolean> {
+  const body = JSON.stringify(value);
   // keepalive: wird auch dann noch gesendet, wenn die Seite gerade geschlossen wird (Browser erlauben bis 64 KB)
-  const res = await call(`${url(id)}?print=silent`, { method: 'PUT', body, keepalive: body.length < 60_000 });
+  const res = await call(`${address}?print=silent`, { method, body, keepalive: body.length < 60_000 });
   return res.ok;
+}
+
+/** Neue Fassung speichern. false = abgelehnt, weil es inzwischen eine andere Fassung gibt */
+export const putDoc = (id: string, doc: RemoteDoc) => write(url(id), 'PUT', { ...doc, t: serverTime });
+
+/**
+ * Neuen Speicherplatz anlegen. false = abgelehnt: Es gibt ihn schon, oder die Tagesgrenze ist erreicht.
+ * Die Regeln verlangen, dass dieselbe Anfrage den Tageszähler erhöht. So kann niemand die Datenbank mit Einträgen füllen.
+ */
+export async function createDoc(id: string, doc: RemoteDoc): Promise<boolean> {
+  const createWith = (count: unknown) =>
+    write(`${__SYNC_URL__}/.json`, 'PATCH', {
+      [`v/${id}`]: { ...doc, t: serverTime },
+      n: { c: count, t: serverTime, id },
+    });
+  return (
+    (await createWith({ '.sv': { increment: 1 } })) ||
+    // Der erste Eintrag des Tages beginnt wieder bei 1. Ob das der Fall ist, entscheidet die Uhr der Datenbank.
+    (await createWith(1)) ||
+    // Regeln ohne Tageszähler: gilt nur, bis die neuen Regeln in Firebase veröffentlicht sind
+    putDoc(id, doc)
+  );
 }
 
 export async function deleteDoc(id: string): Promise<void> {

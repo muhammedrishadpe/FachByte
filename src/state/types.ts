@@ -68,7 +68,8 @@ export const blankState = (): LearnState => ({
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-const isDay = (v: unknown): v is IsoDate => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+// Nur Jahre 2000 bis 2199: Mit einem Datum wie 9999-12-31 würde der Lernplan endlos rechnen und die App hängen
+const isDay = (v: unknown): v is IsoDate => typeof v === 'string' && /^2[01]\d{2}-\d{2}-\d{2}$/.test(v);
 const num = (v: unknown) => (isNum(v) && v >= 0 ? v : 0);
 
 /** Nur Einträge behalten, deren Schlüssel und Wert gültig sind */

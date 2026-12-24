@@ -38,7 +38,9 @@ Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser si
 - **Kein Konto, keine Cookies, kein Tracking, keine Werbung.** Der Lernstand bleibt im Speicher des Browsers, außer du schaltest den Live-Abgleich ein.
 - **Keine fremden Dienste:** Schriften und alle anderen Dateien liegen in der App. Eine Content-Security-Policy erlaubt nur eigene Dateien und, falls eingerichtet, die Datenbank für den Live-Abgleich.
 - **Übertragung ohne Server:** Der Lernstand geht per QR-Code oder Datei direkt von Gerät zu Gerät.
-- **Geprüfte Daten:** Beschädigte oder ungültige Werte werden beim Laden verworfen.
+- **Geprüfte Daten:** Beschädigte, ungültige oder zu große Daten werden beim Laden verworfen.
+- **Kein Einbetten:** In einem Rahmen auf fremden Seiten startet die App nicht (Schutz vor Clickjacking).
+- **Veröffentlichung:** Die GitHub-Aktionen sind auf feste Commits gepinnt, Pakete führen beim Installieren keine Skripte aus.
 - **Hosting:** Beim Aufruf über GitHub Pages verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse.
 
 Alle Einzelheiten stehen in der App unter „Datenschutz“.
@@ -50,6 +52,7 @@ Freiwillig, einschaltbar unter Profil. Ein Gerät erzeugt einen zufälligen Ger�
 - **Ende-zu-Ende verschlüsselt** (`src/sync/crypto.ts`): AES-256-GCM, Schlüssel nur auf den Geräten. In der Datenbank steht nur unlesbarer Text.
 - **Datenbank:** Firebase Realtime Database, Tarif Spark (kostenlos, ohne Zahlungsmittel), Standort Belgien. Angesprochen über REST, ohne Firebase-Bibliothek.
 - **Regeln** (`firebase/database.rules.json`): Kein Auflisten, Zugriff nur mit der 128-Bit-Kennung, Größenlimit. Speichern gelingt nur auf Basis der neuesten Fassung, so überschreibt kein Gerät ein anderes.
+- **Schutz vor Datenmüll:** Pro Tag (UTC) lassen sich höchstens 100 neue Speicherplätze anlegen. Dieselbe Anfrage muss den Tageszähler `n` erhöhen, sonst lehnen die Regeln sie ab. Bestehende Verbindungen sind davon nicht betroffen.
 - **Zusammenführen** (`mergeFromBase` in `src/state/merge.ts`): Jedes Gerät merkt sich den letzten gemeinsamen Stand und erkennt so, wer was geändert hat.
 - **Einrichten:** Datenbank in der Firebase-Konsole anlegen (Belgien, gesperrter Modus), Regeln einfügen, Adresse in `sync.config.ts` eintragen. Ohne Adresse ist die Funktion unsichtbar.
 - **Grenzen des kostenlosen Tarifs:** 100 gleichzeitig geöffnete Verbindungen, 1 GB Speicher, 10 GB Download im Monat. Sind alle Verbindungen belegt, gleicht die App alle 30 Sekunden ab.
