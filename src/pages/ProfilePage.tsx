@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { LanguagePicker } from '@/components/LanguagePicker';
+import { ThemeSwitch } from '@/components/ThemeSwitch';
 import { TopicList } from '@/components/TopicList';
 import { TransferPanel } from '@/components/TransferPanel';
 import { formatDate } from '@/lib/dates';
@@ -83,8 +84,9 @@ export function ProfilePage() {
         <TopicList topics={topicStats(data)} />
       </section>
       <section className="band">
-        <h2>Sprache</h2>
+        <h2>Sprache und Aussehen</h2>
         <LanguagePicker />
+        <ThemeSwitch />
       </section>
       <section className="band">
         <h2>Erfolge</h2>

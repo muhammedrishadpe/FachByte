@@ -6,6 +6,7 @@ import { useUi } from '@/state/ui';
 import { NavIcon } from './Icons';
 import { LanguageDialog } from './LanguageDialog';
 import { LanguagePicker } from './LanguagePicker';
+import { ThemeSwitch } from './ThemeSwitch';
 import { ScoreBadge } from './ScoreBadge';
 import { SettingsDialog } from './SettingsDialog';
 import { Toasts } from './Toasts';
@@ -62,6 +63,7 @@ export function Layout() {
         <ScoreBadge />
         <div className="sidelang">
           <LanguagePicker />
+          <ThemeSwitch />
         </div>
         <Link className="save" to="/profil#datenschutz">
           <span className="savestate" data-w={where}>

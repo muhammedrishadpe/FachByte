@@ -14,6 +14,7 @@ import { CalcDetailPage, CalcListPage } from './pages/CalcPage';
 import { PlanPage } from './pages/PlanPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
+import { ReceivePage } from './pages/ReceivePage';
 import { SessionPage } from './pages/SessionPage';
 import { settingsOf } from './state/selectors';
 import { useStore } from './state/store';
@@ -22,6 +23,8 @@ import { useUi } from './state/ui';
 /** Lernstand laden, dann nach Sprache und Prüfungsdatum fragen, falls noch nicht gesetzt */
 async function start() {
   await useStore.getState().init();
+  // Beim Empfang per QR-Link erst übertragen, Sprache und Datum kommen dann vom anderen Gerät
+  if (/^#\/(s\/|empfangen)/.test(location.hash)) return;
   const data = useStore.getState().data;
   const lang = (LANGUAGES as readonly string[]).includes(data.lang) ? data.lang : null;
   if (!lang) return useUi.getState().openDialog('language');
@@ -51,6 +54,8 @@ export default function App() {
           <Route path="plan" element={<PlanPage />} />
           <Route path="profil" element={<ProfilePage />} />
           <Route path="datenschutz" element={<PrivacyPage />} />
+          <Route path="s/:frame" element={<ReceivePage />} />
+          <Route path="empfangen" element={<ReceivePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

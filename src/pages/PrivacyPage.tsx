@@ -30,9 +30,9 @@ export function PrivacyPage() {
         <h2>Dein Lernstand</h2>
         <p>
           Erledigte Lektionen, Antworten, Wiederholungstermine, XP, Lerntage, Prüfungsergebnisse, Erfolge, Prüfungsdatum
-          und Sprache werden im <b>Speicher deines Browsers</b> (localStorage) abgelegt. Das ist nötig, damit die App
-          funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG), und wird nirgendwohin gesendet. Kein Name, keine E-Mail-Adresse, keine
-          Gerätedaten. Löschen kannst du alles jederzeit unter{' '}
+          Sprache und Farbschema (hell oder dunkel) werden im <b>Speicher deines Browsers</b> (localStorage) abgelegt.
+          Das ist nötig, damit die App funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG), und wird nirgendwohin gesendet. Kein
+          Name, keine E-Mail-Adresse, keine Gerätedaten. Löschen kannst du alles jederzeit unter{' '}
           <Link to="/profil#datenschutz">Profil → Alles zurücksetzen</Link> oder über die Browserdaten.
         </p>
         <p>
