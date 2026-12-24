@@ -24,7 +24,7 @@ React 19, TypeScript, Vite, Tailwind CSS, Zustand (Zustand-Verwaltung), React Ro
 
 ```
 src/
-  content/     Lerninhalte je Fragenkomplex (fk01.ts, fk03.ts …) und Katalog
+  content/     Lerninhalte je Fragenkomplex (fk01.ts, fk02.ts, fk03.ts …) und Katalog
   lib/         reine Logik ohne Oberfläche: Datum, Lernplan, Bewertung, Wiederholung, Fortschritt
   state/       Lernstand: Speichern, Aktionen, abgeleitete Werte, Erfolge
   components/  wiederverwendbare Bausteine (Aufgabe, Dialoge, Balken …)

@@ -543,6 +543,8 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     '/lernen/fk01/l3',
     '/lernen/fk01/l5',
     '/lernen/fk03/l4',
+    '/lernen/fk02/l1',
+    '/lernen/fk02/l8',
     '/ueben',
     '/pruefung',
     '/plan',
