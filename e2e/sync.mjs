@@ -243,6 +243,34 @@ const count = traffic.length;
 await sleep(2500);
 check(traffic.length === count, 'danach Ruhe: keine Endlosschleife zwischen den Geräten');
 
+log('\n2b. Einstellungen');
+const examDate = async (p) => (await read(p)).exam.date;
+const shownDate = (p) => p.$eval('main input[name=date]', (e) => e.value).catch(() => '');
+// wie im Datumsfeld: Wert setzen und React darüber informieren
+const setDate = (p, date) =>
+  p.$eval(
+    'main input[name=date]',
+    (e, date) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, date);
+      e.dispatchEvent(new Event('input', { bubbles: true }));
+    },
+    date,
+  );
+await Promise.all([laptop, phone].map((p) => go(p, '/plan')));
+for (const [from, to, name, date] of [
+  [laptop, phone, 'Laptop → Handy', '2027-03-10'],
+  [phone, laptop, 'Handy → Laptop', '2027-03-17'],
+]) {
+  await setDate(from, date);
+  await until(async () => (await shownDate(to)) === date);
+  await sleep(2500); // Das offene Gerät darf den alten Wert nicht zurückschreiben
+  const all = [await examDate(from), await examDate(to), await shownDate(from), await shownDate(to)];
+  check(
+    all.every((d) => d === date),
+    `Prüfungsdatum ${name}, Plan auf beiden Geräten offen`,
+  );
+}
+
 log('\n3. Offline auf beiden Geräten gelernt');
 down = true;
 db.closeAllConnections();
