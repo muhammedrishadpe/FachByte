@@ -313,24 +313,37 @@ async function runPractice(tile, { wrongEvery = 0 } = {}) {
   await clickText(p, tile);
   let n = 0;
   let wrongCount = 0;
+  let points = 0;
+  let max = null;
+  const panelPoints = async () => (await text(p, '.score-panel .sp-num')).replace(/\s+/g, '');
   for (let k = 0; k < 60; k++) {
     if (await p.$('.score')) break;
+    max ??= (await panelPoints()).split('/')[1];
     if (await p.$('.card')) {
       await clickText(p, 'Antwort zeigen', '.stage');
       await clickText(p, 'Gut', '.stage');
       n++;
+      points += 1;
+      if (!(await p.$('.score')) && (await panelPoints()) !== `${points}/${max}`)
+        fails.push(`${tile}: Punktestand nach Karte ${n} falsch (${await panelPoints()}, erwartet ${points}/${max})`);
       continue;
     }
     const wrong = wrongEvery && n % wrongEvery === 0;
+    const q = QUESTIONS.get(norm(await text(p, '.stage .qt')));
     const fb = await answer(p, '.stage', { wrong });
     if (wrong) wrongCount++;
     else if (!fb.startsWith('Richtig')) fails.push(`${tile}: ${fb.slice(0, 80)}`);
+    if (!wrong) points += q.lv;
     n++;
+    if ((await panelPoints()) !== `${points}/${max}`)
+      fails.push(`${tile}: Punktestand nach Aufgabe ${n} falsch (${await panelPoints()}, erwartet ${points}/${max})`);
     const nextBtn = (await p.$$('.stage > .row .btn')).at(-1);
     await nextBtn.click();
     await sleep(50);
   }
   const score = await text(p, '.score');
+  if (!score.includes(`${points} von ${max} Punkten`))
+    fails.push(`${tile}: Punkte in der Auswertung falsch (${score})`);
   log(`  ${tile}: ${n} Aufgaben/Karten, Ergebnis ${score}`);
   return { n, score, wrongCount };
 }
@@ -357,23 +370,38 @@ for (const f of FKS) {
   check(/^(30:00|29:5\d)$/.test(await text(p, '.clock')), `Prüfung ${f.nr}: Timer startet bei 30 Minuten`);
   const n = (await p.$$('.jump button')).length;
   const nums = [];
+  let maxPts = 0;
+  let lost = 0;
+  const panel = await text(p, '.score-panel');
+  check(
+    panel.includes('–') && panel.includes('nach der Abgabe'),
+    'Prüfung: Punkte erst nach der Abgabe, Höchstpunktzahl sichtbar',
+  );
   for (let k = 0; k < n; k++) {
     await (await p.$$('.jump button'))[k].click();
     await sleep(40);
     const qt = await text(p, '.stage .qt');
-    nums.push(QUESTIONS.get(norm(qt))?.type);
+    const q = QUESTIONS.get(norm(qt));
+    nums.push(q.type);
+    maxPts += q.lv;
+    if (k === 0) lost = q.lv;
     await answer(p, '.stage', { wrong: k === 0 });
     check(!(await p.$('.stage .res')), `Aufgabe ${k + 1}: keine Rückmeldung während der Prüfung`);
   }
   check(n === 15 && nums.filter((t) => t === 'num').length >= 4, `15 Aufgaben, davon mindestens 4 Rechenaufgaben`);
+  check(
+    (await text(p, '.score-panel .sp-num')).replace(/\s+/g, '') === '–/' + maxPts,
+    'Seitenleiste zeigt die Höchstpunktzahl der Prüfung',
+  );
   await clickText(p, 'Abgeben', '.sbar');
   check((await text(p, '.confirm')).includes('Wirklich abgeben'), 'Abgabe muss bestätigt werden');
   await clickText(p, 'Abgeben', '.confirm');
   await p.waitForSelector('.score');
   const score = await text(p, '.score');
+  const pct = Math.round(((maxPts - lost) / maxPts) * 100);
   check(
-    score.includes('93 %') && score.includes('sehr gut (1)'),
-    `Auswertung ${f.nr}: 14 von 15 = 93 %, Note 1 (${score})`,
+    score.includes(`${maxPts - lost} von ${maxPts} Punkten`) && score.includes(`${pct} %`),
+    `Auswertung ${f.nr}: Punkte nach Schwierigkeit, eine Aufgabe falsch = ${pct} % (${score})`,
   );
   check((await p.$$('.review li')).length === 15, 'alle Aufgaben mit Lösung in der Auswertung');
 }
@@ -490,6 +518,14 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     const sw = await m.evaluate(() => document.documentElement.scrollWidth);
     check(sw <= 391, `kein seitliches Scrollen auf dem Handy: ${r}`);
   }
+  await go(m, '/pruefung');
+  await clickText(m, 'Mini-Prüfung 01');
+  await sleep(100);
+  const sw = await m.evaluate(() => document.documentElement.scrollWidth);
+  const panelTop = await m.$eval('.score-panel', (e) => e.getBoundingClientRect().top);
+  const stageTop = await m.$eval('.stage', (e) => e.getBoundingClientRect().top);
+  check(sw <= 391 && panelTop < stageTop, 'Handy: Punktestand als Leiste über der Aufgabe, ohne seitliches Scrollen');
+  await m.screenshot({ path: 'e2e/out-mobile-exam.png' });
   await go(m, '/');
   await m.screenshot({ path: 'e2e/out-mobile.png' });
   const d = await newPage({ state: START });

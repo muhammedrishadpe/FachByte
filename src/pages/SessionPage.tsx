@@ -4,7 +4,9 @@ import { Link, Navigate } from 'react-router';
 import { Bar } from '@/components/Bar';
 import { Html } from '@/components/Html';
 import { QuestionCard } from '@/components/QuestionCard';
+import { ScorePanel } from '@/components/ScorePanel';
 import { getFk } from '@/content/catalog';
+import { earnedPoints, totalPoints } from '@/lib/points';
 import type { Grade } from '@/lib/srs';
 import { answerQuestion, rateFlashcard } from '@/state/actions';
 import type { StudyItem } from '@/state/selectors';
@@ -21,14 +23,21 @@ export function SessionPage() {
   const session = useSession((s) => s.session);
   const [finished, setFinished] = useState(false);
   if (!session) return <Navigate to="/ueben" replace />;
-  const { title, items, index, answered, correct, xp } = session;
+  const { title, items, index, answered, correct, xp, points } = session;
+  const max = totalPoints(items);
 
   // immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
   const current = () => useSession.getState().session!;
-  const record = (ok: boolean, gained: number) => {
+  const record = (item: StudyItem, ok: boolean, gained: number) => {
     const s = current();
     useSession.setState({
-      session: { ...s, answered: s.answered + 1, correct: s.correct + (ok ? 1 : 0), xp: s.xp + gained },
+      session: {
+        ...s,
+        answered: s.answered + 1,
+        correct: s.correct + (ok ? 1 : 0),
+        xp: s.xp + gained,
+        points: s.points + earnedPoints(item, ok),
+      },
     });
   };
   const advance = () => {
@@ -46,7 +55,7 @@ export function SessionPage() {
             {correct} / {answered}
           </div>
           <div className="cap">
-            {items[0].kind === 'c' ? 'gewusst' : 'richtig'} · +{xp} XP
+            {items[0].kind === 'c' ? 'gewusst' : 'richtig'} · {points} von {max} Punkten · +{xp} XP
           </div>
         </div>
         <div className="row">
@@ -73,26 +82,35 @@ export function SessionPage() {
         </button>
       </div>
       <Bar value={index / items.length} label="Fortschritt der Übung" />
-      <div className="stage">
-        <Meta item={item} />
-        {item.kind === 'c' ? (
-          <Flashcard
-            key={item.key}
-            item={item}
-            onRate={(g) => {
-              record(g > 1, rateFlashcard(item.key, g));
-              advance();
-            }}
-          />
-        ) : (
-          <QuestionStep
-            key={item.key}
-            item={item}
-            last={index + 1 === items.length}
-            onAnswer={record}
-            onNext={advance}
-          />
-        )}
+      <div className="sess-grid">
+        <div className="stage">
+          <Meta item={item} />
+          {item.kind === 'c' ? (
+            <Flashcard
+              key={item.key}
+              item={item}
+              onRate={(g) => {
+                record(item, g > 1, rateFlashcard(item.key, g));
+                advance();
+              }}
+            />
+          ) : (
+            <QuestionStep
+              key={item.key}
+              item={item}
+              last={index + 1 === items.length}
+              onAnswer={(ok, gained) => record(item, ok, gained)}
+              onNext={advance}
+            />
+          )}
+        </div>
+        <ScorePanel
+          earned={points}
+          max={max}
+          answered={answered}
+          answeredMax={totalPoints(items.slice(0, answered))}
+          total={items.length}
+        />
       </div>
     </section>
   );

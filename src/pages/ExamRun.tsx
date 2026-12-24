@@ -4,11 +4,13 @@ import { Link, Navigate, useParams } from 'react-router';
 import { Bar } from '@/components/Bar';
 import { Html } from '@/components/Html';
 import { QuestionCard } from '@/components/QuestionCard';
+import { ScorePanel } from '@/components/ScorePanel';
 import { getFk, type Fragenkomplex } from '@/content/catalog';
 import type { FkContent } from '@/content/types';
 import { today } from '@/lib/dates';
 import { EXAM_MINUTES, pickExamQuestions } from '@/lib/exam';
 import { solutionText } from '@/lib/grading';
+import { earnedPoints, maxPoints, totalPoints } from '@/lib/points';
 import { ihkGrade, strengthOf } from '@/lib/progress';
 import { saveExamResult } from '@/state/actions';
 import { itemsOf } from '@/state/selectors';
@@ -38,7 +40,9 @@ function Exam({ f }: { f: ReadyFk }) {
   const finish = () => {
     if (saved.current) return;
     saved.current = true;
-    const pts = items.filter((q) => answers[q.key]).length;
+    // Punkte nach Schwierigkeit: richtig = volle Punktzahl der Aufgabe
+    const pts = items.reduce((sum, q) => sum + earnedPoints(q, !!answers[q.key]), 0);
+    const max = totalPoints(items);
     const tk: ExamResult['tk'] = {};
     for (const q of items) {
       const b = (tk[q.tk] ??= { ok: 0, n: 0 });
@@ -50,8 +54,8 @@ function Exam({ f }: { f: ReadyFk }) {
       name,
       fk: f.id,
       pts,
-      max: items.length,
-      pct: Math.round((pts / items.length) * 100),
+      max,
+      pct: Math.round((pts / max) * 100),
       tk,
     };
     saveExamResult(r, answers);
@@ -111,39 +115,48 @@ function Exam({ f }: { f: ReadyFk }) {
         </div>
       )}
       <Bar value={(items.length - open) / items.length} label="beantwortet" />
-      <div className="stage">
-        {item.key in answers && !justAnswered ? (
-          <>
-            <div className="q">
-              <Html as="p" className="qt" html={item.q} />
-              <p className="muted">Antwort gespeichert. Ergebnis siehst du nach der Abgabe.</p>
-            </div>
-            <div className="row">
-              <button type="button" className="btn" onClick={goNext}>
-                {open ? 'Nächste offene Aufgabe' : 'Abgeben'}
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            <QuestionCard
-              key={item.key}
-              question={item}
-              exam
-              onDone={(ok) => {
-                setAnswers((a) => ({ ...a, [item.key]: ok }));
-                setJustAnswered(true);
-              }}
-            />
-            {justAnswered && (
+      <div className="sess-grid">
+        <div className="stage">
+          {item.key in answers && !justAnswered ? (
+            <>
+              <div className="q">
+                <Html as="p" className="qt" html={item.q} />
+                <p className="muted">Antwort gespeichert. Ergebnis siehst du nach der Abgabe.</p>
+              </div>
               <div className="row">
-                <button type="button" className="btn" onClick={goNext} autoFocus>
-                  Weiter
+                <button type="button" className="btn" onClick={goNext}>
+                  {open ? 'Nächste offene Aufgabe' : 'Abgeben'}
                 </button>
               </div>
-            )}
-          </>
-        )}
+            </>
+          ) : (
+            <>
+              <QuestionCard
+                key={item.key}
+                question={item}
+                exam
+                onDone={(ok) => {
+                  setAnswers((a) => ({ ...a, [item.key]: ok }));
+                  setJustAnswered(true);
+                }}
+              />
+              {justAnswered && (
+                <div className="row">
+                  <button type="button" className="btn" onClick={goNext} autoFocus>
+                    Weiter
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        <ScorePanel
+          earned={null}
+          max={totalPoints(items)}
+          answered={items.length - open}
+          total={items.length}
+          note="Deine Punkte siehst du nach der Abgabe, wie in der echten Prüfung."
+        />
       </div>
       <div className="jump">
         {items.map((q, i) => (
@@ -187,7 +200,7 @@ function ExamResultView({ f, name, result, items, answers }: ResultProps) {
       <div className="score">
         <div className="big">{result.pct} %</div>
         <div className="cap">
-          {result.pts} von {result.max} Aufgaben richtig · Note nach IHK-Schlüssel: {ihkGrade(result.pct)}
+          {result.pts} von {result.max} Punkten · Note nach IHK-Schlüssel: {ihkGrade(result.pct)}
         </div>
       </div>
       <h2>Nach Themenkreis</h2>
@@ -235,7 +248,8 @@ function ExamResultView({ f, name, result, items, answers }: ResultProps) {
           <li key={q.key} className={answers[q.key] ? 'ok' : 'no'}>
             <Html as="p" className="qt" html={q.q} />
             <p>
-              <b>{answers[q.key] ? 'Richtig' : q.key in answers ? 'Falsch' : 'Nicht beantwortet'}.</b> Lösung:{' '}
+              <b>{answers[q.key] ? 'Richtig' : q.key in answers ? 'Falsch' : 'Nicht beantwortet'}.</b>{' '}
+              {earnedPoints(q, !!answers[q.key])} von {maxPoints(q)} {maxPoints(q) === 1 ? 'Punkt' : 'Punkten'}. Lösung:{' '}
               <Html html={solutionText(q)} />
             </p>
             <Html as="p" className="muted" html={q.explain} />
