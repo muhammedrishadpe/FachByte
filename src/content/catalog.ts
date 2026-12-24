@@ -3,6 +3,7 @@
 import fk01 from './fk01';
 import fk02 from './fk02';
 import fk03 from './fk03';
+import fk04 from './fk04';
 import type { FkContent } from './types';
 
 export interface Fragenkomplex {
@@ -57,7 +58,8 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Entwickeln, Erstellen und Betreuen von IT-Lösungen',
     lf: 'LF 5',
     hue: 262,
-    estimate: 320,
+    estimate: 500,
+    data: fk04,
   },
   {
     id: 'fk05',
