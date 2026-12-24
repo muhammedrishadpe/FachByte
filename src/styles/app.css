@@ -889,6 +889,12 @@
   .res.no {
     background: var(--nobg);
   }
+  .res.retry p {
+    margin: 0;
+  }
+  .res.retry .row {
+    margin-top: 10px;
+  }
   .res.ok b {
     color: var(--ok);
   }

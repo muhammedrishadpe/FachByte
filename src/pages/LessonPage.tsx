@@ -90,7 +90,7 @@ function LessonView({ f, l }: { f: Fragenkomplex & { data: FkContent }; l: Lesso
                   (live ? (
                     <div className="check">
                       <h3>Kontrollfrage</h3>
-                      <QuestionCard question={s.check} onDone={(ok) => onCheck(i, ok)} />
+                      <QuestionCard question={s.check} retry onDone={(ok) => onCheck(i, ok)} />
                       {answered[i] && i === open && i + 1 < n && (
                         <div className="row">
                           <button type="button" className="btn" onClick={() => goNext(i)}>

@@ -1,5 +1,7 @@
 // Eine Aufgabe beantworten: Single Choice, Multiple Choice, Rechenaufgabe, Zuordnung oder Reihenfolge.
 // Im Übungsmodus gibt es sofort Rückmeldung mit Erklärung, im Prüfungsmodus erst bei der Auswertung.
+// Mit `retry` (Kontrollfragen in Lektionen) gibt es nach einer falschen Antwort einen zweiten Versuch:
+// erst nochmal lesen und neu antworten, die Lösung erscheint erst nach dem zweiten Fehlversuch.
 import { useMemo, useState } from 'react';
 import type { Question } from '@/content/types';
 import { grade, solutionText, type Answer } from '@/lib/grading';
@@ -12,6 +14,8 @@ interface Props {
   question: Question;
   level?: number;
   exam?: boolean;
+  /** zweiter Versuch nach einer falschen Antwort, bevor die Lösung gezeigt wird */
+  retry?: boolean;
   onDone(ok: boolean): void;
 }
 
@@ -35,24 +39,43 @@ function emptyAnswer(q: Question): Answer {
   }
 }
 
-export function QuestionCard({ question: q, level, exam, onDone }: Props) {
+export function QuestionCard({ question: q, level, exam, retry, onDone }: Props) {
   const [answer, setAnswer] = useState<Answer>(() => emptyAnswer(q));
   const [result, setResult] = useState<'right' | 'wrong' | null>(null);
   const [warn, setWarn] = useState(false);
-  const locked = result !== null;
-  // Reihenfolge der Antworten einmal pro Aufgabe mischen
-  const optionOrder = useMemo(() => ('options' in q ? shuffle(q.options.map((_, i) => i)) : []), [q]);
-  const rightOrder = useMemo(() => (q.type === 'match' ? shuffle(q.pairs.map((_, i) => i)) : []), [q]);
+  /** erster Versuch war falsch, zweiter Versuch steht noch aus */
+  const [secondTry, setSecondTry] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const locked = result !== null || secondTry;
+  // Reihenfolge der Antworten pro Versuch neu mischen
+  const optionOrder = useMemo(
+    () => ('options' in q ? shuffle(q.options.map((_, i) => i)) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [q, attempt],
+  );
+  const rightOrder = useMemo(
+    () => (q.type === 'match' ? shuffle(q.pairs.map((_, i) => i)) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [q, attempt],
+  );
 
   const check = () => {
     const r = grade(q, answer);
     if (r === 'empty') return setWarn(true);
     setWarn(false);
+    if (r === 'wrong' && retry && attempt === 0) return setSecondTry(true);
     setResult(r);
     onDone(r === 'right');
   };
 
+  const tryAgain = () => {
+    setSecondTry(false);
+    setAttempt((a) => a + 1);
+    setAnswer(emptyAnswer(q));
+  };
+
   const optionClass = (i: number, on: boolean) => {
+    if (secondTry) return on ? 'opt wrong' : 'opt';
     if (!locked || exam || (q.type !== 'mc' && q.type !== 'multi')) return 'opt';
     const right = q.type === 'mc' ? [q.answer] : q.answer;
     return right.includes(i) ? 'opt right' : on ? 'opt wrong' : 'opt';
@@ -179,7 +202,19 @@ export function QuestionCard({ question: q, level, exam, onDone }: Props) {
       )}
       <div aria-live="polite">
         {warn && <p className="warn">Bitte zuerst eine Antwort geben.</p>}
-        {locked && !exam && (
+        {secondTry && (
+          <div className="res no retry">
+            <p>
+              <b>Noch nicht richtig.</b> Lies den Abschnitt oben noch einmal in Ruhe und versuche es dann erneut.
+            </p>
+            <div className="row">
+              <button type="button" className="btn" onClick={tryAgain}>
+                Nochmal versuchen
+              </button>
+            </div>
+          </div>
+        )}
+        {result !== null && !exam && (
           <div className={`res ${result === 'right' ? 'ok' : 'no'}`}>
             {result === 'right' ? (
               <>

@@ -255,10 +255,17 @@ log('\n3. Lektion: Sperre, falsche Antwort, Widgets');
   check((await q.$$('.toc a.lock')).length > 0, 'weitere Abschnitte im Inhaltsverzeichnis gesperrt');
   await clickText(q, 'Prüfen', '#sec0');
   check((await text(q, '#sec0 .warn')).includes('Bitte zuerst'), 'ohne Antwort: Hinweis statt Bewertung');
+  const first = await answer(q, '#sec0 .check', { wrong: true });
+  check(
+    first.startsWith('Noch nicht richtig') && !first.includes('Richtige Antwort'),
+    'erste falsche Antwort: Hinweis zum Nachlesen, Lösung noch verborgen',
+  );
+  check(!(await q.$('#sec0 .check > .row .btn')), 'nach erstem Fehlversuch noch kein Weiter');
+  await clickText(q, 'Nochmal versuchen', '#sec0');
   const fb = await answer(q, '#sec0 .check', { wrong: true });
   check(
     fb.startsWith('Nicht ganz') && fb.includes('Richtige Antwort'),
-    'falsche Antwort: Lösung und Erklärung werden gezeigt',
+    'zweite falsche Antwort: Lösung und Erklärung werden gezeigt',
   );
   // Widgets
   await q.close();
