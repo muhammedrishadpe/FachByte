@@ -728,7 +728,8 @@ export const CALC: CalcKind[] = [
   {
     id: 'verfuegbarkeit',
     title: 'Verfügbarkeit und Ausfallzeit',
-    fk: 'FK 06 / FK 07',
+    fk: 'FK 07, TK 1',
+    lesson: '/lernen/fk07/l2',
     short: '99,9 % → wie viele Stunden Ausfall im Jahr?',
     guide: `<p>In Verträgen (SLA) wird eine <b>Verfügbarkeit</b> in Prozent zugesagt. Daraus ergibt sich die erlaubte Ausfallzeit.</p>
 <div class="formel">Ausfallzeit = Gesamtzeit × (100 % − Verfügbarkeit)</div>

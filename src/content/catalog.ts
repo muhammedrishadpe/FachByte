@@ -6,6 +6,7 @@ import fk03 from './fk03';
 import fk04 from './fk04';
 import fk05 from './fk05';
 import fk06 from './fk06';
+import fk07 from './fk07';
 import type { FkContent } from './types';
 
 export interface Fragenkomplex {
@@ -90,7 +91,8 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Erbringen der Leistungen und Auftragsabschluss',
     lf: 'LF 2, 3, 6, 7',
     hue: 45,
-    estimate: 160,
+    estimate: 355,
+    data: fk07,
   },
 ];
 
