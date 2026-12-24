@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "v": {
+      "$id": {
+        ".read": "$id.matches(/^[0-9a-f]{32}$/)",
+        ".write": "$id.matches(/^[0-9a-f]{32}$/) && (!newData.exists() || (data.exists() ? newData.child('p').val() === data.child('r').val() : newData.child('p').val() === ''))",
+        ".validate": "newData.hasChildren(['r', 'p', 'd', 't'])",
+        "r": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{32}$/)" },
+        "p": { ".validate": "newData.isString() && newData.val().length <= 32" },
+        "d": { ".validate": "newData.isString() && newData.val().length <= 200000" },
+        "t": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

@@ -35,13 +35,24 @@ Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser si
 
 ## Datenschutz und Sicherheit
 
-- **Kein Konto, keine Cookies, kein Tracking, keine Werbung.** Der Lernstand bleibt im Speicher des Browsers.
-- **Keine fremden Dienste:** Schriften und alle anderen Dateien liegen in der App. Eine Content-Security-Policy erlaubt nur eigene Dateien.
+- **Kein Konto, keine Cookies, kein Tracking, keine Werbung.** Der Lernstand bleibt im Speicher des Browsers, außer du schaltest den Live-Abgleich ein.
+- **Keine fremden Dienste:** Schriften und alle anderen Dateien liegen in der App. Eine Content-Security-Policy erlaubt nur eigene Dateien und, falls eingerichtet, die Datenbank für den Live-Abgleich.
 - **Übertragung ohne Server:** Der Lernstand geht per QR-Code oder Datei direkt von Gerät zu Gerät.
 - **Geprüfte Daten:** Beschädigte oder ungültige Werte werden beim Laden verworfen.
 - **Hosting:** Beim Aufruf über GitHub Pages verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse.
 
 Alle Einzelheiten stehen in der App unter „Datenschutz“.
+
+## Live-Abgleich zwischen Geräten
+
+Freiwillig, einschaltbar unter Profil. Ein Gerät erzeugt einen zufälligen Geräte-Code, weitere Geräte werden einmal per QR-Code oder Code verbunden. Danach erscheint jede Änderung nach kurzer Zeit auf allen Geräten.
+
+- **Ende-zu-Ende verschlüsselt** (`src/sync/crypto.ts`): AES-256-GCM, Schlüssel nur auf den Geräten. In der Datenbank steht nur unlesbarer Text.
+- **Datenbank:** Firebase Realtime Database, Tarif Spark (kostenlos, ohne Zahlungsmittel), Standort Belgien. Angesprochen über REST, ohne Firebase-Bibliothek.
+- **Regeln** (`firebase/database.rules.json`): Kein Auflisten, Zugriff nur mit der 128-Bit-Kennung, Größenlimit. Speichern gelingt nur auf Basis der neuesten Fassung, so überschreibt kein Gerät ein anderes.
+- **Zusammenführen** (`mergeFromBase` in `src/state/merge.ts`): Jedes Gerät merkt sich den letzten gemeinsamen Stand und erkennt so, wer was geändert hat.
+- **Einrichten:** Datenbank in der Firebase-Konsole anlegen (Belgien, gesperrter Modus), Regeln einfügen, Adresse in `sync.config.ts` eintragen. Ohne Adresse ist die Funktion unsichtbar.
+- **Grenzen des kostenlosen Tarifs:** 100 gleichzeitig geöffnete Verbindungen, 1 GB Speicher, 10 GB Download im Monat. Sind alle Verbindungen belegt, gleicht die App alle 30 Sekunden ab.
 
 ## Entwicklung
 
@@ -52,13 +63,14 @@ npm install
 npm run dev
 ```
 
-| Befehl             | Zweck                                                                               |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| `npm run dev`      | Entwicklungsserver starten                                                          |
-| `npm run lint`     | Code prüfen                                                                         |
-| `npm test`         | Logik und Lerninhalte testen                                                        |
-| `npm run build`    | Fertige App in `dist/` erstellen                                                    |
-| `npm run test:e2e` | App im Browser testen, inklusive Barrierefreiheit (nach dem Build, benötigt Chrome) |
+| Befehl              | Zweck                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `npm run dev`       | Entwicklungsserver starten                                                          |
+| `npm run lint`      | Code prüfen                                                                         |
+| `npm test`          | Logik und Lerninhalte testen                                                        |
+| `npm run build`     | Fertige App in `dist/` erstellen                                                    |
+| `npm run test:e2e`  | App im Browser testen, inklusive Barrierefreiheit (nach dem Build, benötigt Chrome) |
+| `npm run test:sync` | Live-Abgleich mit zwei Geräten im Browser testen (benötigt Chrome)                  |
 
 ### Projektstruktur
 
@@ -68,6 +80,7 @@ src/
   lib/         Logik ohne Oberfläche: Lernplan, Bewertung, Wiederholung
   state/       Lernstand speichern, ändern und auswerten
   components/  Wiederverwendbare Bausteine
+  sync/        Live-Abgleich: Verschlüsselung, Datenbank, Ablauf
   widgets/     Interaktive Elemente in den Lektionen
   pages/       Seiten der App
   i18n/        Übersetzung im Browser
