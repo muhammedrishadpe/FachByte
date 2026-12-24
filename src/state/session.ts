@@ -15,6 +15,8 @@ export interface PracticeSession {
   answered: number;
   correct: number;
   xp: number;
+  /** erreichte Punkte (richtig = volle Punktzahl der Aufgabe) */
+  points: number;
 }
 
 export const PRACTICE_TITLES: Record<PracticeMode, string> = {
@@ -69,7 +71,9 @@ export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): 
     default:
       items = pickWeighted(questions, 10, weight).sort((a, b) => lv(a) - lv(b));
   }
-  return items.length ? { title: PRACTICE_TITLES[mode], items, index: 0, answered: 0, correct: 0, xp: 0 } : null;
+  return items.length
+    ? { title: PRACTICE_TITLES[mode], items, index: 0, answered: 0, correct: 0, xp: 0, points: 0 }
+    : null;
 }
 
 const lv = (i: StudyItem) => (i.kind === 'q' ? i.lv : 0);
