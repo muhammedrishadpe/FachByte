@@ -4,6 +4,7 @@ import fk01 from './fk01';
 import fk02 from './fk02';
 import fk03 from './fk03';
 import fk04 from './fk04';
+import fk05 from './fk05';
 import type { FkContent } from './types';
 
 export interface Fragenkomplex {
@@ -68,7 +69,8 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Durchführen und Dokumentieren von qualitätssichernden Maßnahmen',
     lf: 'LF 3, 5, 6',
     hue: 170,
-    estimate: 130,
+    estimate: 215,
+    data: fk05,
   },
   {
     id: 'fk06',

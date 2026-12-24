@@ -2668,3 +2668,10 @@
     }
   }
 }
+
+/* PDCA-Kreis kleiner darstellen */
+@layer components {
+  .body svg.uml.pdca {
+    max-width: 300px;
+  }
+}
