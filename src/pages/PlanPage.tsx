@@ -8,26 +8,30 @@ import { formatShort, today } from '@/lib/dates';
 import { formatHours } from '@/lib/numbers';
 import { STUDY_FACTOR } from '@/lib/plan';
 import { saveSettings } from '@/state/actions';
-import { nextLesson, openMinutes, planFor, settingsError, settingsOf } from '@/state/selectors';
+import { nextLesson, openMinutes, planFor, settingsError, settingsOf, type Settings } from '@/state/selectors';
 import { useData } from '@/state/store';
 
 export function PlanPage() {
   const data = useData();
-  const [value, setValue] = useState(() => settingsOf(data));
-  const [saved, setSaved] = useState(false);
+  // Nur was hier gerade getippt wird und noch ungültig ist. Sonst gilt immer der gespeicherte Stand,
+  // damit eine Änderung von einem anderen Gerät ankommt und nicht wieder überschrieben wird.
+  const [draft, setDraft] = useState<Settings | null>(null);
+  const [savedAt, setSavedAt] = useState(0);
+  const value = draft ?? settingsOf(data);
   const error = settingsError(value);
 
-  // automatisch speichern, kurz nachdem sich etwas geändert hat
+  const change = (next: Settings) => {
+    if (settingsError(next)) return setDraft(next);
+    setDraft(null);
+    saveSettings(next);
+    setSavedAt(Date.now());
+  };
+
   useEffect(() => {
-    const stored = settingsOf(data);
-    if (error || JSON.stringify(stored) === JSON.stringify(value)) return;
-    const id = setTimeout(() => {
-      saveSettings(value);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 1500);
-    }, 500);
+    if (!savedAt) return;
+    const id = setTimeout(() => setSavedAt(0), 1500);
     return () => clearTimeout(id);
-  }, [value, error, data]);
+  }, [savedAt]);
 
   const plan = error ? null : planFor(data, value);
   const left = openMinutes(data);
@@ -42,13 +46,13 @@ export function PlanPage() {
           Tag an deinen Fortschritt an.
         </p>
         <form noValidate onSubmit={(e) => e.preventDefault()}>
-          <SettingsFields value={value} onChange={setValue} />
+          <SettingsFields value={value} onChange={change} />
         </form>
         <div aria-live="polite">
           <PlanSummary settings={value} />
         </div>
         <p className="muted" aria-live="polite">
-          {saved ? 'Gespeichert.' : ''}
+          {savedAt ? 'Gespeichert.' : ''}
         </p>
       </section>
       {plan && (
