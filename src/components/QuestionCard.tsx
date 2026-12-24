@@ -61,7 +61,7 @@ export function QuestionCard({ question: q, level, exam, onDone }: Props) {
   return (
     <div className="q">
       {level && <span className="tag">{LEVELS[level]}</span>}
-      <Html as="p" className="qt" html={q.q} />
+      <Html as="div" className="qt" html={q.q} />
 
       {(q.type === 'mc' || q.type === 'multi') && (
         <div className="opts" role={q.type === 'mc' ? 'radiogroup' : 'group'}>
