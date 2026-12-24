@@ -1,9 +1,11 @@
-// Gesamter Punktestand, immer sichtbar in der Seitenleiste (auf dem Handy über der unteren Navigation).
-// Zeigt XP gesamt, das Tagesziel und die Lernserie. Neue Punkte erscheinen kurz als „+N“.
+// Punktestand, immer sichtbar in der Seitenleiste (auf dem Handy über der unteren Navigation).
+// Oben die Katalog-Punkte mit festem Maximum (jede Lektion und Aufgabe zählt einmal),
+// darunter die XP von heute mit Tagesziel und die Lernserie. Neue Punkte erscheinen kurz als „+N“.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { today } from '@/lib/dates';
 import { streak, XP } from '@/lib/progress';
+import { catalogScore } from '@/state/selectors';
 import { useData } from '@/state/store';
 import { Bar } from './Bar';
 
@@ -14,26 +16,39 @@ export function ScoreBadge() {
   const data = useData();
   const xpToday = data.xpDay[today()] ?? 0;
   const days = streak(data.days);
-  const gain = useGain(data.xp);
+  const score = catalogScore(data);
+  const gain = useGain(score.earned);
+  const goalReached = xpToday >= XP.dailyGoal;
+  const fmt = (n: number) => n.toLocaleString('de-DE');
 
   return (
-    <Link className="score-badge" to="/profil" aria-label={`Punktestand: ${data.xp} XP. Zum Profil`}>
+    <Link
+      className="score-badge"
+      to="/profil"
+      aria-label={`Gesamtpunkte: ${score.earned} von ${score.max}. Heute ${xpToday} XP. Zum Profil`}
+    >
       <span className="sb-main">
-        <span className="sb-label">Punkte</span>
+        <span className="sb-label">Gesamtpunkte</span>
         <b className="sb-num" aria-live="polite">
-          {data.xp.toLocaleString('de-DE')} <span>XP</span>
+          {fmt(score.earned)} <span>/ {fmt(score.max)}</span>
         </b>
         {gain > 0 && (
-          <span className="sb-gain" key={data.xp} aria-hidden="true">
+          <span className="sb-gain" key={score.earned} aria-hidden="true">
             +{gain}
           </span>
         )}
       </span>
+      <Bar className="sb-total" value={score.max ? score.earned / score.max : 0} label="Gesamtpunkte" />
+      {score.fksReady < score.fksTotal && (
+        <span className="sb-note">
+          aus {score.fksReady} von {score.fksTotal} Fragenkomplexen, wächst mit neuen Inhalten
+        </span>
+      )}
       <span className="sb-goal">
         <span className="sb-row">
           <span>Heute</span>
-          <span>
-            {xpToday} / {XP.dailyGoal}
+          <span className={goalReached ? 'sb-done' : ''}>
+            {xpToday} / {XP.dailyGoal} XP{goalReached ? ' ✓' : ''}
           </span>
         </span>
         <Bar value={xpToday / XP.dailyGoal} label="Tagesziel" />

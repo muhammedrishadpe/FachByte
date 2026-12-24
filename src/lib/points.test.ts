@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { earnedPoints, maxPoints, totalPoints } from './points';
+import { LESSON_POINTS, catalogPoints, earnedPoints, maxPoints, totalPoints } from './points';
 
 describe('Punkte', () => {
   it('richten sich nach dem Niveau der Aufgabe', () => {
@@ -15,5 +15,15 @@ describe('Punkte', () => {
   it('Höchstpunktzahl einer Sitzung', () => {
     expect(totalPoints([{ lv: 1 }, { lv: 3 }, {}])).toBe(5);
     expect(totalPoints([])).toBe(0);
+  });
+  it('Katalog-Punkte: jede Lektion und Aufgabe zählt einmal, mit festem Maximum', () => {
+    const lessons = [{ done: true }, { done: false }];
+    const tasks = [
+      { lv: 1, solved: true },
+      { lv: 3, solved: false },
+      { lv: 2, solved: true },
+    ];
+    expect(catalogPoints(lessons, tasks)).toEqual({ earned: LESSON_POINTS + 3, max: 2 * LESSON_POINTS + 6 });
+    expect(catalogPoints([], [])).toEqual({ earned: 0, max: 0 });
   });
 });

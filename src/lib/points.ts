@@ -15,3 +15,33 @@ export const earnedPoints = (item: object, correct: boolean) => (correct ? maxPo
 
 /** Höchstpunktzahl einer ganzen Liste */
 export const totalPoints = (items: object[]) => items.reduce((sum, i) => sum + maxPoints(i), 0);
+
+// ---- Katalog-Punkte: fester Gesamtpunktestand über den ganzen Prüfungskatalog ----
+// Jede Lektion und jede Aufgabe zählt genau einmal. So gibt es ein festes Maximum.
+
+/** Punkte für eine abgeschlossene Lektion */
+export const LESSON_POINTS = 5;
+
+export interface CatalogPoints {
+  earned: number;
+  max: number;
+}
+
+/**
+ * Erreichte und mögliche Katalog-Punkte.
+ * Lektion: LESSON_POINTS, sobald abgeschlossen. Aufgabe: Punkte nach Niveau, sobald einmal richtig gelöst.
+ */
+export function catalogPoints(lessons: { done: boolean }[], tasks: { lv: number; solved: boolean }[]): CatalogPoints {
+  let earned = 0;
+  let max = 0;
+  for (const l of lessons) {
+    max += LESSON_POINTS;
+    if (l.done) earned += LESSON_POINTS;
+  }
+  for (const t of tasks) {
+    const p = maxPoints(t);
+    max += p;
+    if (t.solved) earned += p;
+  }
+  return { earned, max };
+}
