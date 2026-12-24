@@ -2,12 +2,22 @@
 import { Link, useNavigate } from 'react-router';
 import { Bar } from '@/components/Bar';
 import { Countdown } from '@/components/Countdown';
+import { HeroArt, Ring, WeekChart } from '@/components/Dashboard';
 import { TopicList } from '@/components/TopicList';
-import { FRAGENKOMPLEXE } from '@/content/catalog';
+import { FRAGENKOMPLEXE, readyFks } from '@/content/catalog';
 import { formatDate, formatLong, formatShort, today } from '@/lib/dates';
 import { isLearnDay } from '@/lib/plan';
 import { streak, XP } from '@/lib/progress';
-import { dueItems, fkProgress, nextLesson, planFor, settingsOf, topicStats } from '@/state/selectors';
+import {
+  catalogScore,
+  dueItems,
+  fkProgress,
+  isLessonDone,
+  nextLesson,
+  planFor,
+  settingsOf,
+  topicStats,
+} from '@/state/selectors';
 import { buildSession, useSession, type PracticeMode } from '@/state/session';
 import { useData, useStore } from '@/state/store';
 import { useUi } from '@/state/ui';
@@ -48,11 +58,17 @@ export function HomePage() {
     .reverse()
     .filter((x) => x.value! >= 0.8);
   const editSettings = () => useUi.getState().openDialog('settings');
+  const lessons = readyFks().flatMap((f) => f.data.lessons.map((l) => isLessonDone(data, f.id, l.id)));
+  const lessonsDone = lessons.filter(Boolean).length;
+  const score = catalogScore(data);
+  const status = (p: number, ready: boolean) =>
+    !ready ? ['soon', 'bald'] : p >= 1 ? ['done', 'erledigt'] : p > 0 ? ['run', 'läuft'] : ['open', 'offen'];
 
   return (
     <>
       <section className="hero">
         <div className="count">
+          <HeroArt />
           {settings.date ? (
             <>
               <Countdown exam={settings.date} />
@@ -152,6 +168,20 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="band dash">
+        <Ring
+          value={lessons.length ? lessonsDone / lessons.length : 0}
+          label="Lektionen"
+          sub={`${lessonsDone} von ${lessons.length} Lektionen erledigt`}
+        />
+        <Ring
+          value={score.max ? score.earned / score.max : 0}
+          label="Gesamtpunkte"
+          sub={`${score.earned} von ${score.max} Punkten`}
+        />
+        <WeekChart data={data} />
+      </section>
+
       <section className="band">
         <h2>Fortschritt pro Fragenkomplex</h2>
         <div className="prog">
@@ -170,6 +200,7 @@ export function HomePage() {
                 <span className="pc">
                   {f.data ? `${Math.round(p * 100)} %` : `ab ${formatShort(plan.spans[f.id]?.from ?? t)}`}
                 </span>
+                <span className={`st st-${status(p, !!f.data)[0]}`}>{status(p, !!f.data)[1]}</span>
               </Link>
             );
           })}
