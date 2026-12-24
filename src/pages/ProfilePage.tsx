@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { TopicList } from '@/components/TopicList';
+import { TransferPanel } from '@/components/TransferPanel';
 import { formatDate } from '@/lib/dates';
 import { streak } from '@/lib/progress';
 import { BADGES } from '@/state/badges';
@@ -29,7 +30,7 @@ export function ProfilePage() {
   const days = streak(data.days);
 
   useEffect(() => {
-    if (hash === '#datenschutz') document.getElementById('datenschutz')?.scrollIntoView();
+    if (hash === '#datenschutz' || hash === '#geraete') document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
 
   const exportData = async () => {
@@ -96,6 +97,10 @@ export function ProfilePage() {
             </div>
           ))}
         </div>
+      </section>
+      <section className="band" id="geraete">
+        <h2>Auf anderem Gerät weiterlernen</h2>
+        <TransferPanel />
       </section>
       <section className="band" id="datenschutz">
         <h2>Deine Daten</h2>

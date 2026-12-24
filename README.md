@@ -16,6 +16,7 @@ Alle Aufgaben sind eigene Übungsaufgaben im IHK-Stil, keine Original-Prüfungsa
 - Gespeichert wird nur der Lernstand, im Browser (oder bei Claude im privaten Bereich des eigenen Kontos). Kein Name, keine E-Mail, keine Cookies.
 - Kein Tracking, keine Werbung, keine fremden Server. Schriften liegen in der App.
 - Content-Security-Policy: Nur eigene Dateien dürfen geladen werden, Inline-Skripte sind gesperrt.
+- Geräte wechseln (Profil → Auf anderem Gerät weiterlernen): Übertragung per QR-Code und Kamera oder als Datei, direkt von Gerät zu Gerät, ohne Server. Beide Stände werden zusammengeführt. Das Kamerabild bleibt auf dem Gerät.
 - Gespeicherte Daten werden beim Laden geprüft; beschädigte oder veränderte Werte werden verworfen.
 
 ## Technik

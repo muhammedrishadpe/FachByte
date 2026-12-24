@@ -4,7 +4,11 @@
 // Handy-Ansicht, Barrierefreiheit (axe) und Sicherheit (keine fremden Server, CSP, kein Speichern von Fremddaten).
 //
 // Aufruf: node e2e/run.mjs   (Chrome-Pfad über CHROME_PATH änderbar)
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { inflateRawSync } from 'node:zlib';
+import { encode as qrEncode } from 'uqr';
 import { createRequire } from 'node:module';
 import puppeteer from 'puppeteer-core';
 import { createServer, preview } from 'vite';
@@ -662,6 +666,155 @@ log('\n11. Speichern im privaten Bereich bei Claude (simuliert)');
   check(cloud.path === 'data/users/user-123/state', 'Speicherort ist der private Bereich des eigenen Kontos');
   check(cloud.doc?.s?.xp === 77, 'vorhandener lokaler Fortschritt wird übernommen');
   await c.close();
+}
+
+// ======================================================================= 12. Anderes Gerät
+log('\n12. Auf anderem Gerät weiterlernen (QR-Code und Datei)');
+const LAPTOP = {
+  v: 1,
+  xp: 120,
+  xpDay: { '2027-01-04': 120 },
+  days: ['2027-01-04'],
+  lessons: { 'fk01:l1': { sec: 4, done: '2027-01-04' }, 'fk01:l2': { sec: 2 } },
+  answers: { 'q:fk01:q1': { h: [0, 1], t: '2027-01-04' } },
+  srs: { 'q:fk01:q1': { s: 4, d: 5, reps: 2, lapses: 1, last: '2027-01-04', due: '2027-01-08' } },
+  exams: [],
+  badges: {},
+  exam: { date: '2027-02-24' },
+  lang: 'de',
+  stats: { calcOk: 0, reviews: 2, correct: 1, wrong: 1 },
+};
+// viele Einträge, damit die Übertragung mehrere QR-Codes braucht
+for (let i = 2; i <= 160; i++) {
+  const day = `2027-01-${String((i % 9) + 1).padStart(2, '0')}`;
+  LAPTOP.answers[`q:fk0${(i % 3) + 1}:q${i}`] = { h: [i % 2, 1, (i >> 1) % 2], t: day };
+  LAPTOP.srs[`q:fk0${(i % 3) + 1}:q${i}`] = {
+    s: Math.round(((i * 37) % 997) * 1.37) / 100,
+    d: Math.round(((i * 53) % 900) + 100) / 100,
+    reps: (i % 7) + 1,
+    lapses: i % 3,
+    last: day,
+    due: `2027-02-${String((i % 27) + 1).padStart(2, '0')}`,
+  };
+}
+const PHONE = {
+  v: 1,
+  xp: 30,
+  xpDay: { '2027-01-05': 30 },
+  days: ['2027-01-05'],
+  lessons: { 'fk02:l1': { sec: 3 } },
+  exam: { date: '2027-02-24' },
+  lang: 'de',
+};
+const qrFrames = [];
+{
+  // Senden: jeden QR-Code vom Bildschirm einlesen, wie eine Kamera es tut
+  const p = await newPage({ state: LAPTOP });
+  await p.setBypassCSP(true);
+  await go(p, '/profil');
+  await p.addScriptTag({ content: readFileSync(require.resolve('jsqr/dist/jsQR.js'), 'utf8') });
+  await clickText(p, 'Senden');
+  await p.waitForSelector('svg.qr');
+  let total = 0;
+  for (let t = 0; t < 200 && (!total || qrFrames.filter(Boolean).length < total); t++) {
+    const read = await p.evaluate(async () => {
+      const svg = document.querySelector('svg.qr');
+      const img = new Image();
+      img.src = 'data:image/svg+xml;base64,' + btoa(new XMLSerializer().serializeToString(svg));
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = c.height = 600;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 600, 600);
+      const code = window.jsQR(ctx.getImageData(0, 0, 600, 600).data, 600, 600);
+      return code?.data ?? null;
+    });
+    const m = read && /^FB1\|\w+\|(\d+)\|(\d+)\|/.exec(read);
+    if (m) {
+      total = Number(m[2]);
+      qrFrames[Number(m[1]) - 1] = read;
+    }
+    await sleep(120);
+  }
+  check(total > 2 && qrFrames.filter(Boolean).length === total, `alle QR-Codes lesbar (${total} Teile)`);
+  const payload = qrFrames.map((f) => f.split('|')[4]).join('');
+  const bytes = Buffer.from(payload.slice(1).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+  const decoded = JSON.parse(inflateRawSync(bytes).toString('utf8'));
+  const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
+  const same = JSON.stringify(decoded) === JSON.stringify(stored);
+  check(same, 'QR-Codes enthalten genau den gespeicherten Lernstand');
+  await p.close();
+}
+{
+  // Ohne Kamera: verständlicher Hinweis statt Fehler
+  const p = await newPage({ state: PHONE });
+  await go(p, '/profil');
+  await clickText(p, 'Empfangen');
+  await sleep(800);
+  check((await text(p, '.scan .warn')).includes('Datei'), 'ohne Kamera: Hinweis auf die Datei-Übertragung');
+  // Datei laden
+  const file = join(tmpdir(), 'fachbyte-lernstand-test.json');
+  writeFileSync(file, JSON.stringify({ app: 'FachByte', v: 1, s: LAPTOP }));
+  const input = await p.$('input[type=file]');
+  await input.uploadFile(file);
+  await sleep(400);
+  const merged = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
+  check(
+    merged.lessons['fk01:l1']?.done && merged.lessons['fk02:l1']?.sec === 3 && merged.xp === 150,
+    'Datei laden: beide Stände zusammengeführt, nichts verloren',
+  );
+  writeFileSync(file, '{kaputt');
+  await input.uploadFile(file);
+  await sleep(300);
+  check((await text(p, '.toast')).includes('nicht gelesen'), 'kaputte Datei: Hinweis, Stand bleibt erhalten');
+  await p.close();
+}
+{
+  // Empfangen mit echter (simulierter) Kamera: Video zeigt nacheinander die QR-Codes vom Laptop
+  const W = 640;
+  const H = 480;
+  const y4m = [Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420jpeg\n`)];
+  for (const f of qrFrames) {
+    const qr = qrEncode(f, { ecc: 'L', border: 2 });
+    const scale = Math.floor(440 / qr.size);
+    const off = [(W - qr.size * scale) >> 1, (H - qr.size * scale) >> 1];
+    const Y = Buffer.alloc(W * H, 235);
+    for (let y = 0; y < qr.size * scale; y++)
+      for (let x = 0; x < qr.size * scale; x++)
+        if (qr.data[(y / scale) | 0][(x / scale) | 0]) Y[(off[1] + y) * W + off[0] + x] = 16;
+    const UV = Buffer.alloc((W * H) / 2, 128);
+    for (let r = 0; r < 4; r++) y4m.push(Buffer.from('FRAME\n'), Y, UV);
+  }
+  const video = join(tmpdir(), 'fachbyte-qr.y4m');
+  writeFileSync(video, Buffer.concat(y4m));
+  const cam = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    args: [
+      '--no-sandbox',
+      '--use-fake-ui-for-media-stream',
+      '--use-fake-device-for-media-stream',
+      `--use-file-for-fake-video-capture=${video}`,
+    ],
+  });
+  const p = await cam.newPage();
+  p.on('pageerror', (e) => errors.push('Seitenfehler: ' + e.message));
+  await p.evaluateOnNewDocument((s) => localStorage.setItem('ap1-state-v1', JSON.stringify(s)), PHONE);
+  await go(p, '/profil');
+  await clickText(p, 'Empfangen');
+  let ok = false;
+  for (let t = 0; t < 60 && !ok; t++) {
+    await sleep(500);
+    ok = (await p.$eval('.toast', (e) => e.textContent).catch(() => '')).includes('Lernstand übernommen');
+  }
+  check(ok, 'Empfangen mit Kamera: alle Teile gelesen und übernommen');
+  const merged = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
+  check(
+    merged.lessons['fk01:l1']?.done && merged.lessons['fk02:l1']?.sec === 3 && merged.answers['q:fk01:q1'],
+    'Kamera-Übertragung: Laptop- und Handy-Stand zusammengeführt',
+  );
+  check(!(await p.$('.scan video')), 'Kamera wird danach geschlossen');
+  await cam.close();
 }
 
 check(
