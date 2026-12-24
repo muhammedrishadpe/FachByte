@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { blankState, sanitize } from '@/state/types';
 import { mergeStates } from '@/state/merge';
-import { FrameCollector, pack, toFrames, unpack } from './transfer';
+import { FrameCollector, pack, parseFrame, toFrames, unpack } from './transfer';
+
+const BASE = 'https://beispiel.github.io/FachByte/';
 
 /** großer Lernstand wie nach dem ganzen Katalog */
 function bigState() {
@@ -21,7 +23,7 @@ function bigState() {
 describe('Übertragung per QR-Code', () => {
   it('packt und entpackt verlustfrei, auch in Teilen und gemischter Reihenfolge', async () => {
     const s = bigState();
-    const frames = toFrames(await pack(s));
+    const frames = toFrames(await pack(s), BASE);
     const c = new FrameCollector();
     for (const f of [...frames].reverse()) c.add(f);
     c.add(frames[0]); // doppelt gelesen
@@ -30,9 +32,39 @@ describe('Übertragung per QR-Code', () => {
   });
 
   it('bleibt auch bei vollem Katalog bei wenigen Dutzend Codes', async () => {
-    const frames = toFrames(await pack(bigState()));
+    const frames = toFrames(await pack(bigState()), BASE);
     expect(frames.length).toBeLessThan(60);
     expect(frames.every((f) => f.length < 700)).toBe(true);
+  });
+
+  it('jeder QR-Code ist ein Link auf die App, die Daten stehen nur nach dem #', async () => {
+    const frames = toFrames(await pack(bigState()), BASE);
+    for (const f of frames) {
+      const url = new URL(f);
+      expect(url.origin + url.pathname).toBe(BASE);
+      expect(url.search).toBe('');
+      expect(url.hash.startsWith('#/s/FB2.')).toBe(true);
+    }
+  });
+
+  it('kleiner Lernstand passt in einen einzigen QR-Code', async () => {
+    const s = blankState();
+    s.lessons['fk01:l1'] = { sec: 5, done: '2027-01-02' };
+    s.xp = 120;
+    const frames = toFrames(await pack(s), BASE);
+    expect(frames).toHaveLength(1);
+    const c = new FrameCollector();
+    expect(c.add(frames[0])).toBe(true);
+    expect(c.done).toBe(true);
+    expect(sanitize(await unpack(c.payload()))).toEqual(s);
+  });
+
+  it('liest Teile auch, wenn die Kamera-App den Link umkodiert', () => {
+    expect(parseFrame(BASE + '%23/s/FB2.ab12.1.2.xYz-_')).toEqual({ id: 'ab12', i: 0, total: 2, body: 'xYz-_' });
+    expect(parseFrame('FB2.ab12.1.2.xx')?.total).toBe(2);
+    expect(parseFrame('FB2|ab12|1|2|xx')).toBeNull();
+    expect(parseFrame('FB1.ab12.1.2.xx')).toBeNull();
+    expect(parseFrame(BASE + '#/s/FB2.ab12.1.2.<script>')).toBeNull();
   });
 
   it('ignoriert fremde QR-Codes und startet bei neuer Übertragung neu', () => {

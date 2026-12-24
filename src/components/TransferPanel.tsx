@@ -107,9 +107,9 @@ function Sender() {
       <QrCode text={frames[i % frames.length]} />
       <div>
         <ol className="steps">
-          <li>Öffne FachByte auf dem anderen Gerät.</li>
-          <li>Gehe zu Profil, dann „Empfangen: mit Kamera scannen“.</li>
-          <li>Halte die Kamera ruhig auf diesen Code, bis alle Teile gelesen sind.</li>
+          <li>Scanne den Code mit der normalen Kamera des anderen Geräts. FachByte öffnet sich von selbst.</li>
+          {frames.length > 1 && <li>Halte die Kamera danach ruhig auf diesen Code, bis alle Teile gelesen sind.</li>}
+          <li>Tippe auf „Übernehmen“.</li>
         </ol>
         <p className="muted" translate="no">
           {frames.length > 1 ? `Teil ${(i % frames.length) + 1} von ${frames.length}` : 'Ein Teil'}
@@ -139,27 +139,42 @@ function QrCode({ text }: { text: string }) {
   );
 }
 
-/** Liest QR-Codes mit der Kamera, bis alle Teile da sind, und übernimmt dann den Stand. */
-function Receiver({ onDone }: { onDone(): void }) {
+/**
+ * Liest QR-Codes mit der Kamera, bis alle Teile da sind.
+ * Ohne onComplete wird der Stand direkt übernommen, mit onComplete entscheidet die aufrufende Seite.
+ */
+export function Receiver({
+  onDone,
+  collector: given,
+  onComplete,
+}: {
+  onDone?(): void;
+  collector?: FrameCollector;
+  onComplete?(payload: string): void;
+}) {
   const video = useRef<HTMLVideoElement>(null);
-  const [status, setStatus] = useState<{ got: number; total: number }>({ got: 0, total: 0 });
+  const [status, setStatus] = useState<{ got: number; total: number }>({
+    got: given?.got ?? 0,
+    total: given?.total ?? 0,
+  });
   const [error, setError] = useState('');
 
   useEffect(() => {
     let stream: MediaStream | null = null;
     let raf = 0;
     let stopped = false;
-    const collector = new FrameCollector();
+    const collector = given ?? new FrameCollector();
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
     const finish = async () => {
       stopped = true;
+      if (onComplete) return onComplete(collector.payload());
       const { toast, mergeIn } = useStore.getState();
       try {
         mergeIn(sanitize(await unpack(collector.payload())));
         toast('Lernstand übernommen.');
-        onDone();
+        onDone?.();
       } catch {
         setError('Die Daten waren beschädigt. Bitte noch einmal scannen.');
       }
@@ -208,7 +223,7 @@ function Receiver({ onDone }: { onDone(): void }) {
       cancelAnimationFrame(raf);
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [onDone]);
+  }, [onDone, given, onComplete]);
 
   return (
     <div className="scan">

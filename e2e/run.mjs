@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { inflateRawSync } from 'node:zlib';
+import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { encode as qrEncode } from 'uqr';
 import { createRequire } from 'node:module';
 import puppeteer from 'puppeteer-core';
@@ -609,6 +609,7 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     '/datenschutz',
     '/rechnen',
     '/rechnen/netzplan',
+    '/empfangen',
   ];
   for (const r of routes) {
     await go(m, r);
@@ -630,6 +631,14 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
   );
   await m.screenshot({ path: 'e2e/out-mobile-exam.png' });
   await go(m, '/');
+  const navOk = await m.evaluate(() => {
+    const spans = [...document.querySelectorAll('.nav a span')].map((e) => e.getBoundingClientRect());
+    const fits = [...document.querySelectorAll('.nav a span')].every((e) => e.scrollWidth <= e.clientWidth + 1);
+    const apart = spans.every((r, i) => i === 0 || r.left >= spans[i - 1].right - 0.5);
+    const legal = document.querySelector('.side .legal-link');
+    return fits && apart && spans.length === 7 && (!legal || !legal.offsetParent);
+  });
+  check(navOk, 'Handy: alle 7 Menüpunkte lesbar, nichts überlappt');
   await m.screenshot({ path: 'e2e/out-mobile.png' });
   const d = await newPage({ state: START });
   await d.setBypassCSP(true); // nur damit das Prüfwerkzeug axe geladen werden kann
@@ -778,7 +787,7 @@ const qrFrames = [];
       const code = window.jsQR(ctx.getImageData(0, 0, 600, 600).data, 600, 600);
       return code?.data ?? null;
     });
-    const m = read && /^FB1\|\w+\|(\d+)\|(\d+)\|/.exec(read);
+    const m = read && /#\/s\/FB2\.\w+\.(\d+)\.(\d+)\./.exec(read);
     if (m) {
       total = Number(m[2]);
       qrFrames[Number(m[1]) - 1] = read;
@@ -786,7 +795,11 @@ const qrFrames = [];
     await sleep(120);
   }
   check(total > 2 && qrFrames.filter(Boolean).length === total, `alle QR-Codes lesbar (${total} Teile)`);
-  const payload = qrFrames.map((f) => f.split('|')[4]).join('');
+  check(
+    qrFrames.every((f) => f.startsWith(BASE + '#/s/FB2.') && !new URL(f).search),
+    'jeder QR-Code ist ein Link auf FachByte, Daten nur nach dem #',
+  );
+  const payload = qrFrames.map((f) => f.slice(f.indexOf('#/s/') + 4).split('.')[4]).join('');
   const bytes = Buffer.from(payload.slice(1).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
   const decoded = JSON.parse(inflateRawSync(bytes).toString('utf8'));
   const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
@@ -863,7 +876,81 @@ const qrFrames = [];
     'Kamera-Übertragung: Laptop- und Handy-Stand zusammengeführt',
   );
   check(!(await p.$('.scan video')), 'Kamera wird danach geschlossen');
+  // Link aus dem ersten QR-Code öffnen (wie die Handy-Kamera es tut): Rest wird direkt weitergescannt
+  const q = await cam.newPage();
+  q.on('pageerror', (e) => errors.push('Seitenfehler: ' + e.message));
+  await q.evaluateOnNewDocument((s) => localStorage.setItem('ap1-state-v1', JSON.stringify(s)), PHONE);
+  await q.goto(qrFrames[0], { waitUntil: 'networkidle0' });
+  await sleep(300);
+  check(
+    (await q.evaluate(() => location.hash)) === '#/empfangen',
+    'QR-Link: Daten sofort aus Adresszeile und Verlauf entfernt',
+  );
+  check(!(await q.$('dialog[open]')), 'QR-Link: keine Startfragen vor der Übertragung');
+  let asked = false;
+  for (let t = 0; t < 60 && !asked; t++) {
+    await sleep(500);
+    asked = (await q.$eval('h1', (e) => e.textContent).catch(() => '')).includes('übernehmen?');
+  }
+  check(asked, 'QR-Link: Kamera liest die restlichen Teile, dann Rückfrage');
+  const before = await q.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
+  check(!before.lessons['fk01:l1'], 'QR-Link: nichts übernommen ohne Bestätigung');
+  await clickText(q, 'Übernehmen');
+  await sleep(400);
+  const after = await q.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
+  check(
+    after.lessons['fk01:l1']?.done && after.lessons['fk02:l1']?.sec === 3,
+    'QR-Link: nach „Übernehmen“ beide Stände zusammengeführt',
+  );
   await cam.close();
+}
+
+{
+  // Kleiner Lernstand: ein einziger QR-Code, Link öffnen genügt
+  const p = await newPage({ state: PHONE });
+  await go(p, '/profil');
+  await clickText(p, 'Senden');
+  await p.waitForSelector('svg.qr');
+  await sleep(200);
+  check((await text(p, '.qrbox')).includes('Ein Teil'), 'kleiner Lernstand: ein einziger QR-Code');
+  await p.close();
+  // Link wie die App bauen: komprimierter Lernstand nach dem #
+  const stateLink = `${BASE}#/s/FB2.test.1.1.z${deflateRawSync(Buffer.from(JSON.stringify(PHONE))).toString('base64url')}`;
+  const q = await newPage();
+  await q.goto(stateLink, { waitUntil: 'networkidle0' });
+  await sleep(300);
+  check((await text(q, 'h1')).includes('übernehmen?'), 'Ein-Teil-Link: sofort Rückfrage, ohne Kamera');
+  await clickText(q, 'Übernehmen');
+  await sleep(300);
+  const got = await q.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
+  check(got.lessons['fk02:l1']?.sec === 3 && got.xp === 30, 'Ein-Teil-Link: Lernstand übernommen');
+  // kaputter Link: verständliche Meldung
+  await q.goto(`${BASE}#/s/FB2.bad1.1.1.zAAAA`, { waitUntil: 'networkidle0' });
+  await sleep(300);
+  check((await text(q, '.warn')).includes('beschädigt'), 'kaputter QR-Link: Hinweis statt Absturz');
+  await q.close();
+}
+{
+  log('\n13. Hell / Dunkel');
+  const p = await newPage({ state: PHONE });
+  await go(p, '/');
+  await clickText(p, 'Dunkel', '.side');
+  check((await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Schalter Dunkel wirkt sofort');
+  const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  check(bg !== 'rgb(244, 241, 251)', 'dunkler Hintergrund');
+  await p.reload({ waitUntil: 'networkidle0' });
+  check(
+    (await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark',
+    'Farbschema bleibt nach Neuladen erhalten',
+  );
+  await clickText(p, 'Auto', '.side');
+  check(
+    (await p.evaluate(() => [document.documentElement.dataset.theme, localStorage.getItem('fachbyte-theme')])).every(
+      (v) => v == null,
+    ),
+    'Auto: folgt wieder dem Gerät, nichts gespeichert',
+  );
+  await p.close();
 }
 
 check(

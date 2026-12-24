@@ -2,9 +2,15 @@
 // Der Stand wird komprimiert und in kleine Teile zerlegt. Jeder Teil wird als QR-Code gezeigt,
 // das andere Gerät liest die Teile mit der Kamera ein und setzt sie wieder zusammen.
 
-const PREFIX = 'FB1';
-/** Zeichen pro QR-Code: klein genug, dass eine Handykamera ihn vom Bildschirm sicher liest */
+// Jeder QR-Code ist ein Link auf die App: <Adresse>#/s/FB2.<Kennung>.<Nr>.<Anzahl>.<Inhalt>
+// So öffnet die normale Handy-Kamera FachByte direkt. Die Daten stehen nur nach dem #,
+// diesen Teil schickt der Browser nie an den Webserver.
+
+const PREFIX = 'FB2';
+/** Zeichen pro QR-Code, wenn mehrere nötig sind: klein genug für eine Handykamera am Bildschirm */
 export const CHUNK = 600;
+/** Bis zu dieser Länge passt alles in einen einzigen, noch gut lesbaren QR-Code */
+export const SINGLE = 1000;
 
 function toBase64Url(bytes: Uint8Array): string {
   let bin = '';
@@ -40,14 +46,35 @@ export async function unpack(text: string): Promise<unknown> {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-/** Zerlegt den Text in nummerierte Teile: FB1|<Kennung>|<Nr>|<Anzahl>|<Inhalt> */
-export function toFrames(payload: string, size = CHUNK): string[] {
+/** Adresse der App ohne # (Ziel der Links in den QR-Codes) */
+export const appBase = () => location.origin + location.pathname;
+
+/** Zerlegt den Text in nummerierte Teile, jeder als Link: <base>#/s/FB2.<Kennung>.<Nr>.<Anzahl>.<Inhalt> */
+export function toFrames(payload: string, base = appBase()): string[] {
   const id = Math.random().toString(36).slice(2, 6);
+  const size = payload.length <= SINGLE ? SINGLE : CHUNK;
   const n = Math.max(1, Math.ceil(payload.length / size));
   return Array.from(
     { length: n },
-    (_, i) => `${PREFIX}|${id}|${i + 1}|${n}|${payload.slice(i * size, (i + 1) * size)}`,
+    (_, i) => `${base}#/s/${PREFIX}.${id}.${i + 1}.${n}.${payload.slice(i * size, (i + 1) * size)}`,
   );
+}
+
+// Teil am Ende eines Links oder als reiner Text. FB1 (mit |) ist das ältere Format ohne Link.
+const FRAME = /(?:^|\/)FB([12])([.|])([a-z0-9]{1,8})\2(\d{1,4})\2(\d{1,4})\2([A-Za-z0-9_-]*)$/;
+
+/** Liest einen Teil aus einem gescannten Text oder Link. null, wenn es kein FachByte-Teil ist. */
+export function parseFrame(text: string) {
+  let t = text.trim();
+  try {
+    t = decodeURIComponent(t);
+  } catch {
+    // ungültige %-Folge: Text unverändert prüfen
+  }
+  const m = FRAME.exec(t);
+  if (!m || (m[1] === '1') !== (m[2] === '|')) return null;
+  const [, , , id, nr, n, body] = m;
+  return { id, i: Number(nr) - 1, total: Number(n), body };
 }
 
 /** Sammelt eingelesene Teile, bis alle da sind. */
@@ -59,11 +86,9 @@ export class FrameCollector {
 
   /** true, wenn der Text ein gültiger Teil war */
   add(text: string): boolean {
-    const m = /^FB1\|([a-z0-9]{1,8})\|(\d{1,4})\|(\d{1,4})\|([A-Za-z0-9_-]*)$/.exec(text);
-    if (!m) return false;
-    const [, id, nr, n, body] = m;
-    const i = Number(nr) - 1;
-    const total = Number(n);
+    const f = parseFrame(text);
+    if (!f) return false;
+    const { id, i, total, body } = f;
     if (total < 1 || i < 0 || i >= total) return false;
     if (id !== this.id) {
       // neue Übertragung gestartet: von vorn sammeln
