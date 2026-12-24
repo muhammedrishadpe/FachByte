@@ -2,6 +2,7 @@
 // danach wird der nächste freigeschaltet (aktives Abrufen statt nur Lesen).
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
+import { Bits } from '@/components/Bits';
 import { Html } from '@/components/Html';
 import { LessonBody } from '@/components/LessonBody';
 import { QuestionCard } from '@/components/QuestionCard';
@@ -116,11 +117,15 @@ function LessonView({ f, l }: { f: Fragenkomplex & { data: FkContent }; l: Lesso
 }
 
 function Finish({ f, l, done, next }: { f: Fragenkomplex; l: Lesson; done: boolean; next?: Lesson }) {
+  const data = useData();
+  // Nur wenn die Lektion gerade eben abgeschlossen wurde, füllt sich ihr Feld sichtbar
+  const [wasDone] = useState(done);
   const [model, setModel] = useState(false);
   const startPractice = useStartPractice();
   if (done)
     return (
       <div className="finish">
+        <Bits data={data} fk={f} next={next?.id} fresh={wasDone ? undefined : l.id} />
         <p>
           <b>Lektion erledigt.</b> Die Karteikarten dazu sind in deiner Wiederholung.
         </p>

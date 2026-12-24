@@ -103,4 +103,4 @@ FachByte ist ein privates, nicht kommerzielles Projekt und steht in keiner Verbi
 Die Gliederung folgt den Themen des Prüfungskatalogs. Texte, Grafiken und Aufgaben sind eigene Inhalte, keine Original-Prüfungsaufgaben.
 
 Für den Code und die Inhalte ist keine Lizenz zur Weiterverwendung erteilt. Für enthaltene Schriften und Bibliotheken gelten deren eigene Lizenzen:
-[Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt), [Bibliotheken](public/licenses/third-party.txt).
+[Gabarito](public/licenses/gabarito-OFL.txt), [Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt), [Bibliotheken](public/licenses/third-party.txt).

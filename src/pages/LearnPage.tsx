@@ -1,5 +1,6 @@
 // Lernpfad: alle 7 Fragenkomplexe in der Reihenfolge des Prüfungskatalogs
 import { Link } from 'react-router';
+import { FkIcon } from '@/components/FkIcon';
 import { FRAGENKOMPLEXE } from '@/content/catalog';
 import { formatShort, today } from '@/lib/dates';
 import { fkProgress, lessonProgress, nextLesson, planFor } from '@/state/selectors';
@@ -27,11 +28,11 @@ export function LearnPage() {
               style={{ '--h': f.hue } as React.CSSProperties}
             >
               <div className="ph">
-                <span className="pn">{f.nr}</span>
+                <FkIcon fk={f.id} hue={f.hue} />
                 <div>
                   <b>{f.full}</b>
                   <span>
-                    {f.lf}
+                    Fragenkomplex {f.nr} · {f.lf}
                     {f.data && ` · ${f.data.lessons.length} Lektionen · ${Math.round(p * 100)} % erledigt`}
                   </span>
                 </div>

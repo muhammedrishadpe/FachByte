@@ -21,7 +21,7 @@ export function Countdown({ exam }: { exam: IsoDate }) {
     return () => clearInterval(id);
   }, [exam]);
   return (
-    <>
+    <div className="countdown">
       <div className="big" translate="no">
         {t.d}
       </div>
@@ -37,6 +37,6 @@ export function Countdown({ exam }: { exam: IsoDate }) {
           <b translate="no">{t.s}</b>Sek.
         </span>
       </div>
-    </>
+    </div>
   );
 }

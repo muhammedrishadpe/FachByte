@@ -1,9 +1,12 @@
 // Übersicht eines Fragenkomplexes: Lektionen, Übungen, Themenkreise
 import { Link, Navigate, useParams } from 'react-router';
+import { Bits } from '@/components/Bits';
+import { FkIcon } from '@/components/FkIcon';
+import { Check } from '@/components/Icons';
 import { TopicList } from '@/components/TopicList';
 import { getFk } from '@/content/catalog';
 import type { Lesson } from '@/content/types';
-import { lessonProgress, topicStats } from '@/state/selectors';
+import { isLessonDone, lessonProgress, topicStats } from '@/state/selectors';
 import type { LessonProgress } from '@/state/types';
 import { useData } from '@/state/store';
 import { useStartPractice } from './HomePage';
@@ -26,7 +29,7 @@ export function LessonList({ fk, lessons, current, progress, withTopic }: ListPr
         return (
           <li key={l.id} className={state}>
             <Link to={`/lernen/${fk}/${l.id}`}>
-              <span className="no">{i + 1}</span>
+              <span className="no">{p.done ? <Check /> : i + 1}</span>
               <span className="tt">
                 <b>{l.title}</b>
                 <span>
@@ -50,16 +53,29 @@ export function FkPage() {
   const f = getFk(fk);
   if (!f?.data) return <Navigate to="/lernen" replace />;
   const d = f.data;
+  const open = d.lessons.filter((l) => !isLessonDone(data, fk, l.id));
+  const nextOpen = open[0]?.id;
   return (
     <>
       <section className="band fkhead" style={{ '--h': f.hue } as React.CSSProperties}>
         <Link className="back" to="/lernen">
           ← Alle Fragenkomplexe
         </Link>
-        <span className="nr">
-          Fragenkomplex {f.nr} · {f.lf}
-        </span>
-        <h1>{f.full}</h1>
+        <div className="fk-title">
+          <FkIcon fk={f.id} hue={f.hue} size="large" />
+          <div>
+            <span className="nr">
+              Fragenkomplex {f.nr} · {f.lf}
+            </span>
+            <h1>{f.full}</h1>
+          </div>
+        </div>
+        <div className="fk-state">
+          <Bits data={data} fk={f} next={nextOpen} />
+          <span>
+            {d.lessons.length - open.length} von {d.lessons.length} Lektionen erledigt
+          </span>
+        </div>
         <div className="row">
           <button type="button" className="btn" onClick={() => startPractice('mix', fk)}>
             Aufgaben üben

@@ -1,4 +1,6 @@
 // Symbole der Hauptnavigation (einfache Linien, gut erkennbar auch klein)
+import type { PracticeMode } from '@/state/session';
+
 const paths: Record<string, React.ReactNode> = {
   heute: <path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" />,
   lernen: <path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-5a2 2 0 00-2 2v13a2 2 0 012-2h5z" />,
@@ -29,10 +31,62 @@ const paths: Record<string, React.ReactNode> = {
   ),
 };
 
+/** Symbole der Übungsarten */
+const practice: Record<PracticeMode, React.ReactNode> = {
+  due: <path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4M12 8v4l3 2" />,
+  mix: <path d="M4 7h3l9 10h4M4 17h3l2.5-3M13.5 9.5L16 7h4M18 5l2 2-2 2M18 15l2 2-2 2" />,
+  cards: (
+    <>
+      <rect x="4" y="8" width="13" height="12" rx="2" />
+      <path d="M8 5h10a2 2 0 0 1 2 2v9" />
+    </>
+  ),
+  calc: paths.rechnen,
+  weak: <path d="M4 20V15M9.5 20V11M15 20V8M20.5 20V4" />,
+  lesson: paths.lernen,
+};
+
+export function PracticeIcon({ mode }: { mode: PracticeMode }) {
+  return (
+    <span className="tile-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">{practice[mode]}</svg>
+    </span>
+  );
+}
+
 export function NavIcon({ name }: { name: keyof typeof paths }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       {paths[name]}
+    </svg>
+  );
+}
+
+/** Logo: ein Byte aus acht Bits. Fünf sind gelernt, das orange ist als Nächstes dran. */
+export function Logo() {
+  return (
+    <svg className="logo" viewBox="0 0 40 28" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <rect
+          key={i}
+          x={1 + (i % 4) * 10}
+          y={i < 4 ? 1 : 15}
+          width="8"
+          height="12"
+          rx="2.5"
+          fill={i === 5 ? '#ff9a55' : '#ffffff'}
+          opacity={i > 5 ? 0.28 : 1}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Haken für erledigte Lektionen */
+export function Check() {
+  return (
+    <svg className="check-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
 }
