@@ -684,6 +684,20 @@ log('\n10. Sicherheit');
     return window.__xss === undefined;
   });
   check(inline, 'eingeschleuste Inline-Skripte werden nicht ausgeführt');
+  const framed = await s.evaluate(async () => {
+    const f = document.createElement('iframe');
+    f.src = location.pathname;
+    document.body.append(f);
+    await new Promise((r) => (f.onload = r));
+    await new Promise((r) => setTimeout(r, 500));
+    const found = { app: !!f.contentDocument.querySelector('.app'), text: f.contentDocument.body.innerText };
+    f.remove();
+    return found;
+  });
+  check(
+    !framed.app && framed.text.includes('eigenen Tab'),
+    'eingebettet auf einer anderen Seite startet die App nicht',
+  );
   // manipulierte Daten im Speicher dürfen nichts kaputt machen
   await s.evaluate(() =>
     localStorage.setItem(

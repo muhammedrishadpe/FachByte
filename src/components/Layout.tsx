@@ -33,6 +33,7 @@ const SYNC_TEXT = {
   busy: 'wird abgeglichen …',
   live: 'auf allen Geräten aktuell',
   offline: 'offline, wird nachgeholt',
+  full: 'Abgleich heute nicht möglich',
   error: 'Abgleich gestört',
 };
 

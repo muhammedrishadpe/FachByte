@@ -61,7 +61,8 @@ export function PrivacyPage() {
               <li>
                 <b>Was Google sieht:</b> deine IP-Adresse und Browserkennung (laut Google in der Regel wenige Tage
                 gespeichert), eine zufällige Kennung, die Zeitpunkte und die Größe der verschlüsselten Daten. Kein Name,
-                keine E-Mail-Adresse, kein Konto.
+                keine E-Mail-Adresse, kein Konto. Zum Schutz vor Missbrauch zählt die Datenbank, wie viele Kopien pro
+                Tag neu angelegt werden, und merkt sich dazu Zeitpunkt und Kennung der letzten.
               </li>
               <li>
                 <b>Rechtsgrundlage:</b> Bereitstellung der von dir gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO).

@@ -65,8 +65,12 @@ export function ConnectPage() {
       {current && current !== code && (
         <p className="warn">Dieses Gerät ist schon mit einem anderen Code verbunden. Diese Verbindung wird ersetzt.</p>
       )}
+      <p className="warn">
+        Verbinde nur deine eigenen Geräte. Hat dir jemand diesen Link geschickt? Dann brich ab, sonst kann diese Person
+        deinen Lernstand lesen und ändern.
+      </p>
       <p className="muted">
-        Verbinde nur deine eigenen Geräte. Der Lernstand wird verschlüsselt bei Google (Belgien) gespeichert.{' '}
+        Der Lernstand wird verschlüsselt bei Google (Belgien) gespeichert.{' '}
         <Link className="inline-link" to="/datenschutz">
           Mehr zum Datenschutz
         </Link>

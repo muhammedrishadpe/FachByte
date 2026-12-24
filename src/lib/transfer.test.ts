@@ -31,6 +31,12 @@ describe('Übertragung per QR-Code', () => {
     expect(sanitize(await unpack(c.payload()))).toEqual(s);
   });
 
+  it('bricht ab, wenn winzige Daten beim Entpacken riesig werden', async () => {
+    const bomb = await pack('0'.repeat(20_000_000));
+    expect(bomb.length).toBeLessThan(100_000);
+    await expect(unpack(bomb)).rejects.toThrow('zu groß');
+  });
+
   it('bleibt auch bei vollem Katalog bei wenigen Dutzend Codes', async () => {
     const frames = toFrames(await pack(bigState()), BASE);
     expect(frames.length).toBeLessThan(60);

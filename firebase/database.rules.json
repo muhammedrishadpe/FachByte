@@ -2,10 +2,18 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "n": {
+      ".write": "newData.child('t').val() === now && newData.child('c').val() <= 100 && newData.child('c').val() === (data.exists() && data.child('t').val() - data.child('t').val() % 86400000 === now - now % 86400000 ? data.child('c').val() + 1 : 1)",
+      ".validate": "newData.hasChildren(['c', 't', 'id'])",
+      "c": { ".validate": "newData.isNumber()" },
+      "t": { ".validate": "newData.isNumber()" },
+      "id": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{32}$/)" },
+      "$other": { ".validate": false }
+    },
     "v": {
       "$id": {
         ".read": "$id.matches(/^[0-9a-f]{32}$/)",
-        ".write": "$id.matches(/^[0-9a-f]{32}$/) && (!newData.exists() || (data.exists() ? newData.child('p').val() === data.child('r').val() : newData.child('p').val() === ''))",
+        ".write": "$id.matches(/^[0-9a-f]{32}$/) && (!newData.exists() || (data.exists() ? newData.child('p').val() === data.child('r').val() : newData.child('p').val() === '' && newData.parent().parent().child('n/id').val() === $id))",
         ".validate": "newData.hasChildren(['r', 'p', 'd', 't'])",
         "r": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{32}$/)" },
         "p": { ".validate": "newData.isString() && newData.val().length <= 32" },

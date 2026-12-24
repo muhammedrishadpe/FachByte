@@ -40,7 +40,7 @@ const securityHeaders = (): Plugin => ({
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), ...(forArtifact ? [] : [securityHeaders()])],
-  define: { __SYNC_URL__: JSON.stringify(syncUrl) },
+  define: { __SYNC_URL__: JSON.stringify(syncUrl), __ARTIFACT__: JSON.stringify(forArtifact) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: { target: 'es2022', sourcemap: false, assetsInlineLimit: 0 },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
