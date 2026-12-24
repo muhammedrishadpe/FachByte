@@ -2024,6 +2024,15 @@
     flex-direction: column;
     gap: 4px;
   }
+  .sb-note {
+    margin-top: -4px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--ink2);
+  }
+  .sb-row span.sb-done {
+    color: var(--ok);
+  }
   .sb-row {
     display: flex;
     justify-content: space-between;
@@ -2079,7 +2088,7 @@
       font-size: 12px;
     }
     .sb-goal {
-      flex: 1;
+      flex: none;
       flex-direction: row;
       align-items: center;
       gap: 8px;
@@ -2087,12 +2096,14 @@
     .sb-goal .sb-row {
       flex: none;
     }
+    .sb-streak span:first-child,
+    .sb-note,
     .sb-goal .bar {
+      display: none;
+    }
+    .sb-total {
       flex: 1;
       min-width: 40px;
-    }
-    .sb-streak span:first-child {
-      display: none;
     }
     .main {
       padding-bottom: 130px;

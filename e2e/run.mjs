@@ -235,6 +235,15 @@ check(fails.length === 0, `${lessonCount} Lektionen durchgearbeitet, alle Kontro
   check(done === lessonCount, `alle ${done} Lektionen als erledigt gespeichert`);
   check(Object.keys(s.srs).length > 50, `${Object.keys(s.srs).length} Karteikarten in der Wiederholung`);
   check(s.badges.first && s.badges.fk01 && s.badges.fk03, 'Erfolge für erste Lektion, FK01 und FK03 freigeschaltet');
+  const taskMax = FKS.flatMap((f) => f.data.questions).reduce((sum, q) => sum + q.lv, 0);
+  const [earned, max] = (await text(p, '.score-badge .sb-num'))
+    .replace(/\./g, '')
+    .split('/')
+    .map((x) => Number(x.trim()));
+  check(
+    earned === lessonCount * 5 && max === lessonCount * 5 + taskMax,
+    `Gesamtpunkte nach allen Lektionen ${earned} / ${max} (je Lektion 5, Aufgaben bis ${taskMax})`,
+  );
 }
 
 // Gesperrte Abschnitte: frische Lektion ohne Fortschritt
@@ -308,12 +317,20 @@ log('\n3. Lektion: Sperre, falsche Antwort, Widgets');
 
 // ======================================================================= 4. Üben
 log('\n4. Alle Übungsarten');
-/** XP-Zahl aus dem Punktestand in der Seitenleiste */
-const badgeXp = async (pg) => Number((await text(pg, '.score-badge .sb-num')).replace(/\D/g, ''));
+/** XP von heute aus dem Punktestand in der Seitenleiste */
+const badgeXp = async (pg) =>
+  Number((await text(pg, '.score-badge .sb-goal .sb-row span:last-child')).split('/')[0].trim());
+/** Gesamtpunkte [erreicht, Maximum] aus der Seitenleiste */
+const badgeTotal = async (pg) =>
+  (await text(pg, '.score-badge .sb-num'))
+    .replace(/\./g, '')
+    .split('/')
+    .map((x) => Number(x.trim()));
 for (const r of ['/', '/lernen', '/lernen/fk01/l1', '/ueben', '/pruefung', '/plan', '/profil']) {
   await go(p, r);
   const visible = await p.$eval('.score-badge', (e) => !!e.offsetParent).catch(() => false);
-  check(visible && (await badgeXp(p)) >= 0, `Punktestand in der Seitenleiste sichtbar: ${r}`);
+  const [earned, max] = await badgeTotal(p);
+  check(visible && max > 0 && earned >= 0 && earned <= max, `Punktestand in der Seitenleiste sichtbar: ${r}`);
 }
 async function runPractice(tile, { wrongEvery = 0 } = {}) {
   await go(p, '/ueben');
@@ -324,6 +341,7 @@ async function runPractice(tile, { wrongEvery = 0 } = {}) {
   let max = null;
   const panelPoints = async () => (await text(p, '.score-panel .sp-num')).replace(/\s+/g, '');
   const xpBefore = await badgeXp(p);
+  const totalBefore = (await badgeTotal(p))[0];
   for (let k = 0; k < 60; k++) {
     if (await p.$('.score')) break;
     max ??= (await panelPoints()).split('/')[1];
@@ -357,6 +375,10 @@ async function runPractice(tile, { wrongEvery = 0 } = {}) {
     fails.push(
       `${tile}: Punkte in der Seitenleiste nicht um ${gained} XP gestiegen (${xpBefore} → ${await badgeXp(p)})`,
     );
+  const totalAfter = (await badgeTotal(p))[0];
+  if (totalAfter < totalBefore) fails.push(`${tile}: Gesamtpunkte sind gesunken`);
+  if (tile === 'Aufgabenmix' && !wrongEvery && totalAfter <= totalBefore)
+    fails.push(`${tile}: Gesamtpunkte sind nach richtig gelösten Aufgaben nicht gestiegen`);
   log(`  ${tile}: ${n} Aufgaben/Karten, Ergebnis ${score}`);
   return { n, score, wrongCount };
 }

@@ -3,6 +3,7 @@ import { FRAGENKOMPLEXE, fkMinutes, getFk, readyFks } from '@/content/catalog';
 import type { Flashcard, PoolQuestion } from '@/content/types';
 import { addDays, isIsoDate, today } from '@/lib/dates';
 import { makePlan } from '@/lib/plan';
+import { catalogPoints } from '@/lib/points';
 import { weightedScore } from '@/lib/progress';
 import { isDue } from '@/lib/srs';
 import type { LearnState } from './types';
@@ -50,6 +51,16 @@ export function lessonOfItem(fkId: string, itemId: string): string | null {
 export function isLearned(s: LearnState, item: StudyItem): boolean {
   const lesson = lessonOfItem(item.fk, item.id);
   return lesson ? isLessonDone(s, item.fk, lesson) : false;
+}
+
+/** Fester Gesamtpunktestand über alle vorhandenen Lektionen und Aufgaben */
+export function catalogScore(s: LearnState) {
+  const fks = readyFks();
+  const lessons = fks.flatMap((f) => f.data.lessons.map((l) => ({ done: isLessonDone(s, f.id, l.id) })));
+  const tasks = fks.flatMap((f) =>
+    itemsOf(f.id).questions.map((q) => ({ lv: q.lv, solved: !!s.answers[q.key]?.h.includes(1) })),
+  );
+  return { ...catalogPoints(lessons, tasks), fksReady: fks.length, fksTotal: FRAGENKOMPLEXE.length };
 }
 
 export const dueItems = (s: LearnState) => allItems().filter((i) => isDue(s.srs[i.key]));
