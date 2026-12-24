@@ -1,13 +1,14 @@
 // Lernplan: Einstellungen mit Live-Berechnung, Zeitplan je Fragenkomplex und Woche für Woche
 import { useEffect, useState } from 'react';
-import { Bar } from '@/components/Bar';
+import { Bits } from '@/components/Bits';
+import { FkIcon } from '@/components/FkIcon';
 import { PlanSummary, SettingsFields } from '@/components/SettingsForm';
 import { FRAGENKOMPLEXE } from '@/content/catalog';
 import { formatShort, today } from '@/lib/dates';
 import { formatHours } from '@/lib/numbers';
 import { STUDY_FACTOR } from '@/lib/plan';
 import { saveSettings } from '@/state/actions';
-import { fkProgress, openMinutes, planFor, settingsError, settingsOf } from '@/state/selectors';
+import { nextLesson, openMinutes, planFor, settingsError, settingsOf } from '@/state/selectors';
 import { useData } from '@/state/store';
 
 export function PlanPage() {
@@ -30,6 +31,7 @@ export function PlanPage() {
 
   const plan = error ? null : planFor(data, value);
   const left = openMinutes(data);
+  const next = nextLesson(data);
   const t = today();
   return (
     <>
@@ -57,17 +59,19 @@ export function PlanPage() {
               {FRAGENKOMPLEXE.map((f) => {
                 const span = plan.spans[f.id];
                 return (
-                  <div key={f.id} className="fkp" style={{ '--h': f.hue } as React.CSSProperties}>
-                    <span className="nr">{f.nr}</span>
+                  <div key={f.id} className="fkp">
+                    <FkIcon fk={f.id} hue={f.hue} size="sm" />
                     <span className="nm">
-                      <b>{f.title}</b>
+                      <b>
+                        <span className="nr">{f.nr}</span> {f.title}
+                      </b>
                       <span>
                         {span
                           ? `${formatShort(span.from)} bis ${formatShort(span.to)} · noch ca. ${formatHours(Math.round(left[f.id] * STUDY_FACTOR))} Std.`
                           : 'erledigt'}
                       </span>
                     </span>
-                    <Bar value={fkProgress(data, f.id)} label={`Fortschritt ${f.nr} ${f.title}`} />
+                    <Bits data={data} fk={f} next={next?.fk.id === f.id ? next.lesson.id : undefined} />
                   </div>
                 );
               })}

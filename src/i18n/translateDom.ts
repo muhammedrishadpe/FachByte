@@ -9,7 +9,7 @@
 import { translateAsync, useI18n } from './translator';
 
 const SKIP =
-  'script,style,svg,input,textarea,code,.logo,.formel,.mono,.steps,[translate="no"],.cd,.big,.nr,.pn,.no,.np,.gantt,.de-terms,.clock,[data-tr]';
+  'script,style,svg,input,textarea,code,.logo,.brand-name,.formel,.mono,.steps,[translate="no"],.cd,.big,.nr,.pn,.no,.np,.gantt,.de-terms,.clock,[data-tr]';
 const INLINE = new Set(['B', 'STRONG', 'I', 'EM', 'SPAN', 'A', 'SUB', 'SUP', 'BR', 'SMALL', 'U', 'CODE']);
 const ATTRS = ['aria-label', 'placeholder'];
 const hasWords = (s: string | null) => !!s && /\p{L}{2,}/u.test(s);

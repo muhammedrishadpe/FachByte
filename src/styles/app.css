@@ -6,6 +6,12 @@
 @import 'tailwindcss';
 
 @font-face {
+  font-family: Gabarito;
+  src: url(../assets/fonts/gabarito.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
   font-family: Inter;
   src: url(../assets/fonts/inter.woff2) format('woff2');
   font-weight: 100 900;
@@ -86,6 +92,7 @@
     --onside: #d8d0f0;
     --shadow: 0 1px 2px rgb(40 20 90 / 0.05), 0 8px 28px rgb(60 30 140 / 0.08);
     --r: 18px;
+    --display: Gabarito, Inter, system-ui, sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   }
   :root[data-theme='light'] {
@@ -225,15 +232,15 @@
     font-weight: 700;
   }
   .logo {
-    display: grid;
-    place-items: center;
     width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--acc);
-    color: var(--onacc);
-    font-size: 13px;
-    letter-spacing: 0.02em;
+    height: 28px;
+    flex: none;
+  }
+  .brand-name {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
   }
   .nav {
     display: flex;
@@ -314,8 +321,8 @@
     font-size: 15px;
   }
   .nr {
-    font-family: var(--mono);
-    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
     color: var(--ink2);
   }
   .row {
@@ -472,32 +479,8 @@
     border-radius: 8px;
     transition: width 0.4s;
   }
-  .prog {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .pr {
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) minmax(80px, 30%) 72px;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 6px;
-    text-decoration: none;
-    color: var(--ink);
-    border-bottom: 1px solid var(--line);
-  }
-  .pr .bar i,
   .fkc .bar i {
     background: hsl(var(--h) 62% 48%);
-  }
-  .pr .pc {
-    text-align: right;
-    font-size: 14px;
-    color: var(--ink2);
-  }
-  .pr.soon .nm {
-    color: var(--ink2);
   }
   .tkl {
     list-style: none;
@@ -1362,13 +1345,6 @@
     .osi {
       grid-template-columns: minmax(0, 1fr);
     }
-    .pr {
-      grid-template-columns: 32px minmax(0, 1fr) 64px;
-    }
-    .pr .bar {
-      grid-column: 2/4;
-      grid-row: 2;
-    }
   }
   @media (max-width: 600px) {
     table {
@@ -1445,29 +1421,6 @@
   }
   .ph span {
     font-size: 14px;
-    color: var(--ink2);
-  }
-  .pn {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    flex: none;
-    font-weight: 700;
-    font-family: var(--mono);
-    background: var(--panel);
-    border: 2px solid hsl(var(--h) 55% 50%);
-    color: hsl(var(--h) 55% 40%);
-    position: relative;
-    z-index: 1;
-  }
-  .pfk.full .pn {
-    background: hsl(var(--h) 55% 45%);
-    color: #fff;
-  }
-  .pfk.soon .pn {
-    border-style: dashed;
     color: var(--ink2);
   }
   .pfk > .lessons,
@@ -2273,11 +2226,6 @@
   .brand {
     color: #fff;
   }
-  .logo {
-    background: linear-gradient(135deg, #ff8a3d, #c2410c);
-    color: #fff;
-    border-radius: 12px;
-  }
   .nav a {
     color: var(--onside);
     border-radius: 999px;
@@ -2287,9 +2235,8 @@
     color: #fff;
   }
   .nav a.active {
-    background: #c2410c;
-    color: #fff;
-    box-shadow: 0 6px 18px rgb(194 65 12 / 0.35);
+    background: #fff;
+    color: #4b23a8;
   }
   .side .save,
   .side .legal-link {
@@ -2383,10 +2330,12 @@
     box-shadow: var(--shadow);
   }
   .task.main {
-    background: linear-gradient(135deg, #c94a10, #9a3412);
+    position: relative;
+    padding: 22px 76px 22px 22px;
+    background: #c2410c;
     color: #fff;
     border-color: transparent;
-    box-shadow: 0 10px 26px rgb(194 65 12 / 0.3);
+    box-shadow: none;
   }
   .task.main .k,
   .task.main .m {
@@ -2516,10 +2465,7 @@
     font-weight: 600;
   }
 
-  /* Fortschritt pro Fragenkomplex mit Status */
-  .pr {
-    grid-template-columns: 40px minmax(0, 1fr) minmax(80px, 28%) 64px 84px;
-  }
+  /* Status eines Fragenkomplexes */
   .st {
     justify-self: end;
     padding: 3px 12px;
@@ -2551,12 +2497,6 @@
     .hero-art {
       width: 120px;
       opacity: 0.5;
-    }
-    .pr {
-      grid-template-columns: 34px minmax(0, 1fr) 72px;
-    }
-    .pr .pc {
-      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -2683,7 +2623,7 @@
     color: var(--onside);
   }
   .side .theme-switch button[aria-pressed='true'] {
-    background: #c2410c;
+    background: rgb(255 255 255 / 0.18);
     color: #fff;
   }
 }
@@ -2745,6 +2685,473 @@
   @media (max-width: 900px) {
     .theme-fab {
       display: inline-flex;
+    }
+  }
+}
+
+/* ---------------- Design 3: Lernstand in Bits ----------------
+   Leitidee: Ein Byte besteht aus Bits, der Prüfungskatalog aus Lektionen. Jede Lektion ist ein Feld,
+   das sich füllt. Orange markiert überall nur den nächsten Schritt.
+   Überschriften in Gabarito, Fließtext bleibt in Inter (gut lesbar bei langen Texten). */
+@layer components {
+  h1,
+  h2,
+  h3,
+  .big,
+  .task b,
+  .tile b,
+  .ph b,
+  .donut-num,
+  .sb-num,
+  .sp-num,
+  .stats b,
+  .psum .nums b,
+  .score .big {
+    font-family: var(--display);
+  }
+  h1 {
+    font-size: clamp(34px, 4.6vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h2,
+  .lsec h2 {
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 19px;
+  }
+  .dash-card h2 {
+    font-size: 20px;
+  }
+  .task b,
+  .tile b,
+  .ph b {
+    font-size: 21px;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .band:not(.fkhead) + .band {
+    padding-top: 14px;
+  }
+
+  /* Bild je Fragenkomplex */
+  .fk-icon {
+    --tint: var(--light, hsl(var(--h) 75% 91%)) var(--dark, hsl(var(--h) 32% 20%));
+    --soft: var(--light, #fff) var(--dark, hsl(var(--h) 30% 32%));
+    --solid: var(--light, hsl(var(--h) 68% 62%)) var(--dark, hsl(var(--h) 60% 62%));
+    --stroke: var(--light, hsl(var(--h) 55% 26%)) var(--dark, hsl(var(--h) 80% 92%));
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--tint);
+  }
+  .fk-icon svg {
+    width: 68%;
+    height: 68%;
+    fill: none;
+    stroke: var(--stroke);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .fk-icon .fill {
+    fill: var(--soft);
+  }
+  .fk-icon .solid {
+    fill: var(--solid);
+  }
+  .fk-icon .thick {
+    stroke-width: 5;
+  }
+  .fk-icon.sm {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+  .fk-icon.large {
+    width: clamp(64px, 9vw, 104px);
+    height: clamp(64px, 9vw, 104px);
+    border-radius: 26px;
+  }
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 6px;
+    border-radius: 14px;
+    background: var(--accbg);
+  }
+  .tile-icon svg,
+  .check-icon,
+  .task .go {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--acc);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .tile .fk-icon {
+    margin-bottom: 6px;
+  }
+
+  /* Felder: eine Lektion = ein Bit */
+  .bits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .bits i {
+    width: 20px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--light, #e4dbf8) var(--dark, #342a55);
+  }
+  .bits .done {
+    background: var(--acc);
+  }
+  .bits .part {
+    background: linear-gradient(to top, var(--acc) 45%, var(--light, #e4dbf8) var(--dark, #342a55) 45%);
+  }
+  .bits .next {
+    background: var(--cta);
+  }
+  .bits .fresh {
+    animation: bit-set 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.25s backwards;
+  }
+  @keyframes bit-set {
+    from {
+      background: var(--cta);
+      transform: scaleY(0.2);
+    }
+  }
+  .board-note {
+    margin-top: -8px;
+  }
+  .board {
+    padding: 8px;
+    border-radius: 24px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .lane {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 350px 84px;
+    align-items: center;
+    gap: 16px;
+    padding: 9px 12px;
+    border-radius: 16px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .lane:hover {
+    background: var(--accbg);
+  }
+  .lane .nr {
+    margin-right: 4px;
+    font-weight: 500;
+  }
+
+  /* Start */
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 28px;
+    border: 0;
+    padding-top: 22px;
+  }
+  .hero .count {
+    min-height: 0;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: 32px;
+    background: var(--hero);
+  }
+  .hero .count .big {
+    font-size: clamp(88px, 11vw, 148px);
+    font-weight: 800;
+    line-height: 0.82;
+  }
+  .hero .count .cap {
+    margin-top: 18px;
+  }
+  .week {
+    margin-top: 20px;
+  }
+  .hero .todo {
+    padding: 8px 0;
+  }
+  .task .go {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    padding: 10px;
+    border-radius: 50%;
+    background: #fff;
+    stroke: #c2410c;
+    stroke-width: 2.6;
+    transition: transform 0.2s;
+  }
+  .task.main:hover .go {
+    transform: translateX(4px);
+  }
+  .task.main .k,
+  .task.main .m {
+    opacity: 1;
+  }
+  .task.main {
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+  .task.main b {
+    font-size: 25px;
+  }
+  .band.dash + .band.two {
+    padding-top: 36px;
+  }
+
+  /* Lernplan */
+  .fkplan {
+    gap: 4px;
+  }
+  .fkp {
+    grid-template-columns: 42px minmax(0, 1fr) 350px;
+    gap: 6px 16px;
+  }
+  .fkp .nr {
+    font-family: inherit;
+    font-weight: 500;
+  }
+
+  /* Lernpfad und Fragenkomplex */
+  .pfk::before {
+    left: 27px;
+    top: 64px;
+  }
+  .ph {
+    align-items: center;
+  }
+  .pfk > .lessons,
+  .pfk > .row,
+  .pfk > p {
+    margin-left: 72px;
+  }
+  .lessons .done .no {
+    background: var(--okbg);
+    border-color: transparent;
+  }
+  .check-icon {
+    width: 20px;
+    height: 20px;
+    stroke: var(--ok);
+    stroke-width: 3;
+  }
+  .lessons .cur a {
+    border-color: var(--cta);
+    background: var(--panel);
+  }
+  .lessons .cur .no {
+    border-color: var(--cta);
+    background: var(--cta);
+    color: var(--oncta);
+  }
+  .lessons .cur .st {
+    color: var(--cta);
+  }
+  .lessons .st {
+    text-transform: none;
+  }
+  .fk-title {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .fk-state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 14px 0 20px;
+    color: var(--ink2);
+  }
+  .finish .bits {
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 1100px) {
+    .lane {
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      gap: 6px 14px;
+    }
+    .lane .bits {
+      grid-column: 2 / 4;
+      grid-row: 2;
+    }
+    .fkp {
+      grid-template-columns: 42px minmax(0, 1fr);
+    }
+    .fkp .bits {
+      grid-column: 2;
+    }
+  }
+  @media (min-width: 901px) {
+    .band.dash {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    }
+  }
+  @media (max-width: 900px) {
+    /* Der Farbschema-Knopf bleibt oben auf der Seite und verdeckt beim Lesen keinen Text */
+    .theme-fab {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+    }
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      padding-top: 12px;
+    }
+    .hero .count {
+      padding: 20px;
+      border-radius: 26px;
+    }
+    .hero-art,
+    .week {
+      display: none;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px 16px;
+      align-items: end;
+    }
+    .hero .count .big {
+      grid-row: 1 / 3;
+      font-size: 92px;
+    }
+    .hero .count .cap {
+      margin: 34px 0 0;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .cd {
+      margin: 0;
+      gap: 14px;
+      font-size: 12px;
+    }
+    .cd b {
+      font-size: 20px;
+    }
+    .count .sub {
+      margin: 2px 0 0;
+      font-size: 15px;
+    }
+    /* Untere Navigation: heller Punkt hinter dem Symbol statt Kreis um alles */
+    .nav a.active {
+      background: none;
+      color: #fff;
+    }
+    .nav svg {
+      width: 44px;
+      height: 28px;
+      padding: 3px;
+      border-radius: 999px;
+    }
+    .nav a.active svg {
+      background: #fff;
+      color: #4b23a8;
+    }
+    .sb-num,
+    .sb-row {
+      white-space: nowrap;
+    }
+    .sb-gain {
+      position: absolute;
+      left: 0;
+      right: auto;
+      top: -30px;
+    }
+  }
+  @media (max-width: 600px) {
+    .band {
+      padding-block: 20px;
+    }
+    .bits {
+      gap: 3px;
+    }
+    .bits i {
+      width: 16px;
+      height: 22px;
+      border-radius: 5px;
+    }
+    .lane .bits,
+    .fkp .bits {
+      grid-column: 1 / -1;
+    }
+    .lane {
+      padding-block: 12px;
+    }
+    .task.main {
+      padding: 18px 68px 18px 18px;
+    }
+    .task.main b {
+      font-size: 21px;
+    }
+    .task .go {
+      right: 14px;
+      width: 40px;
+      height: 40px;
+    }
+    .pfk > .lessons,
+    .pfk > .row,
+    .pfk > p {
+      margin-left: 0;
+    }
+    .fk-title {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* Lektionen: Titel bekommt die volle Breite, der Haken sagt schon „erledigt“ */
+    .lessons a {
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      padding: 14px;
+    }
+    .lessons .tt {
+      flex: 1 1 calc(100% - 60px);
+    }
+    .lessons .st {
+      margin-left: 50px;
+    }
+    .lessons .st:empty {
+      display: none;
+    }
+    .lessons .done .st {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bits .fresh {
+      animation: none;
+    }
+    .task.main:hover .go {
+      transform: none;
     }
   }
 }

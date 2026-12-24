@@ -4,7 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useStore } from '@/state/store';
 import { useUi } from '@/state/ui';
 import { useSync } from '@/sync/sync';
-import { NavIcon } from './Icons';
+import { Logo, NavIcon } from './Icons';
 import { LanguageDialog } from './LanguageDialog';
 import { LanguagePicker } from './LanguagePicker';
 import { ThemeSwitch, ThemeToggle } from './ThemeSwitch';
@@ -57,10 +57,10 @@ export function Layout() {
       <ThemeToggle />
       <aside className="side">
         <Link className="brand" to="/">
-          <span className="logo" aria-hidden="true">
-            AP1
+          <Logo />
+          <span className="brand-name" translate="no">
+            FachByte
           </span>
-          <span>Lernplattform</span>
         </Link>
         <ThemeSwitch />
         <nav className="nav" aria-label="Hauptnavigation">

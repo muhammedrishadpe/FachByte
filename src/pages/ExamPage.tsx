@@ -1,5 +1,6 @@
 // Prüfung: Auswahl der Mini-Prüfungen und bisherige Ergebnisse
 import { useNavigate } from 'react-router';
+import { FkIcon } from '@/components/FkIcon';
 import { readyFks } from '@/content/catalog';
 import { formatDate } from '@/lib/dates';
 import { EXAM_MINUTES, EXAM_QUESTIONS } from '@/lib/exam';
@@ -22,6 +23,7 @@ export function ExamPage() {
         <div className="tiles">
           {readyFks().map((f) => (
             <button key={f.id} type="button" className="tile" onClick={() => navigate(`/pruefung/${f.id}`)}>
+              <FkIcon fk={f.id} hue={f.hue} />
               <b>
                 Mini-Prüfung {f.nr}: {f.title}
               </b>

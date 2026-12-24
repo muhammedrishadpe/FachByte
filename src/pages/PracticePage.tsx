@@ -1,4 +1,5 @@
 // Üben: Auswahl der Übungsart. Geübt wird nur, was in abgeschlossenen Lektionen gelernt wurde.
+import { PracticeIcon } from '@/components/Icons';
 import { allItems, dueItems, isLearned, scoreOf } from '@/state/selectors';
 import type { PracticeMode } from '@/state/session';
 import { useData } from '@/state/store';
@@ -51,6 +52,7 @@ export function PracticePage() {
       <div className="tiles">
         {tiles.map((t) => (
           <button key={t.mode} type="button" className="tile" disabled={!t.count} onClick={() => startPractice(t.mode)}>
+            <PracticeIcon mode={t.mode} />
             <b>{t.title}</b>
             <span>{t.text}</span>
             <span className="n">{t.count} verfügbar</span>

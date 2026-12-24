@@ -117,8 +117,8 @@ export function PrivacyPage() {
         </p>
         <ul>
           <li>
-            Schriften Inter und JetBrains Mono, SIL Open Font License 1.1: <a href="licenses/inter-OFL.txt">Inter</a>,{' '}
-            <a href="licenses/jetbrains-mono-OFL.txt">JetBrains Mono</a>
+            Schriften, SIL Open Font License 1.1: <a href="licenses/gabarito-OFL.txt">Gabarito</a>,{' '}
+            <a href="licenses/inter-OFL.txt">Inter</a>, <a href="licenses/jetbrains-mono-OFL.txt">JetBrains Mono</a>
           </li>
           <li>
             Bibliotheken (React, React Router, Zustand, uqr, jsQR und weitere, MIT und Apache-2.0):{' '}

@@ -1,8 +1,10 @@
 // Startseite: Countdown zur Prüfung, was heute dran ist, Fortschritt, Stärken und Schwächen
 import { Link, useNavigate } from 'react-router';
+import { Bits } from '@/components/Bits';
 import { Bar } from '@/components/Bar';
 import { Countdown } from '@/components/Countdown';
 import { HeroArt, Ring, WeekChart } from '@/components/Dashboard';
+import { FkIcon } from '@/components/FkIcon';
 import { TopicList } from '@/components/TopicList';
 import { FRAGENKOMPLEXE, readyFks } from '@/content/catalog';
 import { formatDate, formatLong, formatShort, today } from '@/lib/dates';
@@ -66,7 +68,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="band hero">
         <div className="count">
           <HeroArt />
           {settings.date ? (
@@ -136,6 +138,9 @@ export function HomePage() {
               </span>
               <b>{next.lesson.title}</b>
               <span className="m">ca. {next.lesson.min} Minuten</span>
+              <svg className="go" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </Link>
           ) : (
             <div className="task">
@@ -168,43 +173,35 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="band dash">
-        <Ring
-          value={lessons.length ? lessonsDone / lessons.length : 0}
-          label="Lektionen"
-          sub={`${lessonsDone} von ${lessons.length} Lektionen erledigt`}
-        />
-        <Ring
-          value={score.max ? score.earned / score.max : 0}
-          label="Gesamtpunkte"
-          sub={`${score.earned} von ${score.max} Punkten`}
-        />
-        <WeekChart data={data} />
-      </section>
-
       <section className="band">
-        <h2>Fortschritt pro Fragenkomplex</h2>
-        <div className="prog">
+        <h2>Dein Weg durch den Prüfungskatalog</h2>
+        <p className="muted board-note">
+          Jedes Feld ist eine Lektion. {lessonsDone} von {lessons.length} hast du geschafft.
+        </p>
+        <div className="board">
           {FRAGENKOMPLEXE.map((f) => {
-            const p = fkProgress(data, f.id);
+            const [key, label] = status(fkProgress(data, f.id), !!f.data);
             return (
-              <Link
-                key={f.id}
-                className={`pr ${f.data ? '' : 'soon'}`}
-                to={f.data ? `/lernen/${f.id}` : '/lernen'}
-                style={{ '--h': f.hue } as React.CSSProperties}
-              >
-                <span className="nr">{f.nr}</span>
-                <span className="nm">{f.title}</span>
-                <Bar value={p} label={`Fortschritt ${f.nr} ${f.title}`} />
-                <span className="pc">
-                  {f.data ? `${Math.round(p * 100)} %` : `ab ${formatShort(plan.spans[f.id]?.from ?? t)}`}
+              <Link key={f.id} className="lane" to={f.data ? `/lernen/${f.id}` : '/lernen'}>
+                <FkIcon fk={f.id} hue={f.hue} size="sm" />
+                <span className="nm">
+                  <span className="nr">{f.nr}</span> {f.title}
                 </span>
-                <span className={`st st-${status(p, !!f.data)[0]}`}>{status(p, !!f.data)[1]}</span>
+                <Bits data={data} fk={f} next={next?.fk.id === f.id ? next.lesson.id : undefined} />
+                <span className={`st st-${key}`}>{label}</span>
               </Link>
             );
           })}
         </div>
+      </section>
+
+      <section className="band dash">
+        <Ring
+          value={score.max ? score.earned / score.max : 0}
+          label="Gesamtpunkte"
+          sub={`${score.earned.toLocaleString('de-DE')} von ${score.max.toLocaleString('de-DE')} Punkten`}
+        />
+        <WeekChart data={data} />
       </section>
 
       <section className="band two">
