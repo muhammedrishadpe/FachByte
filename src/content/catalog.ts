@@ -5,6 +5,7 @@ import fk02 from './fk02';
 import fk03 from './fk03';
 import fk04 from './fk04';
 import fk05 from './fk05';
+import fk06 from './fk06';
 import type { FkContent } from './types';
 
 export interface Fragenkomplex {
@@ -79,7 +80,8 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Umsetzen, Integrieren und Prüfen von Maßnahmen zur IT-Sicherheit und zum Datenschutz',
     lf: 'LF 4',
     hue: 0,
-    estimate: 200,
+    estimate: 405,
+    data: fk06,
   },
   {
     id: 'fk07',

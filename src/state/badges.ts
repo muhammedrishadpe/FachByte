@@ -47,6 +47,12 @@ export const BADGES: Badge[] = [
     text: 'Alle Lektionen von Fragenkomplex 05',
     test: (s) => fkProgress(s, 'fk05') === 1,
   },
+  {
+    id: 'fk06',
+    name: 'Sicherheitsprofi',
+    text: 'Alle Lektionen von Fragenkomplex 06',
+    test: (s) => fkProgress(s, 'fk06') === 1,
+  },
   { id: 's3', name: 'Dranbleiber', text: '3 Tage Lernserie', test: (s) => streak(s.days) >= 3 },
   { id: 's7', name: 'Eine Woche', text: '7 Tage Lernserie', test: (s) => streak(s.days) >= 7 },
   { id: 's14', name: 'Gewohnheit', text: '14 Tage Lernserie', test: (s) => streak(s.days) >= 14 },
