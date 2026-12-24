@@ -6,11 +6,11 @@
   "description": "Lernplattform für die IHK-Abschlussprüfung Teil 1 (AP1) der IT-Berufe",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/licenses.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "node e2e/run.mjs",
-    "build:artifact": "tsc -b && ARTIFACT=1 vite build --outDir dist-artifact",
+    "build:artifact": "node scripts/licenses.mjs && tsc -b && ARTIFACT=1 vite build --outDir dist-artifact",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

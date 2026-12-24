@@ -1,6 +1,6 @@
 // Profil: Statistik, Stärken, Sprache, Erfolge und alles zu deinen Daten (Datenschutz)
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { LanguagePicker } from '@/components/LanguagePicker';
 import { TopicList } from '@/components/TopicList';
 import { TransferPanel } from '@/components/TransferPanel';
@@ -154,6 +154,11 @@ export function ProfilePage() {
           Themen nach dem IHK-Prüfungskatalog AP1 „Einrichten eines IT-gestützten Arbeitsplatzes“ (Fachinformatiker AO
           2020). Alle Aufgaben sind eigene Übungsaufgaben im IHK-Stil, keine Original-Prüfungsaufgaben. Dauer der
           Prüfung: 90 Minuten.
+        </p>
+        <p>
+          <Link className="inline-link" to="/datenschutz">
+            Datenschutzerklärung und Lizenzen
+          </Link>
         </p>
       </section>
     </>
