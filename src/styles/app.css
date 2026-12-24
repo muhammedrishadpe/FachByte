@@ -1,6 +1,7 @@
 /* Gestaltung der App.
-   Farben: ruhiges Indigo als Leitfarbe (Konzentration), Grün für richtig, Orange statt Rot für Fehler
-   (weniger Stress beim Lernen). Hell und dunkel automatisch nach Systemeinstellung.
+   Farben: ruhiges Lila als Leitfarbe (Konzentration, Ruhe), Orange nur für die nächste Aktion
+   (lenkt den Blick), Grün für richtig und erledigt, Orange statt Rot für Fehler (weniger Stress).
+   Weiche, runde Karten und kräftige Überschriften. Hell und dunkel automatisch nach Systemeinstellung.
    Tailwind liefert Reset und Hilfsklassen, die Komponenten-Klassen stehen unten. */
 @import 'tailwindcss';
 
@@ -43,24 +44,30 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    --bg: light-dark(#fbfaf7, #0f1115);
-    --panel: light-dark(#ffffff, #171a20);
-    --line: light-dark(#e4e2dc, #2a2e36);
-    --ink: light-dark(#15171c, #eceef2);
-    --ink2: light-dark(#5b606b, #a3a9b5);
-    --acc: light-dark(#3b4bd8, #8f9aff);
-    --accbg: light-dark(#eceefe, #1e2240);
-    --onacc: light-dark(#fff, #0f1115);
+    --bg: light-dark(#f4f1fb, #110e1a);
+    --panel: light-dark(#ffffff, #1b1729);
+    --line: light-dark(#e6e0f4, #2f2944);
+    --ink: light-dark(#1d1830, #efebf9);
+    --ink2: light-dark(#5e5776, #aca5c4);
+    --acc: light-dark(#6a3bd4, #b89dff);
+    --accbg: light-dark(#efe8ff, #2a2147);
+    --onacc: light-dark(#fff, #150f24);
+    --cta: light-dark(#c2410c, #ff9a5c);
+    --oncta: light-dark(#fff, #1a0f08);
     --ok: light-dark(#18794e, #4cc38a);
-    --okbg: light-dark(#e6f6ee, #12271d);
+    --okbg: light-dark(#e3f6ec, #12271d);
     --no: light-dark(#c2410c, #ff8a5c);
-    --nobg: light-dark(#fdf0e8, #2c1a12);
+    --nobg: light-dark(#fdeee5, #2c1a12);
     --mid: light-dark(#a16207, #e3b341);
     --a: var(--acc);
     --b: light-dark(#c2410c, #ff8a5c);
-    --hero: light-dark(#22306e, #1a2048);
-    --onhero: #f4f6ff;
-    --r: 14px;
+    --hero: light-dark(#4b23a8, #2a1a5c);
+    --hero2: light-dark(#7a4be0, #4a2c94);
+    --onhero: #f7f4ff;
+    --side: #221a3a;
+    --onside: #d8d0f0;
+    --shadow: 0 1px 2px rgb(40 20 90 / 0.05), 0 8px 28px rgb(60 30 140 / 0.08);
+    --r: 18px;
     --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   }
   :root[data-theme='light'] {
@@ -2204,5 +2211,317 @@
     font-size: 12px;
     color: var(--ink2);
     text-decoration: underline;
+  }
+}
+
+/* ---------------- Design 2: Lila-Dashboard mit verspielten Akzenten ---------------- */
+@layer components {
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  /* dunkle Seitenleiste */
+  .side {
+    background: var(--side);
+    color: var(--onside);
+    border-right: 0;
+  }
+  .brand {
+    color: #fff;
+  }
+  .logo {
+    background: linear-gradient(135deg, #ff8a3d, #c2410c);
+    color: #fff;
+    border-radius: 12px;
+  }
+  .nav a {
+    color: var(--onside);
+    border-radius: 999px;
+  }
+  .nav a:hover {
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
+  .nav a.active {
+    background: #c2410c;
+    color: #fff;
+    box-shadow: 0 6px 18px rgb(194 65 12 / 0.35);
+  }
+  .side .save,
+  .side .legal-link {
+    color: var(--onside);
+  }
+  .side select {
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.18);
+  }
+  .side select option {
+    color: #1d1830;
+  }
+  .side .sidelang label,
+  .side .sidelang span {
+    color: var(--onside);
+  }
+  .score-badge {
+    background: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.12);
+    color: #fff;
+  }
+  .score-badge .sb-label,
+  .score-badge .sb-note,
+  .score-badge .sb-row span,
+  .score-badge .sb-num small {
+    color: var(--onside);
+  }
+  .score-badge .bar {
+    background: rgb(255 255 255 / 0.14);
+  }
+  .score-badge .bar i {
+    background: #ff9a55;
+  }
+  .score-badge .sb-num {
+    color: #fff;
+  }
+  .score-badge .sb-num span {
+    color: var(--onside);
+  }
+
+  /* Knöpfe als Pillen, Hauptaktion in Orange */
+  .btn {
+    border-radius: 999px;
+    padding-inline: 22px;
+    box-shadow: 0 4px 14px rgb(106 59 212 / 0.22);
+  }
+  .btn.sec,
+  .btn.warnb {
+    box-shadow: none;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Karten: weich, rund, mit Schatten */
+  .lsec,
+  .task,
+  .dash-card,
+  .q,
+  .fkc,
+  .badge {
+    border-radius: var(--r);
+  }
+  .lsec,
+  .dash-card {
+    box-shadow: var(--shadow);
+    border-color: transparent;
+  }
+
+  /* Start: Hero mit Verlauf und Illustration */
+  .count {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(140deg, var(--hero), var(--hero2));
+  }
+  .hero-art {
+    position: absolute;
+    right: max(2vw, 12px);
+    top: 18px;
+    width: min(34%, 230px);
+    height: auto;
+    pointer-events: none;
+  }
+  .todo {
+    background: transparent;
+  }
+  .task {
+    background: var(--panel);
+    border-color: transparent;
+    box-shadow: var(--shadow);
+  }
+  .task.main {
+    background: linear-gradient(135deg, #c94a10, #9a3412);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 10px 26px rgb(194 65 12 / 0.3);
+  }
+  .task.main .k,
+  .task.main .m {
+    color: #fff;
+    opacity: 0.92;
+  }
+
+  /* Überblick: Ringe und Wochen-Diagramm */
+  .band.dash {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 18px;
+    padding-bottom: 0;
+  }
+  .dash-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dash-card h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  .dash-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accbg);
+    color: var(--acc);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ring-wrap .muted {
+    margin: 0;
+  }
+  .donut {
+    width: 112px;
+    height: 112px;
+    flex: none;
+  }
+  .donut-bg {
+    fill: none;
+    stroke: var(--accbg);
+    stroke-width: 14;
+  }
+  .donut-fg {
+    fill: none;
+    stroke: var(--acc);
+    stroke-width: 14;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.6s;
+  }
+  .donut-num {
+    fill: var(--ink);
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .week-chart {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    height: 130px;
+    padding-top: 6px;
+  }
+  .wc-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--ink2);
+  }
+  .wc-col.today span {
+    color: var(--acc);
+    font-weight: 700;
+  }
+  .wc-track {
+    flex: 1;
+    width: 100%;
+    max-width: 26px;
+    display: flex;
+    align-items: flex-end;
+    background: var(--accbg);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .wc-track i {
+    display: block;
+    width: 100%;
+    background: var(--acc);
+    border-radius: 8px;
+    min-height: 0;
+  }
+  .wc-track i.hit {
+    background: var(--ok);
+  }
+  .goal-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed color-mix(in srgb, var(--cta) 70%, transparent);
+    pointer-events: none;
+    margin-top: 6px;
+    max-height: calc(100% - 26px);
+  }
+  .goal-line span {
+    position: absolute;
+    right: 0;
+    top: -18px;
+    font-size: 11px;
+    color: var(--cta);
+    font-weight: 600;
+  }
+
+  /* Fortschritt pro Fragenkomplex mit Status */
+  .pr {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(80px, 28%) 64px 84px;
+  }
+  .st {
+    justify-self: end;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+  .st-done {
+    background: var(--okbg);
+    color: var(--ok);
+  }
+  .st-run {
+    background: var(--nobg);
+    color: var(--cta);
+  }
+  .st-open {
+    background: var(--accbg);
+    color: var(--acc);
+  }
+  .st-soon {
+    background: var(--line);
+    color: var(--ink2);
+  }
+  @media (max-width: 900px) {
+    .side {
+      background: var(--side);
+    }
+    .hero-art {
+      width: 120px;
+      opacity: 0.5;
+    }
+    .pr {
+      grid-template-columns: 34px minmax(0, 1fr) 72px;
+    }
+    .pr .pc {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover {
+      transform: none;
+    }
+    .donut-fg {
+      transition: none;
+    }
   }
 }
