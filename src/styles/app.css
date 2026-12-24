@@ -955,7 +955,7 @@
   }
   .sbar b {
     font-size: 18px;
-    flex: 1;
+    flex: 1 0 auto;
   }
   .stage {
     margin-top: 22px;
@@ -1952,6 +1952,150 @@
     }
     .sp-note {
       flex-basis: 100%;
+    }
+  }
+
+  /* Punktestand in der Seitenleiste, immer sichtbar */
+  .side {
+    overflow-y: auto;
+  }
+  .score-badge {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .score-badge:hover {
+    border-color: var(--acc);
+  }
+  .sb-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .sb-label {
+    font-size: 13px;
+    color: var(--ink2);
+  }
+  .sb-num {
+    font-size: 26px;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: var(--acc);
+  }
+  .sb-num span {
+    font-size: 14px;
+    color: var(--ink2);
+    font-weight: 600;
+  }
+  .sb-gain {
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--okbg);
+    color: var(--ok);
+    font-size: 13px;
+    font-weight: 700;
+    animation: sb-pop 1.8s ease-out forwards;
+  }
+  @keyframes sb-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    15%,
+    75% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .sb-goal {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sb-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink2);
+  }
+  .sb-row span:last-child {
+    color: var(--ink);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sb-gain {
+      animation: none;
+    }
+  }
+  /* Handy: schmale Zeile direkt über der unteren Navigation */
+  @media (max-width: 900px) {
+    .side {
+      flex-wrap: wrap;
+      row-gap: 4px;
+      overflow: visible;
+    }
+    .score-badge {
+      order: -1;
+      flex: 1 1 100%;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 10px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+    }
+    .sb-main {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .sb-label {
+      display: none;
+    }
+    .sb-num {
+      font-size: 18px;
+    }
+    .sb-num span {
+      font-size: 12px;
+    }
+    .sb-gain {
+      position: static;
+      font-size: 12px;
+    }
+    .sb-goal {
+      flex: 1;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+    }
+    .sb-goal .sb-row {
+      flex: none;
+    }
+    .sb-goal .bar {
+      flex: 1;
+      min-width: 40px;
+    }
+    .sb-streak span:first-child {
+      display: none;
+    }
+    .main {
+      padding-bottom: 130px;
     }
   }
 }
