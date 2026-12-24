@@ -9,6 +9,7 @@ import { FkPage } from './pages/FkPage';
 import { HomePage } from './pages/HomePage';
 import { LearnPage } from './pages/LearnPage';
 import { LessonPage } from './pages/LessonPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { PlanPage } from './pages/PlanPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="pruefung/:fk" element={<ExamRun />} />
           <Route path="plan" element={<PlanPage />} />
           <Route path="profil" element={<ProfilePage />} />
+          <Route path="datenschutz" element={<PrivacyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

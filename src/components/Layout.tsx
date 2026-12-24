@@ -67,6 +67,9 @@ export function Layout() {
             {SAVE_TEXT[where]}
           </span>
         </Link>
+        <Link className="legal-link" to="/datenschutz">
+          Datenschutz und Lizenzen
+        </Link>
       </aside>
       <main id="inhalt" className="main" ref={main} tabIndex={-1}>
         <Outlet />

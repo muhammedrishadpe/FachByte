@@ -551,6 +551,7 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     '/pruefung',
     '/plan',
     '/profil',
+    '/datenschutz',
   ];
   for (const r of routes) {
     await go(m, r);
