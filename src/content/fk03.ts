@@ -186,7 +186,7 @@ const fk03: FkContent = {
         },
         {
           h: 'Mainboard und Arbeitsspeicher',
-          body: `<p>Das <b>Mainboard</b> (Hauptplatine) verbindet alle Komponenten. Darauf sitzen der CPU-Sockel, der <b>Chipsatz</b>, die RAM-Steckplätze, PCIe-Steckplätze für Erweiterungskarten, M.2-Steckplätze für SSDs und die Anschlüsse nach außen. Gängige <b>Formfaktoren</b> sind ATX (groß), Micro-ATX und Mini-ITX (klein).</p>
+          body: `<p>Das <b>Mainboard</b> (Hauptplatine, englisch auch Motherboard) verbindet alle Komponenten. Darauf sitzen der CPU-Sockel, der <b>Chipsatz</b>, die RAM-Steckplätze, PCIe-Steckplätze für Erweiterungskarten, M.2-Steckplätze für SSDs und die Anschlüsse nach außen. Gängige <b>Formfaktoren</b> sind ATX (groß), Micro-ATX und Mini-ITX (klein).</p>
 <p>Der <b>Arbeitsspeicher (RAM)</b> hält die Programme und Daten, mit denen gerade gearbeitet wird. Er ist <b>flüchtig</b>: Ohne Strom ist der Inhalt weg.</p>
 <ul><li><b>Typ:</b> DDR4 oder DDR5. Die Typen sind nicht untereinander steckbar.</li>
 <li><b>Kapazität:</b> 8 GB für einfache Büroarbeit knapp, 16 GB üblich, 32 GB und mehr für Entwicklung, CAD, Videoschnitt</li>
@@ -610,6 +610,7 @@ const fk03: FkContent = {
 <tr><td>2.5GBASE-T / 5GBASE-T</td><td>2,5 / 5 Gbit/s</td><td>Cat 5e / Cat 6</td></tr>
 <tr><td>10GBASE-T</td><td>10 Gbit/s</td><td>Cat 6A (100 m)</td></tr></tbody></table>
 <p>Abschirmung: U/UTP (ungeschirmt) bis S/FTP (Geflecht plus Folie um jedes Paar). Bessere Schirmung schützt vor elektromagnetischen Störungen.</p>
+<p>Die <b>Netzwerkkarte</b> (NIC, Network Interface Card) verbindet den Rechner mit dem Netz. Kenngrößen: <b>Datenrate</b> (1, 2,5 oder 10 Gbit/s), <b>Anschluss</b> (RJ45 für Kupfer, SFP/SFP+ für Glasfaser), <b>Bauform</b> (onboard, PCIe-Karte, USB-Adapter), eindeutige <b>MAC-Adresse</b> und Funktionen wie Wake-on-LAN. Eine WLAN-Karte wird zusätzlich nach dem WLAN-Standard (z. B. Wi-Fi 6) bewertet.</p>
 <p><b>PoE</b> (Power over Ethernet) versorgt Geräte wie Access Points, IP-Telefone oder Kameras über das Netzwerkkabel mit Strom.</p>`,
           check: {
             type: 'mc',
@@ -1869,13 +1870,19 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
       b: 'Kriterien festlegen, gewichten (100 %), Punkte vergeben, Punkte × Gewicht, summieren, höchster Nutzwert gewinnt.',
     },
     { id: 'c44', tk: 4, f: 'Was ist Wertschöpfung?', b: 'Wert der erzeugten Leistungen minus Vorleistungen.' },
+    {
+      id: 'c45',
+      tk: 3,
+      f: 'Kenngrößen einer Netzwerkkarte?',
+      b: 'Datenrate (1/2,5/10 Gbit/s), Anschluss (RJ45, SFP+), Bauform (onboard, PCIe, USB), MAC-Adresse, Wake-on-LAN.',
+    },
   ],
 
   // Zu welcher Lektion gehört welche Karte und Aufgabe (für „nur Gelerntes üben“)
   map: {
     l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q9'],
     l2: ['c5', 'c6', 'c7', 'c8', 'c22', 'q7', 'q8'],
-    l3: ['c23', 'c24', 'c25', 'c26', 'c27', 'q23', 'q24', 'q25', 'q26'],
+    l3: ['c23', 'c24', 'c25', 'c26', 'c27', 'c45', 'q23', 'q24', 'q25', 'q26'],
     l4: [
       'c13',
       'c14',

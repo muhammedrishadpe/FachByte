@@ -426,7 +426,9 @@ const fk01: FkContent = {
 <tr><td>wirtschaftlich</td><td>Reicht das <b>Budget</b>? Lohnt sich der Nutzen im Verhältnis zu den Kosten?</td></tr>
 <tr><td>personell</td><td>Gibt es genug Mitarbeitende mit dem nötigen Wissen?</td></tr>
 <tr><td>zeitlich</td><td>Ist der Termin realistisch?</td></tr>
-<tr><td>rechtlich</td><td>Werden Gesetze eingehalten, z. B. Datenschutz, Lizenzrecht?</td></tr></tbody></table>
+<tr><td>rechtlich</td><td>Werden Gesetze eingehalten, z. B. Datenschutz, Lizenzrecht?</td></tr>
+<tr><td>ökologisch</td><td>Werden Ressourcen sparsam eingesetzt, z. B. energieeffiziente Geräte, Weiterverwendung vorhandener Hardware, Recycling?</td></tr></tbody></table>
+<p>Grundlage sind die <b>Auftragsunterlagen</b> (Anfrage, Lastenheft, Vertrag). Prüfe sie vor dem Start auf Vollständigkeit und auf rechtliche, terminliche und budgetäre Vorgaben. Unklare Punkte klärst du mit dem Kunden, bevor du planst.</p>
 <div class="bsp"><b>Beispiel mit Budgetvorgabe:</b> Budget 20.000 €. Geplant: 10 Notebooks à 1.250 €, Software 2.800 €, Arbeitszeit 40 h à 65 €. Summe: 12.500 + 2.800 + 2.600 = 17.900 €. Das Projekt ist wirtschaftlich machbar, Reserve 2.100 € (10,5 %).</div>`,
           check: {
             type: 'num',
@@ -1270,6 +1272,12 @@ const fk01: FkContent = {
       f: 'KI im Support: Nutzen und Grenze?',
       b: 'Nutzen: Kategorisieren, Vorschläge, Chatbot. Grenze: Fehler möglich, Datenschutz, Mensch prüft.',
     },
+    {
+      id: 'c35',
+      tk: 2,
+      f: 'Ökologische Machbarkeit?',
+      b: 'Ressourcen sparsam einsetzen: energieeffiziente Geräte, vorhandene Hardware weiter nutzen, Recycling.',
+    },
   ],
 
   map: {
@@ -1277,7 +1285,24 @@ const fk01: FkContent = {
     l2: ['c10', 'c11', 'c12', 'q9', 'q10'],
     l3: ['c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18'],
     l4: ['c19', 'c20', 'c21', 'q19', 'q20', 'q21', 'q22'],
-    l5: ['c22', 'c23', 'c24', 'c25', 'c26', 'c27', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31'],
+    l5: [
+      'c22',
+      'c23',
+      'c24',
+      'c25',
+      'c26',
+      'c27',
+      'c35',
+      'q23',
+      'q24',
+      'q25',
+      'q26',
+      'q27',
+      'q28',
+      'q29',
+      'q30',
+      'q31',
+    ],
     l6: [
       'c28',
       'c29',
