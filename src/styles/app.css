@@ -2674,4 +2674,7 @@
   .body svg.uml.pdca {
     max-width: 300px;
   }
+  .body svg.uml.org {
+    max-width: 420px;
+  }
 }
