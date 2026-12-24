@@ -947,7 +947,29 @@ const qrFrames = [];
     (await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark',
     'Farbschema bleibt nach Neuladen erhalten',
   );
+  // Automatisch und Hell: jede Farbe muss in beiden Farbschemata ankommen
+  const colors = () =>
+    p.evaluate(() => {
+      const body = getComputedStyle(document.body);
+      return [body.backgroundColor, body.color].join(' ');
+    });
+  await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+  await clickText(p, 'Hell', '.side');
+  check((await colors()) === 'rgb(244, 241, 251) rgb(29, 24, 48)', 'Hell gilt auch, wenn das Gerät dunkel ist');
   await clickText(p, 'Auto', '.side');
+  check((await colors()) === 'rgb(17, 14, 26) rgb(239, 235, 249)', 'Auto: dunkel auf dunklem Gerät');
+  await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+  check((await colors()) === 'rgb(244, 241, 251) rgb(29, 24, 48)', 'Auto: hell auf hellem Gerät');
+  const css = await p.evaluate(async () => {
+    const files = [...document.querySelectorAll('link[rel=stylesheet]')].map((l) =>
+      fetch(l.href).then((r) => r.text()),
+    );
+    return (await Promise.all(files)).join('');
+  });
+  check(
+    css.length > 1000 && !css.includes('light-dark('),
+    'Farben funktionieren auch auf älteren iPhones (ohne light-dark)',
+  );
   check(
     (await p.evaluate(() => [document.documentElement.dataset.theme, localStorage.getItem('fachbyte-theme')])).every(
       (v) => v == null,

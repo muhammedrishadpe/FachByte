@@ -41,28 +41,46 @@
   --color-nobg: var(--nobg);
 }
 
+/* Hell und Dunkel ohne light-dark(), denn das können iPhones erst ab iOS 17.5 (sonst fehlen alle Farben).
+   Jede Farbe steht als var(--light, hell) var(--dark, dunkel). Der leere Schalter verschwindet,
+   der Schalter mit „initial“ zeigt seine Farbe. */
 @layer base {
+  :root,
+  :root[data-theme='light'] {
+    --light: initial;
+    --dark: ;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --light: ;
+      --dark: initial;
+    }
+  }
+  :root[data-theme='dark'] {
+    --light: ;
+    --dark: initial;
+  }
   :root {
     color-scheme: light dark;
-    --bg: light-dark(#f4f1fb, #110e1a);
-    --panel: light-dark(#ffffff, #1b1729);
-    --line: light-dark(#e6e0f4, #2f2944);
-    --ink: light-dark(#1d1830, #efebf9);
-    --ink2: light-dark(#5e5776, #aca5c4);
-    --acc: light-dark(#6a3bd4, #b89dff);
-    --accbg: light-dark(#efe8ff, #2a2147);
-    --onacc: light-dark(#fff, #150f24);
-    --cta: light-dark(#c2410c, #ff9a5c);
-    --oncta: light-dark(#fff, #1a0f08);
-    --ok: light-dark(#18794e, #4cc38a);
-    --okbg: light-dark(#e3f6ec, #12271d);
-    --no: light-dark(#c2410c, #ff8a5c);
-    --nobg: light-dark(#fdeee5, #2c1a12);
-    --mid: light-dark(#a16207, #e3b341);
+    --bg: var(--light, #f4f1fb) var(--dark, #110e1a);
+    --panel: var(--light, #ffffff) var(--dark, #1b1729);
+    --line: var(--light, #e6e0f4) var(--dark, #2f2944);
+    --ink: var(--light, #1d1830) var(--dark, #efebf9);
+    --ink2: var(--light, #5e5776) var(--dark, #aca5c4);
+    --acc: var(--light, #6a3bd4) var(--dark, #b89dff);
+    --accbg: var(--light, #efe8ff) var(--dark, #2a2147);
+    --onacc: var(--light, #fff) var(--dark, #150f24);
+    --cta: var(--light, #c2410c) var(--dark, #ff9a5c);
+    --oncta: var(--light, #fff) var(--dark, #1a0f08);
+    --ok: var(--light, #18794e) var(--dark, #4cc38a);
+    --okbg: var(--light, #e3f6ec) var(--dark, #12271d);
+    --no: var(--light, #c2410c) var(--dark, #ff8a5c);
+    --nobg: var(--light, #fdeee5) var(--dark, #2c1a12);
+    --mid: var(--light, #a16207) var(--dark, #e3b341);
     --a: var(--acc);
-    --b: light-dark(#c2410c, #ff8a5c);
-    --hero: light-dark(#4b23a8, #2a1a5c);
-    --hero2: light-dark(#7a4be0, #4a2c94);
+    --b: var(--light, #c2410c) var(--dark, #ff8a5c);
+    --hero: var(--light, #4b23a8) var(--dark, #2a1a5c);
+    --hero2: var(--light, #7a4be0) var(--dark, #4a2c94);
     --onhero: #f7f4ff;
     --side: #221a3a;
     --onside: #d8d0f0;
