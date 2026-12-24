@@ -313,7 +313,15 @@ log('\n5. Datenschutz und Sicherheit');
 const sent = traffic.join('\n');
 const compact = code.replace(/-/g, '');
 check(!sent.includes(compact) && !sent.includes(code), 'Geräte-Code wird nie gesendet');
-check(!/fk0|lessons|2027-02-24|xpDay/.test(sent), 'nur verschlüsselte Daten verlassen das Gerät');
+// Verschlüsselter Text enthält zufällig auch kurze Wörter wie „fk0“. Geprüft wird darum auf Zeichen, die darin
+// nicht vorkommen können, und ob der dekodierte Inhalt irgendwo als lesbarer Text steht.
+const sealedTexts = [...sent.matchAll(/"d":"([^"]+)"/g)].map((m) => Buffer.from(m[1], 'base64url').toString('latin1'));
+const readable = /"(lessons|xpDay|answers|exam)"|fk0\d:|2027-0\d-\d\d/.exec(sent);
+check(
+  sealedTexts.length > 3 && !readable && !sealedTexts.some((t) => /[\x20-\x7e]{40}/.test(t)),
+  `nur verschlüsselte Daten verlassen das Gerät${readable ? ': ' + readable[0] : ''}`,
+);
+if (process.env.DEBUG_TRAFFIC) log('    Zeichen:', sent.length, 'fk0-Treffer:', (sent.match(/fk0/g) ?? []).length);
 check(!/"cookie"/i.test(sent) && !/"referer"/i.test(sent), 'keine Cookies und keine Herkunftsseite');
 const id = /\/v\/([0-9a-f]{32})/.exec(sent)[1];
 const hex = () => randomBytes(16).toString('hex');
