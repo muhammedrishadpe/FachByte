@@ -96,3 +96,16 @@ export function saveLanguage(lang: string) {
     s.lang = lang;
   });
 }
+
+/** Rechenaufgabe aus dem Bereich „Rechnen“ beantwortet. Verlauf je Rechenart unter "calc:<id>". */
+export function answerCalc(kind: string, ok: boolean): number {
+  const xp = ok ? XP.questionByLevel[2] : XP.wrongAnswer;
+  update((s) => {
+    const key = `calc:${kind}`;
+    s.answers[key] = withAnswer(s.answers[key], ok);
+    addXp(s, xp);
+    countAnswer(s, ok);
+    if (ok) s.stats.calcOk++;
+  });
+  return xp;
+}

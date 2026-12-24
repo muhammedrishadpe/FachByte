@@ -14,6 +14,7 @@ const NAV = [
   { to: '/', icon: 'heute', label: 'Heute' },
   { to: '/lernen', icon: 'lernen', label: 'Lernen' },
   { to: '/ueben', icon: 'ueben', label: 'Üben' },
+  { to: '/rechnen', icon: 'rechnen', label: 'Rechnen' },
   { to: '/pruefung', icon: 'pruefung', label: 'Prüfung' },
   { to: '/plan', icon: 'plan', label: 'Plan' },
   { to: '/profil', icon: 'profil', label: 'Profil' },

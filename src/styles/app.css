@@ -2525,3 +2525,86 @@
     }
   }
 }
+
+/* Rechnen */
+@layer components {
+  .calc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .calc-item {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .calc-item:hover {
+    border-color: var(--acc);
+  }
+  .ci-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .ci-main .muted {
+    font-size: 14px;
+  }
+  .ci-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .calc-steps {
+    margin: 6px 0 0;
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+  .calc-steps li {
+    margin: 4px 0;
+  }
+  .steps-h {
+    margin: 10px 0 0;
+    font-weight: 600;
+  }
+  @media (max-width: 600px) {
+    .calc-item {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .calc-item .nr {
+      display: none;
+    }
+    .ci-meta {
+      justify-content: flex-start;
+    }
+  }
+}
+@layer components {
+  .cst {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .cst-ok {
+    background: var(--okbg);
+    color: var(--ok);
+  }
+  .cst-run {
+    background: var(--nobg);
+    color: var(--no);
+  }
+  .cst-new {
+    background: var(--accbg);
+    color: var(--acc);
+  }
+}

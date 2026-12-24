@@ -10,6 +10,7 @@ import { HomePage } from './pages/HomePage';
 import { LearnPage } from './pages/LearnPage';
 import { LessonPage } from './pages/LessonPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { CalcDetailPage, CalcListPage } from './pages/CalcPage';
 import { PlanPage } from './pages/PlanPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -45,6 +46,8 @@ export default function App() {
           <Route path="ueben/sitzung" element={<SessionPage />} />
           <Route path="pruefung" element={<ExamPage />} />
           <Route path="pruefung/:fk" element={<ExamRun />} />
+          <Route path="rechnen" element={<CalcListPage />} />
+          <Route path="rechnen/:id" element={<CalcDetailPage />} />
           <Route path="plan" element={<PlanPage />} />
           <Route path="profil" element={<ProfilePage />} />
           <Route path="datenschutz" element={<PrivacyPage />} />
