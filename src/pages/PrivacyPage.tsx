@@ -1,0 +1,92 @@
+// Datenschutzerklärung und Lizenzhinweise. Kurz und ehrlich: Was passiert mit welchen Daten?
+import { Link } from 'react-router';
+
+export function PrivacyPage() {
+  return (
+    <>
+      <section className="band legal">
+        <h1>Datenschutz</h1>
+        <p className="lead">
+          FachByte speichert deinen Lernstand nur auf deinem eigenen Gerät. Es gibt kein Konto, keine Cookies, kein
+          Tracking und keine Werbung.
+        </p>
+
+        <h2>Verantwortlich</h2>
+        <p>
+          Betreiber dieser privaten, nicht kommerziellen Lernseite ist der Inhaber des GitHub-Kontos{' '}
+          <span translate="no">muhammedrishadpe</span>. Kontakt über GitHub.
+        </p>
+
+        <h2>Hosting bei GitHub Pages</h2>
+        <p>
+          Die Seite liegt bei GitHub Pages (GitHub, Inc., USA, ein Unternehmen von Microsoft). Beim Aufruf verarbeitet
+          GitHub technisch notwendige Daten, insbesondere deine <b>IP-Adresse</b>, um die Seite auszuliefern und vor
+          Angriffen zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren Bereitstellung (Art. 6
+          Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. Einzelheiten stehen in der
+          Datenschutzerklärung von GitHub (GitHub General Privacy Statement). Der Betreiber dieser Seite selbst erhält
+          keine Besucherdaten.
+        </p>
+
+        <h2>Dein Lernstand</h2>
+        <p>
+          Erledigte Lektionen, Antworten, Wiederholungstermine, XP, Lerntage, Prüfungsergebnisse, Erfolge, Prüfungsdatum
+          und Sprache werden im <b>Speicher deines Browsers</b> (localStorage) abgelegt. Das ist nötig, damit die App
+          funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG), und wird nirgendwohin gesendet. Kein Name, keine E-Mail-Adresse, keine
+          Gerätedaten. Löschen kannst du alles jederzeit unter{' '}
+          <Link to="/profil#datenschutz">Profil → Alles zurücksetzen</Link> oder über die Browserdaten.
+        </p>
+        <p>
+          Nutzt du die App innerhalb von Claude (claude.ai), wird der Lernstand stattdessen im privaten Speicherbereich
+          deines Claude-Kontos gespeichert. Dafür gilt die Datenschutzerklärung von Anthropic.
+        </p>
+
+        <h2>Übertragung auf ein anderes Gerät</h2>
+        <p>
+          Beim Übertragen per QR-Code wird der Lernstand nur über den Bildschirm an die Kamera deines anderen Geräts
+          gegeben. Die Kamera startet erst, wenn du „Empfangen“ wählst und es im Browser erlaubst. Das Kamerabild wird
+          nur auf deinem Gerät nach QR-Codes durchsucht, nicht gespeichert und nicht gesendet. Danach wird die Kamera
+          beendet. Beim Übertragen per Datei entscheidest du selbst, wie du die Datei weitergibst.
+        </p>
+
+        <h2>Übersetzung</h2>
+        <p>
+          Wählst du eine andere Sprache, übersetzt die eingebaute Übersetzungsfunktion deines Browsers (z. B. Chrome
+          oder Edge) direkt auf deinem Gerät. Die App sendet dafür keine Texte an einen Server.
+        </p>
+
+        <h2>Keine fremden Dienste</h2>
+        <p>
+          Alle Dateien, auch die Schriften, liegen in der App selbst. Es werden keine Inhalte von fremden Servern
+          geladen, keine Cookies gesetzt und keine Analyse- oder Werbedienste eingebunden. Eine Content-Security-Policy
+          verhindert technisch, dass die Seite andere Server kontaktiert.
+        </p>
+
+        <h2>Deine Rechte</h2>
+        <p>
+          Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch (Art.
+          15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Da der Betreiber
+          keine Daten über dich speichert, kannst du deinen Lernstand selbst einsehen (Profil → Meine Daten anzeigen)
+          und löschen.
+        </p>
+      </section>
+
+      <section className="band legal" id="lizenzen">
+        <h2>Lizenzen</h2>
+        <p>
+          Die Lerninhalte sind eigene Texte und eigene Übungsaufgaben nach den Themen des IHK-Prüfungskatalogs, keine
+          Original-Prüfungsaufgaben. Alle Grafiken sind selbst erstellt.
+        </p>
+        <ul>
+          <li>
+            Schriften Inter und JetBrains Mono, SIL Open Font License 1.1: <a href="licenses/inter-OFL.txt">Inter</a>,{' '}
+            <a href="licenses/jetbrains-mono-OFL.txt">JetBrains Mono</a>
+          </li>
+          <li>
+            Bibliotheken (React, React Router, Zustand, uqr, jsQR und weitere, MIT und Apache-2.0):{' '}
+            <a href="licenses/third-party.txt">Lizenzhinweise</a>
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}
