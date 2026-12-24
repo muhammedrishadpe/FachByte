@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 import { today } from '@/lib/dates';
 import { BADGES } from './badges';
+import { mergeStates } from './merge';
 import { deleteAll, loadState, saveState, type StorageWhere } from './persistence';
 import { blankState, type LearnState } from './types';
 
@@ -21,6 +22,8 @@ interface AppStore {
   toast(text: string): void;
   init(): Promise<void>;
   resetAll(): Promise<void>;
+  /** Lernstand eines anderen Geräts übernehmen (zusammenführen) */
+  mergeIn(other: LearnState): void;
 }
 
 let toastId = 0;
@@ -55,6 +58,10 @@ export const useStore = create<AppStore>()((set, get) => ({
     const { state, where, needsUpload } = await loadState();
     set({ data: state, where, ready: true });
     if (needsUpload) saveState(state);
+  },
+
+  mergeIn(other) {
+    get().update((draft) => Object.assign(draft, mergeStates(draft, other)));
   },
 
   async resetAll() {
