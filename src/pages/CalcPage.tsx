@@ -1,8 +1,10 @@
 // Rechnen: alle Rechenarten der AP1 mit Anleitung von 0 bis Z und Übung mit immer neuen Zahlen.
 import { useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
+import { AskAi } from '@/components/AskAi';
 import { Html } from '@/components/Html';
 import { CALC, getCalc, type CalcKind, type CalcTask } from '@/content/calc';
+import { calcTopic } from '@/lib/askAi';
 import { parseNumber, formatNumber } from '@/lib/numbers';
 import { weightedScore } from '@/lib/progress';
 import { answerCalc } from '@/state/actions';
@@ -64,6 +66,7 @@ function CalcDetail({ kind }: { kind: CalcKind }) {
       <article className="lsec">
         <h2>So rechnest du</h2>
         <Html as="div" className="body" html={kind.guide} />
+        <AskAi topic={calcTopic(kind.title)} />
         {kind.lesson && (
           <p>
             <Link className="inline-link" to={kind.lesson}>
@@ -179,6 +182,7 @@ function Trainer({ kind }: { kind: CalcKind }) {
           </div>
         )}
       </div>
+      {done && <AskAi topic={calcTopic(kind.title, task)} />}
       {done && (
         <div className="row">
           <button type="button" className="btn" onClick={newTask}>

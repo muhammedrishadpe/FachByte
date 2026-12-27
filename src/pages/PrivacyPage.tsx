@@ -1,6 +1,14 @@
 // Datenschutzerklärung und Lizenzhinweise. Kurz und ehrlich: Was passiert mit welchen Daten?
 import { Link } from 'react-router';
+import { chatAvailable } from '@/chat/transport';
 import { syncAvailable } from '@/sync/remote';
+
+const EXCEPTIONS = [
+  syncAvailable && 'die Datenbank, wenn du den Live-Abgleich nutzt',
+  chatAvailable && 'die KI, wenn du im KI-Chat eine Frage abschickst',
+]
+  .filter(Boolean)
+  .join(', und ');
 
 export function PrivacyPage() {
   return (
@@ -93,12 +101,30 @@ export function PrivacyPage() {
           oder Edge) direkt auf deinem Gerät. Die App sendet dafür keine Texte an einen Server.
         </p>
 
+        {chatAvailable && <ChatPrivacy />}
+
+        <h2>Fragen an ChatGPT, Claude oder Gemini (freiwillig)</h2>
+        <p>
+          FachByte kann eine fertige Frage zum aktuellen Thema zusammenstellen. FachByte sendet und speichert sie nicht.
+          Erst wenn du ChatGPT, Claude oder Gemini antippst, kopiert dein Browser die Frage und öffnet die Seite des
+          Anbieters in einem neuen Tab. Bei ChatGPT und Claude steht die Frage dabei in der Adresse, also auch im
+          Verlauf deines Browsers.
+        </p>
+        <p>
+          Dort chattest du ohne FachByte. Für den Chat ist der Anbieter verantwortlich, es gelten seine Bedingungen und
+          Datenschutzhinweise: OpenAI (ChatGPT), Anthropic (Claude) oder Google (Gemini). Dabei können Daten in die USA
+          gelangen, und manche Anbieter nutzen Chats zum Training ihrer KI, wenn du das in deinem Konto nicht
+          ausschaltest. Gib keine persönlichen oder vertraulichen Daten ein, auch keine aus deinem Betrieb. Beachte das
+          Mindestalter: Claude ist ab 18 Jahren, bei ChatGPT brauchst du unter 18 die Zustimmung deiner Eltern. Für
+          Gemini gelten die Altersregeln deines Google-Kontos. FachByte steht in keiner Verbindung zu diesen Anbietern.
+        </p>
+
         <h2>Keine fremden Dienste</h2>
         <p>
           Alle Dateien, auch die Schriften, liegen in der App selbst. Es werden keine Inhalte von fremden Servern
           geladen, keine Cookies gesetzt und keine Analyse- oder Werbedienste eingebunden. Eine Content-Security-Policy
           verhindert technisch, dass die Seite andere Server kontaktiert
-          {syncAvailable && ' (Ausnahme: die Datenbank, wenn du den Live-Abgleich nutzt)'}.
+          {EXCEPTIONS && ` (Ausnahme: ${EXCEPTIONS})`}. Links zu anderen Seiten öffnen sich nur, wenn du sie antippst.
         </p>
 
         <h2>Deine Rechte</h2>
@@ -127,6 +153,53 @@ export function PrivacyPage() {
           </li>
         </ul>
       </section>
+    </>
+  );
+}
+
+function ChatPrivacy() {
+  if (__ARTIFACT__)
+    return (
+      <>
+        <h2>KI-Chat (freiwillig)</h2>
+        <p>
+          In dieser Probe-Version beantwortet Claude (Anthropic) deine Fragen über dein eigenes Claude-Konto. Dafür gilt
+          die Datenschutzerklärung von Anthropic. FachByte speichert den Chat nicht, nach dem Neuladen ist er weg.
+        </p>
+      </>
+    );
+  return (
+    <>
+      <h2>KI-Chat (freiwillig)</h2>
+      <p>
+        Der KI-Chat ist ein Computerprogramm, kein Mensch. Erst wenn du eine Frage abschickst, gehen Daten an Cloudflare
+        (Cloudflare, Inc., USA). Dort läuft das KI-Modell Gemma.
+      </p>
+      <ul>
+        <li>
+          <b>Was gesendet wird:</b> deine Frage, die letzten Fragen und Antworten aus diesem Chat, das Thema und die
+          Sprache der App. Dein Lernstand, dein Name und dein Geräte-Code werden nicht gesendet.
+        </li>
+        <li>
+          <b>IP-Adresse:</b> Cloudflare verarbeitet sie, um die Antwort zuzustellen. Außerdem zählt der Chat-Server
+          damit für kurze Zeit die Fragen pro Minute, damit niemand den Chat missbraucht.
+        </li>
+        <li>
+          <b>Speicherdauer:</b> FachByte speichert und protokolliert keine Fragen und Antworten. Der Chat steht nur auf
+          deiner geöffneten Seite und ist nach dem Neuladen weg. Cloudflare nutzt die Inhalte nach eigenen Angaben nicht
+          zum Training von KI-Modellen.
+        </li>
+        <li>
+          <b>Rechtsgrundlage:</b> Bereitstellung der von dir gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO), Schutz
+          vor Missbrauch (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare handelt als Auftragsverarbeiter. Dabei können Daten in
+          die USA und andere Länder außerhalb der EU übermittelt werden; dafür gelten die Datenverarbeitungsbedingungen
+          von Cloudflare mit Standardvertragsklauseln.
+        </li>
+      </ul>
+      <p>
+        Gib keine persönlichen oder vertraulichen Daten ein, auch keine aus deinem Betrieb. Die KI kann sich irren.
+        Entscheidend ist, was in deinen Unterlagen und im Prüfungskatalog steht.
+      </p>
     </>
   );
 }

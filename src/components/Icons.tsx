@@ -82,6 +82,16 @@ export function Logo() {
   );
 }
 
+/** Sprechblase mit Fragezeichen für alles rund um die KI */
+export function AskIcon() {
+  return (
+    <svg className="ask-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
+      <path d="M9.8 9.2a2.2 2.2 0 1 1 3.2 2c-.7.3-1 .7-1 1.3M12 14.6v.1" />
+    </svg>
+  );
+}
+
 /** Haken für erledigte Lektionen */
 export function Check() {
   return (

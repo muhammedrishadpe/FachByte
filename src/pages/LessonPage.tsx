@@ -2,12 +2,16 @@
 // danach wird der nächste freigeschaltet (aktives Abrufen statt nur Lesen).
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
+import { AskAi } from '@/components/AskAi';
 import { Bits } from '@/components/Bits';
 import { Html } from '@/components/Html';
 import { LessonBody } from '@/components/LessonBody';
 import { QuestionCard } from '@/components/QuestionCard';
 import { getFk, type Fragenkomplex } from '@/content/catalog';
 import type { FkContent, Lesson } from '@/content/types';
+import { sectionId } from '@/chat/sections';
+import { sectionTopic } from '@/lib/askAi';
+import { plainText } from '@/lib/text';
 import { answerSectionCheck, completeLesson, unlockSection } from '@/state/actions';
 import { lessonProgress } from '@/state/selectors';
 import { useData, useStore } from '@/state/store';
@@ -87,6 +91,7 @@ function LessonView({ f, l }: { f: Fragenkomplex & { data: FkContent }; l: Lesso
                   {i + 1}. {s.h}
                 </h2>
                 <LessonBody html={s.body} />
+                <AskAi topic={sectionTopic(l.title, plainText(s.h), sectionId(f.id, l.id, i))} />
                 {s.check &&
                   (live ? (
                     <div className="check">
