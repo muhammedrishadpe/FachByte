@@ -4,10 +4,8 @@
 // erst nochmal lesen und neu antworten, die Lösung erscheint erst nach dem zweiten Fehlversuch.
 import { useMemo, useState } from 'react';
 import type { Question } from '@/content/types';
-import { questionTopic } from '@/lib/askAi';
 import { grade, solutionText, type Answer } from '@/lib/grading';
 import { shuffle } from '@/lib/random';
-import { AskAi } from './AskAi';
 import { Html } from './Html';
 
 const LEVELS: Record<number, string> = { 1: 'Grundlagen', 2: 'Anwendung', 3: 'Prüfungsniveau' };
@@ -232,7 +230,6 @@ export function QuestionCard({ question: q, level, exam, retry, onDone }: Props)
           </div>
         )}
       </div>
-      {result !== null && !exam && <AskAi topic={questionTopic(q)} />}
     </div>
   );
 }

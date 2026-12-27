@@ -1,14 +1,12 @@
 // Laufende Übung: eine Aufgabe oder Karteikarte nach der anderen, am Ende die Auswertung
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router';
-import { AskAi } from '@/components/AskAi';
 import { Bar } from '@/components/Bar';
 import { Html } from '@/components/Html';
 import { LaterButton } from '@/components/LaterButton';
 import { QuestionCard } from '@/components/QuestionCard';
 import { ScorePanel } from '@/components/ScorePanel';
 import { getFk } from '@/content/catalog';
-import { cardTopic } from '@/lib/askAi';
 import { earnedPoints, totalPoints } from '@/lib/points';
 import type { Grade } from '@/lib/srs';
 import { answerQuestion, rateFlashcard } from '@/state/actions';
@@ -204,7 +202,6 @@ function Flashcard({ item, onRate }: { item: Extract<StudyItem, { kind: 'c' }>; 
           </div>
         )}
       </div>
-      {shown && <AskAi topic={cardTopic(item.f, item.b)} />}
       {!shown ? (
         <div className="row">
           <button type="button" className="btn" onClick={() => setShown(true)}>
