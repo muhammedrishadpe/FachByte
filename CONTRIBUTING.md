@@ -10,7 +10,7 @@ Danke für dein Interesse! FachByte ist ein privates Projekt neben der Ausbildun
 - Was ist falsch, und was ist richtig?
 - Eine Quelle, zum Beispiel ein Gesetz, eine Norm oder die Seite des Herstellers
 
-Issues sind öffentlich. Bitte keine persönlichen Daten und keinen Geräte-Code hineinschreiben, auch nicht auf Screenshots.
+Issues sind öffentlich. Bitte keine persönlichen Daten hineinschreiben, auch nicht auf Screenshots.
 
 **Sicherheitslücke gefunden?** Bitte nicht als Issue melden, sondern vertraulich über [„Report a vulnerability“](https://github.com/muhammedrishadpe/FachByte/security/advisories/new).
 
@@ -21,7 +21,7 @@ Issues sind öffentlich. Bitte keine persönlichen Daten und keinen Geräte-Code
 3. Prüfen: `npm run lint`, `npm test`, `npm run build`, `npm run test:e2e`. Die Befehle erklärt die [README](README.md#entwicklung).
 4. Pull Request öffnen und kurz beschreiben, was sich ändert und warum.
 
-**Eigene Kopie veröffentlichen?** Trage in `sync.config.ts` deine eigene Firebase-Datenbank ein oder lass die Adresse leer. Die eingetragene Datenbank gehört zu FachByte und hat ein kleines kostenloses Limit. Passe auch die Datenschutzseite an (`src/pages/PrivacyPage.tsx`), denn für deine Kopie bist du verantwortlich.
+**Eigene Kopie veröffentlichen?** Passe die Datenschutzseite an (`src/pages/PrivacyPage.tsx`), denn für deine Kopie bist du verantwortlich.
 
 ## Urheberrecht
 
