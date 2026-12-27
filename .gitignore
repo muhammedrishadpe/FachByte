@@ -5,7 +5,5 @@ e2e/out
 e2e/dbg.mjs
 dist-artifact
 dist-sync*
-dist-chat
 e2e/out-*.png
 *.tsbuildinfo
-.wrangler

@@ -4,7 +4,6 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useStore } from '@/state/store';
 import { useUi } from '@/state/ui';
 import { useSync } from '@/sync/sync';
-import { Chat } from './ChatPanel';
 import { Logo, NavIcon } from './Icons';
 import { LanguageDialog } from './LanguageDialog';
 import { LanguagePicker } from './LanguagePicker';
@@ -89,7 +88,6 @@ export function Layout() {
       <main id="inhalt" className="main" ref={main} tabIndex={-1}>
         <Outlet />
       </main>
-      <Chat />
       <Toasts />
       {dialog === 'language' && <LanguageDialog />}
       {dialog === 'settings' && <SettingsDialog />}

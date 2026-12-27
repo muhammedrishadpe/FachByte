@@ -10,17 +10,15 @@ FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den G
 
 ## Funktionen
 
-| Bereich       | Inhalt                                                                                                      |
-| ------------- | ----------------------------------------------------------------------------------------------------------- |
-| **Lernen**    | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                                 |
-| **Üben**      | 401 Aufgaben und 294 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen      |
-| **Merkliste** | Lektionen, Rechenarten und Aufgaben für später vormerken und noch einmal lernen                             |
-| **Rechnen**   | 19 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                                |
-| **Prüfung**   | Mini-Prüfung je Fragenkomplex: 15 Aufgaben, 30 Minuten, Auswertung mit Note                                 |
-| **Plan**      | Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit                                             |
-| **KI-Chat**   | Erklärt Begriffe und beantwortet Fragen, passend zu den Lektionen (sobald der Chat-Server eingerichtet ist) |
-| **KI fragen** | Fertige Frage zum Thema oder zur Aufgabe für ChatGPT, Claude oder Gemini, im eigenen Konto                  |
-| **Profil**    | Fortschritt, Erfolge und Übertragung auf ein anderes Gerät per QR-Code oder Datei                           |
+| Bereich       | Inhalt                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| **Lernen**    | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                            |
+| **Üben**      | 401 Aufgaben und 294 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
+| **Merkliste** | Lektionen, Rechenarten und Aufgaben für später vormerken und noch einmal lernen                        |
+| **Rechnen**   | 19 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
+| **Prüfung**   | Mini-Prüfung je Fragenkomplex: 15 Aufgaben, 30 Minuten, Auswertung mit Note                            |
+| **Plan**      | Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit                                        |
+| **Profil**    | Fortschritt, Erfolge und Übertragung auf ein anderes Gerät per QR-Code oder Datei                      |
 
 Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser sie in andere Sprachen übersetzen.
 
@@ -40,8 +38,6 @@ Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser si
 
 - **Kein Konto, keine Cookies, kein Tracking, keine Werbung.** Der Lernstand bleibt im Speicher des Browsers, außer du schaltest den Live-Abgleich ein.
 - **Keine fremden Dienste:** Schriften und alle anderen Dateien liegen in der App. Eine Content-Security-Policy erlaubt nur eigene Dateien und, falls eingerichtet, die Datenbank für den Live-Abgleich.
-- **KI-Chat:** eigener kleiner Server bei Cloudflare ([chat-server/](chat-server/README.md)), eingeschaltet über `chat.config.ts`. Er speichert nichts, prüft jede Anfrage und begrenzt die Fragen pro Minute. Antworten werden nur als Text angezeigt, nie als HTML.
-- **KI fragen (ChatGPT, Claude, Gemini):** nur Links und die Zwischenablage (`src/lib/askAi.ts`), keine Schnittstelle und kein Schlüssel. Ohne Klick geht nichts an einen KI-Anbieter.
 - **Übertragung ohne Server:** Der Lernstand geht per QR-Code oder Datei direkt von Gerät zu Gerät.
 - **Geprüfte Daten:** Beschädigte, ungültige oder zu große Daten werden beim Laden verworfen.
 - **Kein Einbetten:** In einem Rahmen auf fremden Seiten startet die App nicht (Schutz vor Clickjacking).
@@ -79,7 +75,6 @@ npm run dev
 | `npm run build`     | Fertige App in `dist/` erstellen                                                    |
 | `npm run test:e2e`  | App im Browser testen, inklusive Barrierefreiheit (nach dem Build, benötigt Chrome) |
 | `npm run test:sync` | Live-Abgleich mit zwei Geräten im Browser testen (benötigt Chrome)                  |
-| `npm run test:chat` | KI-Chat im Browser testen, mit nachgestellter KI (benötigt Chrome)                  |
 
 ### Projektstruktur
 
