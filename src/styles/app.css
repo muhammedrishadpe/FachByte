@@ -3459,4 +3459,144 @@
       transform: none;
     }
   }
+
+  /* Merkliste */
+  .later-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 14px 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink2);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .later-btn:hover {
+    border-color: var(--acc);
+    color: var(--acc);
+  }
+  .later-btn[aria-pressed='true'] {
+    border-color: var(--acc);
+    background: var(--accbg);
+    color: var(--acc);
+  }
+  .later-btn:not([aria-pressed]) {
+    padding-inline: 14px;
+  }
+  .bookmark {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .bookmark.filled {
+    fill: currentColor;
+  }
+  .lesson > .later-btn {
+    margin-bottom: 24px;
+  }
+  .later-ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 16px 0 0;
+  }
+  .lessons .tt .later-tag {
+    display: inline;
+    font: inherit;
+    font-weight: 600;
+    color: var(--acc);
+  }
+  .stage:focus {
+    outline: none;
+  }
+  .stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stage-head .meta {
+    flex: 1 1 220px;
+    margin: 0;
+  }
+  a.tile {
+    color: inherit;
+    text-decoration: none;
+  }
+  .later-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .later-head h2 {
+    margin: 0;
+  }
+  .later-list {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .later-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .le-main {
+    flex: 1;
+  }
+  .le-main a,
+  .le-main p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .le-main span {
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .later-list .btn {
+    flex: none;
+    min-height: 44px;
+  }
+  .later-empty {
+    display: flex;
+    gap: 14px;
+    max-width: 68ch;
+    margin-top: 24px;
+    color: var(--ink2);
+  }
+  .later-empty .bookmark {
+    margin-top: 2px;
+    color: var(--acc);
+  }
+  .lead + .later-head,
+  .lead + h2 {
+    margin-top: 28px;
+  }
+  /* Handy: Platz für den Farbschema-Knopf oben rechts, sonst verdeckt er „Beenden“ */
+  @media (max-width: 900px) {
+    .sbar {
+      padding-right: 92px;
+    }
+  }
 }

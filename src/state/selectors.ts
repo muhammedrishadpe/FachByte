@@ -1,6 +1,7 @@
 // Abgeleitete Werte aus dem Lernstand: Fortschritt, fällige Aufgaben, Stärken, Lernplan.
-import { FRAGENKOMPLEXE, fkMinutes, getFk, readyFks } from '@/content/catalog';
-import type { Flashcard, PoolQuestion } from '@/content/types';
+import { FRAGENKOMPLEXE, fkMinutes, getFk, readyFks, type Fragenkomplex } from '@/content/catalog';
+import { CALC, type CalcKind } from '@/content/calc';
+import type { Flashcard, Lesson, PoolQuestion } from '@/content/types';
 import { addDays, isIsoDate, today } from '@/lib/dates';
 import { makePlan } from '@/lib/plan';
 import { catalogPoints } from '@/lib/points';
@@ -93,13 +94,40 @@ export function topicStats(s: LearnState): TopicStats[] {
   );
 }
 
-/** Die nächste offene Lektion in Katalog-Reihenfolge */
-export function nextLesson(s: LearnState) {
-  for (const f of FRAGENKOMPLEXE) {
-    const lesson = f.data?.lessons.find((l) => !isLessonDone(s, f.id, l.id));
-    if (lesson) return { fk: f, lesson };
-  }
-  return null;
+// ---- Merkliste: für später vorgemerkte Lektionen, Rechenarten, Aufgaben und Karten ----
+
+export const laterLessonKey = (fk: string, lesson: string) => `l:${fk}:${lesson}`;
+export const laterCalcKey = (id: string) => `calc:${id}`;
+export const isLater = (s: LearnState, key: string) => !!s.later[key];
+
+export interface LaterList {
+  lessons: { key: string; fk: Fragenkomplex; lesson: Lesson }[];
+  calcs: { key: string; calc: CalcKind }[];
+  items: StudyItem[];
+  count: number;
+}
+
+/** Alles Vorgemerkte in Katalog-Reihenfolge. Einträge ohne passenden Inhalt werden übergangen. */
+export function laterList(s: LearnState): LaterList {
+  const lessons = readyFks().flatMap((f) =>
+    f.data.lessons
+      .map((lesson) => ({ key: laterLessonKey(f.id, lesson.id), fk: f, lesson }))
+      .filter((x) => isLater(s, x.key)),
+  );
+  const calcs = CALC.map((calc) => ({ key: laterCalcKey(calc.id), calc })).filter((x) => isLater(s, x.key));
+  const items = allItems().filter((i) => isLater(s, i.key));
+  return { lessons, calcs, items, count: lessons.length + calcs.length + items.length };
+}
+
+/**
+ * Die nächste offene Lektion in Katalog-Reihenfolge. Vorgemerkte Lektionen kommen erst dran,
+ * wenn sonst nichts mehr offen ist. So geht es weiter, ohne dass eine Lektion verloren geht.
+ */
+export function nextLesson(s: LearnState, fks: Fragenkomplex[] = FRAGENKOMPLEXE) {
+  const open = fks.flatMap((fk) =>
+    (fk.data?.lessons ?? []).filter((l) => !isLessonDone(s, fk.id, l.id)).map((lesson) => ({ fk, lesson })),
+  );
+  return open.find((x) => !isLater(s, laterLessonKey(x.fk.id, x.lesson.id))) ?? open[0] ?? null;
 }
 
 // ---- Einstellungen und Lernplan ----

@@ -6,7 +6,7 @@ import { Check } from '@/components/Icons';
 import { TopicList } from '@/components/TopicList';
 import { getFk } from '@/content/catalog';
 import type { Lesson } from '@/content/types';
-import { isLessonDone, lessonProgress, topicStats } from '@/state/selectors';
+import { isLater, isLessonDone, laterLessonKey, lessonProgress, nextLesson, topicStats } from '@/state/selectors';
 import type { LessonProgress } from '@/state/types';
 import { useData } from '@/state/store';
 import { useStartPractice } from './HomePage';
@@ -20,6 +20,7 @@ interface ListProps {
 }
 
 export function LessonList({ fk, lessons, current, progress, withTopic }: ListProps) {
+  const data = useData();
   return (
     <ol className="lessons">
       {lessons.map((l, i) => {
@@ -35,6 +36,7 @@ export function LessonList({ fk, lessons, current, progress, withTopic }: ListPr
                 <span>
                   Themenkreis {l.tk}
                   {withTopic ? `: ${withTopic[l.tk]}` : ''} · ca. {l.min} min
+                  {isLater(data, laterLessonKey(fk, l.id)) && <b className="later-tag"> · vorgemerkt</b>}
                 </span>
               </span>
               <span className="st">{p.done ? 'erledigt' : cur ? 'Als Nächstes' : p.sec ? 'begonnen' : ''}</span>
@@ -54,7 +56,7 @@ export function FkPage() {
   if (!f?.data) return <Navigate to="/lernen" replace />;
   const d = f.data;
   const open = d.lessons.filter((l) => !isLessonDone(data, fk, l.id));
-  const nextOpen = open[0]?.id;
+  const nextOpen = nextLesson(data, [f])?.lesson.id;
   return (
     <>
       <section className="band fkhead" style={{ '--h': f.hue } as React.CSSProperties}>

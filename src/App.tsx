@@ -7,6 +7,7 @@ import { ExamPage } from './pages/ExamPage';
 import { ExamRun } from './pages/ExamRun';
 import { FkPage } from './pages/FkPage';
 import { HomePage } from './pages/HomePage';
+import { LaterPage } from './pages/LaterPage';
 import { LearnPage } from './pages/LearnPage';
 import { LessonPage } from './pages/LessonPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="lernen/:fk/:lesson" element={<LessonPage />} />
           <Route path="ueben" element={<PracticePage />} />
           <Route path="ueben/sitzung" element={<SessionPage />} />
+          <Route path="merkliste" element={<LaterPage />} />
           <Route path="pruefung" element={<ExamPage />} />
           <Route path="pruefung/:fk" element={<ExamRun />} />
           <Route path="rechnen" element={<CalcListPage />} />

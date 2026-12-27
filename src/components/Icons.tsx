@@ -31,6 +31,8 @@ const paths: Record<string, React.ReactNode> = {
   ),
 };
 
+const bookmark = <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.5L6 20V5a1 1 0 0 1 1-1z" />;
+
 /** Symbole der Übungsarten */
 const practice: Record<PracticeMode, React.ReactNode> = {
   due: <path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4h-4M12 8v4l3 2" />,
@@ -44,6 +46,7 @@ const practice: Record<PracticeMode, React.ReactNode> = {
   calc: paths.rechnen,
   weak: <path d="M4 20V15M9.5 20V11M15 20V8M20.5 20V4" />,
   lesson: paths.lernen,
+  later: bookmark,
 };
 
 export function PracticeIcon({ mode }: { mode: PracticeMode }) {
@@ -88,6 +91,15 @@ export function AskIcon() {
     <svg className="ask-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
       <path d="M9.8 9.2a2.2 2.2 0 1 1 3.2 2c-.7.3-1 .7-1 1.3M12 14.6v.1" />
+    </svg>
+  );
+}
+
+/** Lesezeichen für die Merkliste, gefüllt = vorgemerkt */
+export function Bookmark({ filled }: { filled: boolean }) {
+  return (
+    <svg className={`bookmark ${filled ? 'filled' : ''}`} viewBox="0 0 24 24" aria-hidden="true">
+      {bookmark}
     </svg>
   );
 }

@@ -2,10 +2,10 @@
 import { create } from 'zustand';
 import { getFk } from '@/content/catalog';
 import { pickWeighted, shuffle } from '@/lib/random';
-import { allItems, dueItems, isLearned, scoreOf, type StudyItem } from './selectors';
+import { allItems, dueItems, isLearned, laterList, scoreOf, type StudyItem } from './selectors';
 import { useStore } from './store';
 
-export type PracticeMode = 'due' | 'mix' | 'cards' | 'calc' | 'weak' | 'lesson';
+export type PracticeMode = 'due' | 'mix' | 'cards' | 'calc' | 'weak' | 'lesson' | 'later';
 
 export interface PracticeSession {
   title: string;
@@ -26,6 +26,7 @@ export const PRACTICE_TITLES: Record<PracticeMode, string> = {
   calc: 'Rechentrainer',
   weak: 'Schwächen trainieren',
   lesson: 'Aufgaben zur Lektion',
+  later: 'Merkliste',
 };
 
 /** Schwache und noch nie geübte Aufgaben kommen häufiger dran */
@@ -42,6 +43,9 @@ export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): 
   switch (mode) {
     case 'due':
       items = shuffle(dueItems(s).slice(0, 30));
+      break;
+    case 'later':
+      items = laterList(s).items;
       break;
     case 'cards':
       items = pool

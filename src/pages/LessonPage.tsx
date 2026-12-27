@@ -5,6 +5,7 @@ import { Link, Navigate, useParams } from 'react-router';
 import { AskAi } from '@/components/AskAi';
 import { Bits } from '@/components/Bits';
 import { Html } from '@/components/Html';
+import { LaterButton } from '@/components/LaterButton';
 import { LessonBody } from '@/components/LessonBody';
 import { QuestionCard } from '@/components/QuestionCard';
 import { getFk, type Fragenkomplex } from '@/content/catalog';
@@ -13,7 +14,7 @@ import { sectionId } from '@/chat/sections';
 import { sectionTopic } from '@/lib/askAi';
 import { plainText } from '@/lib/text';
 import { answerSectionCheck, completeLesson, unlockSection } from '@/state/actions';
-import { lessonProgress } from '@/state/selectors';
+import { laterLessonKey, lessonProgress } from '@/state/selectors';
 import { useData, useStore } from '@/state/store';
 import { useStartPractice } from './HomePage';
 
@@ -65,6 +66,7 @@ function LessonView({ f, l }: { f: Fragenkomplex & { data: FkContent }; l: Lesso
       </span>
       <h1>{l.title}</h1>
       <Html as="p" className="lead" html={l.goal} />
+      <LaterButton id={laterLessonKey(f.id, l.id)} />
       <div className="lgrid">
         <nav className="toc" aria-label="Abschnitte">
           {l.sections.map((s, i) => (
@@ -148,6 +150,9 @@ function Finish({ f, l, done, next }: { f: Fragenkomplex; l: Lesson; done: boole
             Aufgaben zu dieser Lektion
           </button>
         </div>
+        <p className="later-ask">
+          Noch unsicher? <LaterButton id={laterLessonKey(f.id, l.id)} />
+        </p>
       </div>
     );
   return (
