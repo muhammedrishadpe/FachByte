@@ -285,7 +285,42 @@ log('\n3. Lektion: Sperre, falsche Antwort, Widgets');
     fb.startsWith('Nicht ganz') && fb.includes('Richtige Antwort'),
     'zweite falsche Antwort: Lösung und Erklärung werden gezeigt',
   );
-  // Widgets
+  // KI fragen: fertige Frage, Links zu den Diensten, Kopieren
+  await q.click('#sec0 > .ask-btn');
+  await q.waitForSelector('dialog[open] .ask-services');
+  const topic = await text(q, '#sec0 h2');
+  const hrefs = () => q.$$eval('.ask-services a', (x) => x.map((a) => a.href));
+  const asked = (await hrefs()).slice(0, 2).map((h) => new URL(h).searchParams.get('q') ?? '');
+  check(
+    asked.every((t) => t.includes(topic.replace(/^1\. /, ''))) &&
+      (await hrefs())[2] === 'https://gemini.google.com/app',
+    'KI fragen: ChatGPT und Claude bekommen das Thema im Link, Gemini öffnet leer',
+  );
+  check(
+    await q.$$eval('.ask-services a', (x) => x.every((a) => a.target === '_blank' && a.rel.includes('noopener'))),
+    'KI-Dienste öffnen sich getrennt in einem neuen Tab',
+  );
+  await q.type('dialog[open] textarea', 'Was heißt das & warum?');
+  check(
+    new URL((await hrefs())[0]).searchParams.get('q').includes('Meine Frage: Was heißt das & warum?'),
+    'eigene Frage wird übernommen',
+  );
+  await q.evaluate(() => {
+    document.addEventListener('copy', () => (window.__copied = document.activeElement.value));
+    document.querySelector('.ask-services').addEventListener('click', (e) => e.preventDefault());
+  });
+  await (await q.$$('.ask-services a'))[2].click();
+  await sleep(100);
+  check(
+    (await q.evaluate(() => window.__copied ?? '')).includes('Meine Frage: Was heißt das & warum?') &&
+      (await text(q, '.ask-status')).startsWith('Frage kopiert'),
+    'Frage wird beim Öffnen kopiert, mit Rückmeldung',
+  );
+  await clickText(q, 'Schließen', 'dialog[open]');
+  check(
+    !(await q.$('dialog[open]')) && !!(await q.$('#sec0 .check .ask-btn')),
+    'nach der Lösung gibt es „KI fragen“ auch zur Aufgabe',
+  );
   await q.close();
 }
 {
@@ -446,7 +481,7 @@ for (const f of FKS) {
     maxPts += q.lv;
     if (k === 0) lost = q.lv;
     await answer(p, '.stage', { wrong: k === 0 });
-    check(!(await p.$('.stage .res')), `Aufgabe ${k + 1}: keine Rückmeldung während der Prüfung`);
+    check(!(await p.$('.stage .res, .ask-btn')), `Aufgabe ${k + 1}: keine Rückmeldung und keine KI in der Prüfung`);
   }
   check(n === 15 && nums.filter((t) => t === 'num').length >= 4, `15 Aufgaben, davon mindestens 4 Rechenaufgaben`);
   check(
@@ -720,6 +755,26 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     });
     check(res.length === 0, `Barrierefreiheit WCAG AA ${r}${res.length ? ': ' + res.join('; ') : ''}`);
   }
+  // Fenster „KI fragen“ auf Handy und Laptop
+  await go(m, '/rechnen/netzplan');
+  await m.bringToFront();
+  await m.click('.ask-btn');
+  await m.waitForSelector('dialog[open] .ask');
+  check(
+    await m.$eval('dialog[open]', (e) => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().right <= 390),
+    'Handy: Fenster „KI fragen“ passt auf den Bildschirm',
+  );
+  await go(d, '/rechnen/netzplan');
+  await d.addScriptTag({ content: AXE });
+  await d.bringToFront();
+  await d.click('.ask-btn');
+  await d.waitForSelector('dialog[open] .ask');
+  await d.click('.ask summary');
+  const ask = await d.evaluate(async () => {
+    const r = await window.axe.run('dialog[open]', { runOnly: ['wcag2a', 'wcag2aa'] });
+    return r.violations.map((v) => v.id);
+  });
+  check(ask.length === 0, `Barrierefreiheit WCAG AA Fenster „KI fragen“ ${ask.join(', ')}`);
   await go(d, '/');
   await d.screenshot({ path: 'e2e/out-desktop.png' });
   await m.close();

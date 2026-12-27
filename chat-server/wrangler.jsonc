@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Muss genauso heißen wie der Worker im Cloudflare-Dashboard
+  "name": "fachbyte-chat",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "ORIGINS": "https://muhammedrishadpe.github.io" },
+  "ai": { "binding": "AI" },
+  // Höchstens 10 Fragen pro Minute und Anschluss
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+  // Keine Protokolle über Anfragen
+  "observability": { "enabled": false },
+  "send_metrics": false,
+}
