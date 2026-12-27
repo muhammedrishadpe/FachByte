@@ -31,10 +31,6 @@ jobs:
         run: npm run test:e2e
         env:
           CHROME_PATH: /usr/bin/google-chrome
-      - name: Browser-Test Live-Abgleich (zwei Geräte)
-        run: npm run test:sync
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         if: github.ref == 'refs/heads/main'
         with:

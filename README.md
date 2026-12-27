@@ -18,7 +18,7 @@ FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den G
 | **Rechnen**   | 19 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
 | **Prüfung**   | Mini-Prüfung je Fragenkomplex: 15 Aufgaben, 30 Minuten, Auswertung mit Note                            |
 | **Plan**      | Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit                                        |
-| **Profil**    | Fortschritt, Erfolge und Übertragung auf ein anderes Gerät per QR-Code oder Datei                      |
+| **Profil**    | Fortschritt, Erfolge und Sicherungskopie als Datei                                                     |
 
 Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser sie in andere Sprachen übersetzen.
 
@@ -36,27 +36,15 @@ Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser si
 
 ## Datenschutz und Sicherheit
 
-- **Kein Konto, keine Cookies, kein Tracking, keine Werbung.** Der Lernstand bleibt im Speicher des Browsers, außer du schaltest den Live-Abgleich ein.
-- **Keine fremden Dienste:** Schriften und alle anderen Dateien liegen in der App. Eine Content-Security-Policy erlaubt nur eigene Dateien und, falls eingerichtet, die Datenbank für den Live-Abgleich.
-- **Übertragung ohne Server:** Der Lernstand geht per QR-Code oder Datei direkt von Gerät zu Gerät.
+- **Kein Konto, keine Cookies, kein Tracking, keine Werbung.** Der Lernstand bleibt im Speicher des Browsers.
+- **Keine fremden Dienste:** Schriften und alle anderen Dateien liegen in der App. Eine Content-Security-Policy erlaubt nur eigene Dateien.
+- **Keine Datenbank:** Eine Sicherungskopie lässt sich als Datei speichern und wieder laden.
 - **Geprüfte Daten:** Beschädigte, ungültige oder zu große Daten werden beim Laden verworfen.
 - **Kein Einbetten:** In einem Rahmen auf fremden Seiten startet die App nicht (Schutz vor Clickjacking).
 - **Veröffentlichung:** Die GitHub-Aktionen sind auf feste Commits gepinnt, Pakete führen beim Installieren keine Skripte aus.
 - **Hosting:** Beim Aufruf über GitHub Pages verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse.
 
 Alle Einzelheiten stehen in der App unter „Datenschutz“.
-
-## Live-Abgleich zwischen Geräten
-
-Freiwillig, einschaltbar unter Profil. Ein Gerät erzeugt einen zufälligen Geräte-Code, weitere Geräte werden einmal per QR-Code oder Code verbunden. Danach erscheint jede Änderung nach kurzer Zeit auf allen Geräten.
-
-- **Ende-zu-Ende verschlüsselt** (`src/sync/crypto.ts`): AES-256-GCM, Schlüssel nur auf den Geräten. In der Datenbank steht nur unlesbarer Text.
-- **Datenbank:** Firebase Realtime Database, Tarif Spark (kostenlos, ohne Zahlungsmittel), Standort Belgien. Angesprochen über REST, ohne Firebase-Bibliothek.
-- **Regeln** (`firebase/database.rules.json`): Kein Auflisten, Zugriff nur mit der 128-Bit-Kennung, Größenlimit. Speichern gelingt nur auf Basis der neuesten Fassung, so überschreibt kein Gerät ein anderes.
-- **Schutz vor Datenmüll:** Pro Tag (UTC) lassen sich höchstens 100 neue Speicherplätze anlegen. Dieselbe Anfrage muss den Tageszähler `n` erhöhen, sonst lehnen die Regeln sie ab. Bestehende Verbindungen sind davon nicht betroffen.
-- **Zusammenführen** (`mergeFromBase` in `src/state/merge.ts`): Jedes Gerät merkt sich den letzten gemeinsamen Stand und erkennt so, wer was geändert hat.
-- **Einrichten:** Datenbank in der Firebase-Konsole anlegen (Belgien, gesperrter Modus), Regeln einfügen, Adresse in `sync.config.ts` eintragen. Ohne Adresse ist die Funktion unsichtbar.
-- **Grenzen des kostenlosen Tarifs:** 100 gleichzeitig geöffnete Verbindungen, 1 GB Speicher, 10 GB Download im Monat. Sind alle Verbindungen belegt, gleicht die App alle 30 Sekunden ab.
 
 ## Entwicklung
 
@@ -67,14 +55,13 @@ npm install
 npm run dev
 ```
 
-| Befehl              | Zweck                                                                               |
-| ------------------- | ----------------------------------------------------------------------------------- |
-| `npm run dev`       | Entwicklungsserver starten                                                          |
-| `npm run lint`      | Code prüfen                                                                         |
-| `npm test`          | Logik und Lerninhalte testen                                                        |
-| `npm run build`     | Fertige App in `dist/` erstellen                                                    |
-| `npm run test:e2e`  | App im Browser testen, inklusive Barrierefreiheit (nach dem Build, benötigt Chrome) |
-| `npm run test:sync` | Live-Abgleich mit zwei Geräten im Browser testen (benötigt Chrome)                  |
+| Befehl             | Zweck                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| `npm run dev`      | Entwicklungsserver starten                                                          |
+| `npm run lint`     | Code prüfen                                                                         |
+| `npm test`         | Logik und Lerninhalte testen                                                        |
+| `npm run build`    | Fertige App in `dist/` erstellen                                                    |
+| `npm run test:e2e` | App im Browser testen, inklusive Barrierefreiheit (nach dem Build, benötigt Chrome) |
 
 ### Projektstruktur
 
@@ -84,7 +71,6 @@ src/
   lib/         Logik ohne Oberfläche: Lernplan, Bewertung, Wiederholung
   state/       Lernstand speichern, ändern und auswerten
   components/  Wiederverwendbare Bausteine
-  sync/        Live-Abgleich: Verschlüsselung, Datenbank, Ablauf
   widgets/     Interaktive Elemente in den Lektionen
   pages/       Seiten der App
   i18n/        Übersetzung im Browser

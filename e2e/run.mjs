@@ -7,8 +7,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { deflateRawSync, inflateRawSync } from 'node:zlib';
-import { encode as qrEncode } from 'uqr';
 import { createRequire } from 'node:module';
 import puppeteer from 'puppeteer-core';
 import { createServer, preview } from 'vite';
@@ -678,7 +676,6 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     '/datenschutz',
     '/rechnen',
     '/rechnen/netzplan',
-    '/empfangen',
   ];
   for (const r of routes) {
     await go(m, r);
@@ -809,9 +806,9 @@ log('\n11. Speichern im privaten Bereich bei Claude (simuliert)');
   await c.close();
 }
 
-// ======================================================================= 12. Anderes Gerät
-log('\n12. Auf anderem Gerät weiterlernen (QR-Code und Datei)');
-const LAPTOP = {
+// ======================================================================= 12. Sicherungskopie
+log('\n12. Sicherungskopie als Datei');
+const BACKUP = {
   v: 1,
   xp: 120,
   xpDay: { '2027-01-04': 120 },
@@ -826,19 +823,6 @@ const LAPTOP = {
   lang: 'de',
   stats: { calcOk: 0, reviews: 2, correct: 1, wrong: 1 },
 };
-// viele Einträge, damit die Übertragung mehrere QR-Codes braucht
-for (let i = 2; i <= 160; i++) {
-  const day = `2027-01-${String((i % 9) + 1).padStart(2, '0')}`;
-  LAPTOP.answers[`q:fk0${(i % 3) + 1}:q${i}`] = { h: [i % 2, 1, (i >> 1) % 2], t: day };
-  LAPTOP.srs[`q:fk0${(i % 3) + 1}:q${i}`] = {
-    s: Math.round(((i * 37) % 997) * 1.37) / 100,
-    d: Math.round(((i * 53) % 900) + 100) / 100,
-    reps: (i % 7) + 1,
-    lapses: i % 3,
-    last: day,
-    due: `2027-02-${String((i % 27) + 1).padStart(2, '0')}`,
-  };
-}
 const PHONE = {
   v: 1,
   xp: 30,
@@ -848,59 +832,31 @@ const PHONE = {
   exam: { date: '2027-02-24' },
   lang: 'de',
 };
-const qrFrames = [];
 {
-  // Senden: jeden QR-Code vom Bildschirm einlesen, wie eine Kamera es tut
-  const p = await newPage({ state: LAPTOP });
-  await p.setBypassCSP(true);
-  await go(p, '/profil');
-  await p.addScriptTag({ content: readFileSync(require.resolve('jsqr/dist/jsQR.js'), 'utf8') });
-  await clickText(p, 'Senden');
-  await p.waitForSelector('svg.qr');
-  let total = 0;
-  for (let t = 0; t < 200 && (!total || qrFrames.filter(Boolean).length < total); t++) {
-    const read = await p.evaluate(async () => {
-      const svg = document.querySelector('svg.qr');
-      const img = new Image();
-      img.src = 'data:image/svg+xml;base64,' + btoa(new XMLSerializer().serializeToString(svg));
-      await img.decode();
-      const c = document.createElement('canvas');
-      c.width = c.height = 600;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(img, 0, 0, 600, 600);
-      const code = window.jsQR(ctx.getImageData(0, 0, 600, 600).data, 600, 600);
-      return code?.data ?? null;
-    });
-    const m = read && /#\/s\/FB2\.\w+\.(\d+)\.(\d+)\./.exec(read);
-    if (m) {
-      total = Number(m[2]);
-      qrFrames[Number(m[1]) - 1] = read;
-    }
-    await sleep(120);
-  }
-  check(total > 2 && qrFrames.filter(Boolean).length === total, `alle QR-Codes lesbar (${total} Teile)`);
-  check(
-    qrFrames.every((f) => f.startsWith(BASE + '#/s/FB2.') && !new URL(f).search),
-    'jeder QR-Code ist ein Link auf FachByte, Daten nur nach dem #',
-  );
-  const payload = qrFrames.map((f) => f.slice(f.indexOf('#/s/') + 4).split('.')[4]).join('');
-  const bytes = Buffer.from(payload.slice(1).replace(/-/g, '+').replace(/_/g, '/'), 'base64');
-  const decoded = JSON.parse(inflateRawSync(bytes).toString('utf8'));
-  const stored = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
-  const same = JSON.stringify(decoded) === JSON.stringify(stored);
-  check(same, 'QR-Codes enthalten genau den gespeicherten Lernstand');
-  await p.close();
-}
-{
-  // Ohne Kamera: verständlicher Hinweis statt Fehler
   const p = await newPage({ state: PHONE });
   await go(p, '/profil');
-  await clickText(p, 'Empfangen');
-  await sleep(800);
-  check((await text(p, '.scan .warn')).includes('Datei'), 'ohne Kamera: Hinweis auf die Datei-Übertragung');
-  // Datei laden
+  check(!/QR|Live-Abgleich|Geräte-Code/.test(await text(p, '.main')), 'Profil: kein QR-Code und kein Geräte-Abgleich');
+  // Speichern: Inhalt der Datei abfangen, bevor der Browser sie ablegt
+  await p.evaluate(() => {
+    const create = URL.createObjectURL;
+    URL.createObjectURL = (blob) => ((window.__file = blob.text()), create.call(URL, blob));
+    HTMLAnchorElement.prototype.click = function () {
+      window.__name = this.download;
+    };
+  });
+  await clickText(p, 'Als Datei speichern');
+  const [name, saved, stored] = await p.evaluate(async () => [
+    window.__name,
+    JSON.parse(await window.__file).s,
+    JSON.parse(localStorage.getItem('ap1-state-v1')),
+  ]);
+  check(
+    /^fachbyte-lernstand-.*\.json$/.test(name) && saved.xp === 30 && saved.lessons['fk02:l1'].sec === 3,
+    'Datei speichern: enthält den ganzen Lernstand',
+  );
+  check(stored.lessons['fk02:l1'].sec === 3, 'Speichern ändert den Lernstand nicht');
   const file = join(tmpdir(), 'fachbyte-lernstand-test.json');
-  writeFileSync(file, JSON.stringify({ app: 'FachByte', v: 1, s: LAPTOP }));
+  writeFileSync(file, JSON.stringify({ app: 'FachByte', v: 1, s: BACKUP }));
   const input = await p.$('input[type=file]');
   await input.uploadFile(file);
   await sleep(400);
@@ -916,103 +872,28 @@ const qrFrames = [];
   await p.close();
 }
 {
-  // Empfangen mit echter (simulierter) Kamera: Video zeigt nacheinander die QR-Codes vom Laptop
-  const W = 640;
-  const H = 480;
-  const y4m = [Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420jpeg\n`)];
-  for (const f of qrFrames) {
-    const qr = qrEncode(f, { ecc: 'L', border: 2 });
-    const scale = Math.floor(440 / qr.size);
-    const off = [(W - qr.size * scale) >> 1, (H - qr.size * scale) >> 1];
-    const Y = Buffer.alloc(W * H, 235);
-    for (let y = 0; y < qr.size * scale; y++)
-      for (let x = 0; x < qr.size * scale; x++)
-        if (qr.data[(y / scale) | 0][(x / scale) | 0]) Y[(off[1] + y) * W + off[0] + x] = 16;
-    const UV = Buffer.alloc((W * H) / 2, 128);
-    for (let r = 0; r < 4; r++) y4m.push(Buffer.from('FRAME\n'), Y, UV);
-  }
-  const video = join(tmpdir(), 'fachbyte-qr.y4m');
-  writeFileSync(video, Buffer.concat(y4m));
-  const cam = await puppeteer.launch({
-    executablePath: CHROME,
-    headless: true,
-    args: [
-      '--no-sandbox',
-      '--use-fake-ui-for-media-stream',
-      '--use-fake-device-for-media-stream',
-      `--use-file-for-fake-video-capture=${video}`,
-    ],
-  });
-  const p = await cam.newPage();
-  p.on('pageerror', (e) => errors.push('Seitenfehler: ' + e.message));
-  await p.evaluateOnNewDocument((s) => localStorage.setItem('ap1-state-v1', JSON.stringify(s)), PHONE);
-  await go(p, '/profil');
-  await clickText(p, 'Empfangen');
-  let ok = false;
-  for (let t = 0; t < 60 && !ok; t++) {
-    await sleep(500);
-    ok = (await p.$eval('.toast', (e) => e.textContent).catch(() => '')).includes('Lernstand übernommen');
-  }
-  check(ok, 'Empfangen mit Kamera: alle Teile gelesen und übernommen');
-  const merged = await p.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
-  check(
-    merged.lessons['fk01:l1']?.done && merged.lessons['fk02:l1']?.sec === 3 && merged.answers['q:fk01:q1'],
-    'Kamera-Übertragung: Laptop- und Handy-Stand zusammengeführt',
-  );
-  check(!(await p.$('.scan video')), 'Kamera wird danach geschlossen');
-  // Link aus dem ersten QR-Code öffnen (wie die Handy-Kamera es tut): Rest wird direkt weitergescannt
-  const q = await cam.newPage();
-  q.on('pageerror', (e) => errors.push('Seitenfehler: ' + e.message));
-  await q.evaluateOnNewDocument((s) => localStorage.setItem('ap1-state-v1', JSON.stringify(s)), PHONE);
-  await q.goto(qrFrames[0], { waitUntil: 'networkidle0' });
-  await sleep(300);
-  check(
-    (await q.evaluate(() => location.hash)) === '#/empfangen',
-    'QR-Link: Daten sofort aus Adresszeile und Verlauf entfernt',
-  );
-  check(!(await q.$('dialog[open]')), 'QR-Link: keine Startfragen vor der Übertragung');
-  let asked = false;
-  for (let t = 0; t < 60 && !asked; t++) {
-    await sleep(500);
-    asked = (await q.$eval('h1', (e) => e.textContent).catch(() => '')).includes('übernehmen?');
-  }
-  check(asked, 'QR-Link: Kamera liest die restlichen Teile, dann Rückfrage');
-  const before = await q.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
-  check(!before.lessons['fk01:l1'], 'QR-Link: nichts übernommen ohne Bestätigung');
-  await clickText(q, 'Übernehmen');
-  await sleep(400);
-  const after = await q.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
-  check(
-    after.lessons['fk01:l1']?.done && after.lessons['fk02:l1']?.sec === 3,
-    'QR-Link: nach „Übernehmen“ beide Stände zusammengeführt',
-  );
-  await cam.close();
-}
-
-{
-  // Kleiner Lernstand: ein einziger QR-Code, Link öffnen genügt
+  // Gerät, auf dem der frühere Live-Abgleich noch eingeschaltet war
   const p = await newPage({ state: PHONE });
-  await go(p, '/profil');
-  await clickText(p, 'Senden');
-  await p.waitForSelector('svg.qr');
-  await sleep(200);
-  check((await text(p, '.qrbox')).includes('Ein Teil'), 'kleiner Lernstand: ein einziger QR-Code');
+  await p.evaluateOnNewDocument(() => {
+    if (sessionStorage.getItem('sync-seeded')) return;
+    sessionStorage.setItem('sync-seeded', '1');
+    localStorage.setItem('fachbyte-sync-v1', JSON.stringify({ code: '0'.repeat(26), rev: 'a'.repeat(32), base: null }));
+  });
+  await go(p, '/verbinden/' + '0'.repeat(26));
+  const after = await p.evaluate(() => ({
+    hash: location.hash,
+    sync: localStorage.getItem('fachbyte-sync-v1'),
+    state: JSON.parse(localStorage.getItem('ap1-state-v1')),
+  }));
+  check(
+    after.state.xp === 30 && after.state.lessons['fk02:l1'].sec === 3 && after.state.exam.date === '2027-02-24',
+    'früher verbundenes Gerät: Lernstand bleibt vollständig erhalten',
+  );
+  check(after.sync === null, 'früher verbundenes Gerät: alter Geräte-Code wird gelöscht');
+  check(after.hash === '#/', 'alter QR-Link öffnet einfach die Startseite');
+  const csp = await p.$eval('meta[http-equiv="Content-Security-Policy"]', (e) => e.content);
+  check(csp.includes("connect-src 'self';"), 'die App darf sich mit keinem fremden Server verbinden');
   await p.close();
-  // Link wie die App bauen: komprimierter Lernstand nach dem #
-  const stateLink = `${BASE}#/s/FB2.test.1.1.z${deflateRawSync(Buffer.from(JSON.stringify(PHONE))).toString('base64url')}`;
-  const q = await newPage();
-  await q.goto(stateLink, { waitUntil: 'networkidle0' });
-  await sleep(300);
-  check((await text(q, 'h1')).includes('übernehmen?'), 'Ein-Teil-Link: sofort Rückfrage, ohne Kamera');
-  await clickText(q, 'Übernehmen');
-  await sleep(300);
-  const got = await q.evaluate(() => JSON.parse(localStorage.getItem('ap1-state-v1')));
-  check(got.lessons['fk02:l1']?.sec === 3 && got.xp === 30, 'Ein-Teil-Link: Lernstand übernommen');
-  // kaputter Link: verständliche Meldung
-  await q.goto(`${BASE}#/s/FB2.bad1.1.1.zAAAA`, { waitUntil: 'networkidle0' });
-  await sleep(300);
-  check((await text(q, '.warn')).includes('beschädigt'), 'kaputter QR-Link: Hinweis statt Absturz');
-  await q.close();
 }
 {
   log('\n13. Hell / Dunkel');

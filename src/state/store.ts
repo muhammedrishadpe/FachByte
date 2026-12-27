@@ -22,9 +22,7 @@ interface AppStore {
   toast(text: string): void;
   init(): Promise<void>;
   resetAll(): Promise<void>;
-  /** Ersetzt den Lernstand durch einen bereits zusammengeführten Stand (Geräte-Abgleich) */
-  replace(next: LearnState): void;
-  /** Lernstand eines anderen Geräts übernehmen (zusammenführen) */
+  /** Lernstand aus einer Sicherungsdatei übernehmen (zusammenführen) */
   mergeIn(other: LearnState): void;
 }
 
@@ -64,11 +62,6 @@ export const useStore = create<AppStore>()((set, get) => ({
 
   mergeIn(other) {
     get().update((draft) => Object.assign(draft, mergeStates(draft, other)));
-  },
-
-  replace(next) {
-    set({ data: next });
-    saveState(next);
   },
 
   async resetAll() {

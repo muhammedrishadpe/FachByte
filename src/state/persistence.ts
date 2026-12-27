@@ -7,6 +7,8 @@ import { useTheme } from '@/lib/theme';
 export type StorageWhere = 'loading' | 'cloud' | 'local' | 'none';
 
 const LOCAL_KEY = 'ap1-state-v1';
+/** Geräte-Code und Kopie des früheren Live-Abgleichs. Wird nicht mehr gebraucht und beim Start gelöscht. */
+const OLD_SYNC_KEY = 'fachbyte-sync-v1';
 
 export function readLocal(): LearnState | null {
   try {
@@ -23,6 +25,14 @@ export function writeLocal(state: LearnState): boolean {
     return true;
   } catch {
     return false;
+  }
+}
+
+function removeOldSync() {
+  try {
+    localStorage.removeItem(OLD_SYNC_KEY);
+  } catch {
+    /* nichts zu tun */
   }
 }
 
@@ -57,6 +67,7 @@ let cloudDoc: CloudDoc | null = null;
  * Ein lokaler Stand wird beim ersten Mal in den Cloud-Speicher übernommen.
  */
 export async function loadState(): Promise<{ state: LearnState; where: StorageWhere; needsUpload: boolean }> {
+  removeOldSync();
   const local = readLocal();
   const fallback = {
     state: local ?? blankState(),
