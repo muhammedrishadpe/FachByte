@@ -1,6 +1,7 @@
 // Üben: Auswahl der Übungsart. Geübt wird nur, was in abgeschlossenen Lektionen gelernt wurde.
+import { Link } from 'react-router';
 import { PracticeIcon } from '@/components/Icons';
-import { allItems, dueItems, isLearned, scoreOf } from '@/state/selectors';
+import { allItems, dueItems, isLearned, laterList, scoreOf } from '@/state/selectors';
 import type { PracticeMode } from '@/state/session';
 import { useData } from '@/state/store';
 import { useStartPractice } from './HomePage';
@@ -58,6 +59,12 @@ export function PracticePage() {
             <span className="n">{t.count} verfügbar</span>
           </button>
         ))}
+        <Link className="tile" to="/merkliste">
+          <PracticeIcon mode="later" />
+          <b>Merkliste</b>
+          <span>Was du für später vorgemerkt hast</span>
+          <span className="n">{laterList(data).count} vorgemerkt</span>
+        </Link>
       </div>
       {!questions.length && (
         <p className="muted">Schließe zuerst eine Lektion ab, dann erscheinen hier die passenden Aufgaben.</p>

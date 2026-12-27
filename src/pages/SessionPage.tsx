@@ -3,14 +3,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import { Bar } from '@/components/Bar';
 import { Html } from '@/components/Html';
+import { LaterButton } from '@/components/LaterButton';
 import { QuestionCard } from '@/components/QuestionCard';
 import { ScorePanel } from '@/components/ScorePanel';
 import { getFk } from '@/content/catalog';
 import { earnedPoints, totalPoints } from '@/lib/points';
 import type { Grade } from '@/lib/srs';
 import { answerQuestion, rateFlashcard } from '@/state/actions';
-import type { StudyItem } from '@/state/selectors';
+import { isLater, type StudyItem } from '@/state/selectors';
 import { useSession } from '@/state/session';
+import { useData } from '@/state/store';
 
 const RATINGS: { g: Grade; label: string }[] = [
   { g: 1, label: 'Nochmal' },
@@ -22,6 +24,10 @@ const RATINGS: { g: Grade; label: string }[] = [
 export function SessionPage() {
   const session = useSession((s) => s.session);
   const [finished, setFinished] = useState(false);
+  /** zuletzt beantwortete Aufgabe: Sie lässt sich nicht mehr überspringen */
+  const [answeredKey, setAnsweredKey] = useState('');
+  const data = useData();
+  const stage = useRef<HTMLDivElement>(null);
   if (!session) return <Navigate to="/ueben" replace />;
   const { title, items, index, answered, correct, xp, points } = session;
   const max = totalPoints(items);
@@ -30,6 +36,7 @@ export function SessionPage() {
   const current = () => useSession.getState().session!;
   const record = (item: StudyItem, ok: boolean, gained: number) => {
     const s = current();
+    setAnsweredKey(item.key);
     useSession.setState({
       session: {
         ...s,
@@ -46,6 +53,15 @@ export function SessionPage() {
     else setFinished(true);
   };
 
+  /** Vorgemerkte Aufgabe ohne Antwort auslassen. Sie zählt in dieser Übung nicht mit. */
+  const skip = () => {
+    const s = current();
+    const rest = s.items.filter((_, i) => i !== s.index);
+    if (s.index >= rest.length) setFinished(true);
+    useSession.setState({ session: { ...s, items: rest } });
+    stage.current?.focus({ preventScroll: true });
+  };
+
   if (finished)
     return (
       <section className="band sess">
@@ -55,7 +71,7 @@ export function SessionPage() {
             {correct} / {answered}
           </div>
           <div className="cap">
-            {items[0].kind === 'c' ? 'gewusst' : 'richtig'} · {points} von {max} Punkten · +{xp} XP
+            {items[0]?.kind === 'c' ? 'gewusst' : 'richtig'} · {points} von {max} Punkten · +{xp} XP
           </div>
         </div>
         <div className="row">
@@ -83,8 +99,16 @@ export function SessionPage() {
       </div>
       <Bar value={index / items.length} label="Fortschritt der Übung" />
       <div className="sess-grid">
-        <div className="stage">
-          <Meta item={item} />
+        <div className="stage" ref={stage} tabIndex={-1}>
+          <div className="stage-head">
+            <Meta item={item} />
+            <LaterButton id={item.key} />
+            {isLater(data, item.key) && answeredKey !== item.key && (
+              <button type="button" className="later-btn" onClick={skip}>
+                Überspringen
+              </button>
+            )}
+          </div>
           {item.kind === 'c' ? (
             <Flashcard
               key={item.key}

@@ -40,6 +40,8 @@ export interface LearnState {
   answers: Record<string, AnswerHistory>;
   /** Wiederholungsplan, Schlüssel "q:fk01:q12" oder "c:fk01:c4" */
   srs: Record<string, SrsEntry>;
+  /** Merkliste: Schlüssel "l:fk01:l3" (Lektion), "q:…", "c:…" oder "calc:…", Wert = Tag des Merkens */
+  later: Record<string, IsoDate>;
   exams: ExamResult[];
   badges: Record<string, IsoDate>;
   exam: StudySettings;
@@ -55,6 +57,7 @@ export const blankState = (): LearnState => ({
   lessons: {},
   answers: {},
   srs: {},
+  later: {},
   exams: [],
   badges: {},
   exam: {},
@@ -70,6 +73,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 // Nur Jahre 2000 bis 2199: Mit einem Datum wie 9999-12-31 würde der Lernplan endlos rechnen und die App hängen
 const isDay = (v: unknown): v is IsoDate => typeof v === 'string' && /^2[01]\d{2}-\d{2}-\d{2}$/.test(v);
+const isLaterKey = (k: string) => /^([lqc]:fk\d\d:\w{1,10}|calc:\w{1,30})$/.test(k);
 const num = (v: unknown) => (isNum(v) && v >= 0 ? v : 0);
 
 /** Nur Einträge behalten, deren Schlüssel und Wert gültig sind */
@@ -128,6 +132,7 @@ export function sanitize(raw: unknown): LearnState {
         : null,
     ),
     srs: record(raw.srs, srsEntry),
+    later: record(raw.later, (v) => (isDay(v) ? v : null), isLaterKey),
     exams: Array.isArray(raw.exams)
       ? raw.exams
           .map(examResult)

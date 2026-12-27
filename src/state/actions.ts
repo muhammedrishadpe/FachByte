@@ -109,3 +109,11 @@ export function answerCalc(kind: string, ok: boolean): number {
   });
   return xp;
 }
+
+/** Auf die Merkliste setzen oder wieder herunternehmen */
+export function toggleLater(key: string) {
+  update((s) => {
+    if (s.later[key]) delete s.later[key];
+    else s.later[key] = today();
+  });
+}

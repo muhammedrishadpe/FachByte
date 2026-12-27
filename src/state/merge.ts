@@ -26,6 +26,8 @@ const srs = (x: SrsEntry, y: SrsEntry) => {
   return ly > lx || (ly === lx && y.reps > x.reps) ? y : x;
 };
 
+const newer = (x: string, y: string) => (x > y ? x : y);
+
 /** Führt `other` in `mine` zusammen. Einstellungen (Prüfungsdatum, Sprache) von `mine` bleiben erhalten. */
 export function mergeStates(mine: LearnState, other: LearnState): LearnState {
   const xpDay = mergeRec(mine.xpDay, other.xpDay, Math.max);
@@ -40,6 +42,7 @@ export function mergeStates(mine: LearnState, other: LearnState): LearnState {
     lessons: mergeRec(mine.lessons, other.lessons, lesson),
     answers: mergeRec(mine.answers, other.answers, answer),
     srs: mergeRec(mine.srs, other.srs, srs),
+    later: mergeRec(mine.later, other.later, newer),
     exams: [...exams.values()].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0)).slice(-60),
     badges: mergeRec(mine.badges, other.badges, (x, y) => (x < y ? x : y)),
     exam: mine.exam.date ? mine.exam : other.exam,
@@ -110,6 +113,7 @@ export function mergeFromBase(base: LearnState, mine: LearnState, other: LearnSt
     lessons: rec3(base.lessons, mine.lessons, other.lessons, lesson),
     answers: rec3(base.answers, mine.answers, other.answers, answer),
     srs: rec3(base.srs, mine.srs, other.srs, srs),
+    later: rec3(base.later, mine.later, other.later, newer),
     exams: set3(base.exams, mine.exams, other.exams, (e) => JSON.stringify([e.d, e.name, e.pts, e.max]))
       .sort(byDay)
       .slice(-60),

@@ -2,10 +2,12 @@
 import { useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { Html } from '@/components/Html';
+import { LaterButton } from '@/components/LaterButton';
 import { CALC, getCalc, type CalcKind, type CalcTask } from '@/content/calc';
 import { parseNumber, formatNumber } from '@/lib/numbers';
 import { weightedScore } from '@/lib/progress';
 import { answerCalc } from '@/state/actions';
+import { laterCalcKey } from '@/state/selectors';
 import { useData } from '@/state/store';
 
 export function CalcListPage() {
@@ -61,6 +63,7 @@ function CalcDetail({ kind }: { kind: CalcKind }) {
         Rechenart {index + 1} von {CALC.length} · {kind.fk}
       </span>
       <h1>{kind.title}</h1>
+      <LaterButton id={laterCalcKey(kind.id)} />
       <article className="lsec">
         <h2>So rechnest du</h2>
         <Html as="div" className="body" html={kind.guide} />
