@@ -15,6 +15,7 @@ import {
   dueItems,
   fkProgress,
   isLessonDone,
+  laterList,
   nextLesson,
   planFor,
   settingsOf,
@@ -45,6 +46,7 @@ export function HomePage() {
   const plan = planFor(data, settings);
   const t = today();
   const due = dueItems(data).length;
+  const later = laterList(data).count;
   const next = nextLesson(data);
   const week =
     plan.weeks.find((w) => t >= w.from && t <= w.to) ??
@@ -155,6 +157,13 @@ export function HomePage() {
               {due ? 'Kurz bevor du es vergisst' : 'Neue Wiederholungen entstehen, wenn du Lektionen abschließt'}
             </span>
           </button>
+          {later > 0 && (
+            <Link className="task" to="/merkliste">
+              <span className="k">Merkliste</span>
+              <b>{later} vorgemerkt</b>
+              <span className="m">Noch einmal lernen, wenn du Zeit hast</span>
+            </Link>
+          )}
           <div className="goal">
             <div className="gl">
               <span>Tagesziel</span>

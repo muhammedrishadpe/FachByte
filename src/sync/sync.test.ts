@@ -68,3 +68,15 @@ describe('Zusammenführen mit gemeinsamem Ausgangsstand', () => {
     expect(m.lessons).toEqual({ a: { sec: 5, done: D }, b: { sec: 2 }, c: { sec: 3 } });
   });
 });
+
+describe('Merkliste zwischen zwei Geräten', () => {
+  const D = '2027-01-10';
+  it('Merken und Entfernen kommt auf dem anderen Gerät an', () => {
+    const base = state({ later: { 'l:fk01:l1': D, 'q:fk01:q1': D } });
+    const laptop = state({ later: { 'q:fk01:q1': D, 'calc:raid': D } });
+    const phone = state({ later: { ...base.later, 'l:fk02:l1': D } });
+    const expected = { 'q:fk01:q1': D, 'calc:raid': D, 'l:fk02:l1': D };
+    expect(mergeFromBase(base, laptop, phone).later).toEqual(expected);
+    expect(mergeFromBase(base, phone, laptop).later).toEqual(expected);
+  });
+});

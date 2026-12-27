@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { Bar } from '@/components/Bar';
+import { LaterButton } from '@/components/LaterButton';
 import { Html } from '@/components/Html';
 import { QuestionCard } from '@/components/QuestionCard';
 import { ScorePanel } from '@/components/ScorePanel';
@@ -253,6 +254,7 @@ function ExamResultView({ f, name, result, items, answers }: ResultProps) {
               <Html html={solutionText(q)} />
             </p>
             <Html as="p" className="muted" html={q.explain} />
+            <LaterButton id={q.key} />
           </li>
         ))}
       </ol>

@@ -193,7 +193,21 @@ log('\n1. Erster Start: Sprache, Prüfungsdatum, Lernplan');
   check(saved.exam.date === '2027-02-24' && saved.lang === 'de', 'Einstellungen im Browser gespeichert');
   check(
     Object.keys(saved).every((k) =>
-      ['v', 'xp', 'xpDay', 'days', 'lessons', 'answers', 'srs', 'exams', 'badges', 'exam', 'lang', 'stats'].includes(k),
+      [
+        'v',
+        'xp',
+        'xpDay',
+        'days',
+        'lessons',
+        'answers',
+        'srs',
+        'later',
+        'exams',
+        'badges',
+        'exam',
+        'lang',
+        'stats',
+      ].includes(k),
     ),
     'nur Lernstand gespeichert, keine persönlichen Daten',
   );
@@ -547,6 +561,56 @@ log('\n7b. Rechnen: alle Rechenarten mit Anleitung und Übung');
   await p.close();
 }
 
+// ======================================================================= 7c. Merkliste
+log('\n7c. Merkliste: vormerken, überspringen, wiederfinden, entfernen');
+{
+  const [l1, l2] = FKS[0].data.lessons;
+  const p = await newPage({ state: { ...START, lessons: { [`fk01:${l1.id}`]: { sec: 9, done: '2026-12-21' } } } });
+  const later = () => p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('ap1-state-v1')).later));
+  await go(p, '/merkliste');
+  check((await text(p, '.later-empty')).includes('Noch nichts vorgemerkt'), 'leere Merkliste erklärt sich selbst');
+  await go(p, `/lernen/fk01/${l2.id}`);
+  await clickText(p, 'Für später merken');
+  check((await later()).join() === `l:fk01:${l2.id}`, 'Lektion vorgemerkt und gespeichert');
+  await go(p, '/');
+  check(!(await text(p, '.task.main')).includes(l2.title), '„Weiterlernen“ schlägt eine andere Lektion vor');
+  check((await text(p, '.todo')).includes('1 vorgemerkt'), 'Startseite erinnert an die Merkliste');
+  await go(p, '/rechnen/raid');
+  await clickText(p, 'Für später merken');
+  await go(p, '/ueben');
+  await clickText(p, 'Aufgabenmix');
+  const count = async () => Number((await text(p, '.sbar > span')).split(' von ')[1]);
+  const before = await count();
+  await clickText(p, 'Für später merken', '.stage');
+  const skipped = await text(p, '.stage .qt');
+  await clickText(p, 'Überspringen', '.stage');
+  check(
+    (await count()) === before - 1 && (await text(p, '.stage .qt')) !== skipped,
+    'vorgemerkte Aufgabe lässt sich ohne Antwort überspringen',
+  );
+  await go(p, '/merkliste');
+  check((await p.$$('.later-list li')).length === 3, 'Merkliste zeigt Lektion, Rechenart und Aufgabe');
+  await clickText(p, 'Jetzt üben');
+  check((await text(p, '.stage .qt')) === skipped, 'vorgemerkte Aufgabe wird geübt');
+  await answer(p, '.stage');
+  check(!(await text(p, '.stage-head')).includes('Überspringen'), 'nach der Antwort kein Überspringen mehr');
+  await clickText(p, 'Vorgemerkt', '.stage');
+  check((await later()).length === 2, 'verstandene Aufgabe direkt in der Übung heruntergenommen');
+  await go(p, '/merkliste');
+  await clickText(p, 'Verstanden');
+  await clickText(p, 'Verstanden');
+  check((await later()).length === 0, 'mit „Verstanden“ verschwinden die Einträge');
+  // letzte Aufgabe überspringen: Auswertung statt leerer Seite
+  await go(p, '/ueben');
+  await clickText(p, 'Aufgabenmix');
+  for (let k = 0; k < before; k++) {
+    await clickText(p, 'Für später merken', '.stage');
+    await clickText(p, 'Überspringen', '.stage');
+  }
+  check((await text(p, '.score .big')) === '0 / 0', 'alles übersprungen: Übung endet ohne Fehler');
+  await p.close();
+}
+
 // ======================================================================= 8. Übersetzung
 log('\n8. Sprachauswahl und Übersetzung (simulierte Browser-Übersetzung)');
 {
@@ -607,6 +671,7 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     '/lernen/fk07/l7',
     '/lernen/fk07/l10',
     '/ueben',
+    '/merkliste',
     '/pruefung',
     '/plan',
     '/profil',
@@ -754,6 +819,7 @@ const LAPTOP = {
   lessons: { 'fk01:l1': { sec: 4, done: '2027-01-04' }, 'fk01:l2': { sec: 2 } },
   answers: { 'q:fk01:q1': { h: [0, 1], t: '2027-01-04' } },
   srs: { 'q:fk01:q1': { s: 4, d: 5, reps: 2, lapses: 1, last: '2027-01-04', due: '2027-01-08' } },
+  later: { 'l:fk01:l2': '2027-01-04' },
   exams: [],
   badges: {},
   exam: { date: '2027-02-24' },
