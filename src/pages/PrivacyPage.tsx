@@ -115,9 +115,19 @@ export function PrivacyPage() {
         <h2>Lizenzen</h2>
         <p>
           Die Lerninhalte sind eigene Texte und eigene Übungsaufgaben nach den Themen des IHK-Prüfungskatalogs, keine
-          Original-Prüfungsaufgaben. Alle Grafiken sind selbst erstellt.
+          Original-Prüfungsaufgaben. Alle Grafiken wurden für FachByte erstellt.
+        </p>
+        <p>
+          Code und Lerninhalte wurden mit KI (Claude von Anthropic) erstellt und können Fehler enthalten. Verbindlich
+          sind immer die Angaben deiner IHK.
         </p>
         <ul>
+          <li>
+            FachByte ist Open Source: Code unter der MIT-Lizenz, Lerninhalte unter CC BY-SA 4.0.{' '}
+            <a href="https://github.com/muhammedrishadpe/FachByte#lizenz" target="_blank" rel="noopener noreferrer">
+              Quellcode und Lizenztexte auf GitHub
+            </a>
+          </li>
           <li>
             Schriften, SIL Open Font License 1.1: <a href="licenses/gabarito-OFL.txt">Gabarito</a>,{' '}
             <a href="licenses/inter-OFL.txt">Inter</a>, <a href="licenses/jetbrains-mono-OFL.txt">JetBrains Mono</a>
