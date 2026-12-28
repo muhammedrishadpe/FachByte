@@ -87,10 +87,26 @@ Jeder Fragenkomplex ist eine Datei in `src/content/` (`fk01.ts` bis `fk07.ts`), 
 
 Jeder Push auf `main` wird von GitHub Actions getestet und danach auf GitHub Pages veröffentlicht.
 
+## Mitmachen
+
+Fehler gefunden oder eine Idee? So geht es: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Mit KI erstellt
+
+Idee, Anforderungen und Tests stammen von mir. Code und Lerninhalte wurden mit KI (Claude von Anthropic) erstellt.
+Die Inhalte können Fehler enthalten. Verbindlich sind immer die Angaben deiner IHK.
+
+## Lizenz
+
+| Teil                                                                    | Lizenz                              | In Kurzform                                                                                                                                                                                     |
+| ----------------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Code                                                                    | [MIT](LICENSE)                      | Nutzen, ändern und weitergeben erlaubt, der Lizenzhinweis bleibt erhalten                                                                                                                       |
+| Lerninhalte (`src/content/fk01.ts` bis `fk07.ts`) und Bilder in `docs/` | [CC BY-SA 4.0](LICENSE-INHALTE.txt) | Nutzen, ändern und weitergeben erlaubt, mit Namensnennung, Link und unter derselben Lizenz                                                                                                      |
+| Schriften und Bibliotheken                                              | eigene Lizenzen                     | [Gabarito](public/licenses/gabarito-OFL.txt), [Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt), [Bibliotheken](public/licenses/third-party.txt) |
+
+Namensnennung für die Lerninhalte: „FachByte von muhammedrishadpe, CC BY-SA 4.0“ mit Link zu diesem Repository. Änderungen bitte kennzeichnen.
+
 ## Rechtliches
 
 FachByte ist ein privates, nicht kommerzielles Projekt und steht in keiner Verbindung zur IHK.
-Die Gliederung folgt den Themen des Prüfungskatalogs. Texte, Grafiken und Aufgaben sind eigene Inhalte, keine Original-Prüfungsaufgaben.
-
-Für den Code und die Inhalte ist keine Lizenz zur Weiterverwendung erteilt. Für enthaltene Schriften und Bibliotheken gelten deren eigene Lizenzen:
-[Gabarito](public/licenses/gabarito-OFL.txt), [Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt), [Bibliotheken](public/licenses/third-party.txt).
+Die Gliederung folgt den Themen des Prüfungskatalogs. Die Aufgaben sind eigene Übungsaufgaben, keine Original-Prüfungsaufgaben.

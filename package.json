@@ -1,6 +1,7 @@
 {
   "name": "fachbyte",
   "private": true,
+  "license": "(MIT AND CC-BY-SA-4.0)",
   "version": "2.0.0",
   "type": "module",
   "description": "Lernplattform für die IHK-Abschlussprüfung Teil 1 (AP1) der IT-Berufe",
