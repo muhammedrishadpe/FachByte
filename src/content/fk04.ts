@@ -180,6 +180,31 @@ const fk04: FkContent = {
           },
         },
         {
+          h: 'IPv6-Adressen in einem Netzplan vergeben',
+          body: `<p>Oft ist ein Netzplan gegeben, und du sollst fehlende <b>Adressen</b> und <b>Gateways</b> eintragen. So gehst du vor:</p>
+<ol><li><b>Präfix ablesen:</b> Bei /64 sind die ersten vier Blöcke das Netz. Alle Geräte im selben Teilnetz bekommen dieselben vier Blöcke.</li>
+<li><b>Gateway bestimmen:</b> Es ist die Adresse der Router-Schnittstelle in diesem Netz. Man schreibt es ohne /64.</li>
+<li><b>Freie Adressen wählen:</b> Jede darf nur einmal vorkommen. Netzwerkgeräte und Endgeräte bekommen getrennte Bereiche.</li>
+<li><b>Gateway überall eintragen</b>, auch beim Switch. Nur so ist er aus einem anderen Teilnetz zur Wartung erreichbar.</li></ol>
+<div class="bsp"><b>Beispiel:</b> Der Router hat <code>2001:db8:4a:10::1/64</code>. Netzwerkgeräte bekommen Adressen ab ::1, Endgeräte ab ::100.</div>
+<table class="t"><thead><tr><th>Gerät</th><th>Adresse</th><th>Gateway</th></tr></thead><tbody>
+<tr><td>Router</td><td>2001:db8:4a:10::1/64</td><td>(ist selbst das Gateway)</td></tr>
+<tr><td>Switch</td><td>2001:db8:4a:10::2/64</td><td>2001:db8:4a:10::1</td></tr>
+<tr><td>Access Point</td><td>2001:db8:4a:10::3/64</td><td>2001:db8:4a:10::1</td></tr>
+<tr><td>PC</td><td>2001:db8:4a:10::100/64</td><td>2001:db8:4a:10::1</td></tr>
+<tr><td>Drucker</td><td>2001:db8:4a:10::101/64</td><td>2001:db8:4a:10::1</td></tr></tbody></table>
+<p>IPv6-Blöcke sind hexadezimal: Nach ::109 kommt ::10a, nicht ::110.</p>
+<div class="fehler"><b>Typische Fehler:</b> das Präfix verändern, eine Adresse doppelt vergeben, beim Switch das Gateway vergessen oder als Gateway den Switch eintragen.</div>`,
+          check: {
+            type: 'mc',
+            q: 'Der Router hat 2001:db8:7:3::1/64. Ein Switch im selben Netz soll aus anderen Teilnetzen gewartet werden. Welches Gateway bekommt er?',
+            options: ['2001:db8:7:3::1', '2001:db8:7:3::2', '2001:db8:7:4::1', 'Keines, ein Switch braucht nie eines'],
+            answer: 0,
+            explain:
+              'Gateway ist die Router-Adresse im eigenen Netz. Ohne Gateway kann der Switch nicht in andere Teilnetze antworten.',
+          },
+        },
+        {
           h: 'Fernzugriff und KI-Software einrichten',
           body: `<ul><li><b>Remote-Desktop (RDP):</b> grafischer Zugriff auf einen Windows-Rechner, Standardport <b>3389</b>. Nie direkt ins Internet freigeben, sondern nur über <b>VPN</b> oder ein Gateway, mit starken Passwörtern und Mehr-Faktor-Anmeldung.</li>
 <li><b>SSH:</b> verschlüsselter Konsolenzugriff, vor allem auf Linux-Systeme, Standardport <b>22</b>. Besser mit Schlüsselpaar als mit Passwort.</li>
