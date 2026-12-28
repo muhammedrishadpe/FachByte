@@ -78,6 +78,8 @@ src/
 e2e/           Browser-Test der gesamten App
 ```
 
+Aufbau, Datenmodell, Sicherheitskonzept und Entwurfsentscheidungen beschreibt die [Architekturdokumentation](docs/ARCHITECTURE.md).
+
 ### Inhalte ändern
 
 Jeder Fragenkomplex ist eine Datei in `src/content/` (`fk01.ts` bis `fk07.ts`), eingetragen in `catalog.ts`.
