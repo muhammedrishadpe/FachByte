@@ -202,6 +202,97 @@ export const CALC: CalcKind[] = [
       };
     },
   },
+  // ------------------------------------------------------------------ Scans (dpi)
+  {
+    id: 'scan',
+    title: 'Datenvolumen von Scans: cm, dpi und Tagesmenge',
+    fk: 'FK 03, TK 3',
+    lesson: '/lernen/fk03',
+    short: 'Aufnahmen pro Tag → MiB pro Scan → TiB pro Tag',
+    guide: `<p>Eine Kamera prüft eine laufende Bahn (z. B. Stoff, Folie oder Papier) und macht ein Bild nach dem anderen. Gefragt ist fast immer: <b>Wie viele Bilder × wie groß ist ein Bild?</b></p>
+<table class="t"><thead><tr><th>Schritt</th><th>Gesucht</th><th>Rechnung</th></tr></thead><tbody>
+<tr><td>1</td><td>Aufnahmen pro Minute</td><td>Geschwindigkeit in cm/min ÷ Länge eines Scans in cm</td></tr>
+<tr><td>2</td><td>Aufnahmen pro Tag</td><td>Schritt 1 × 60 × Stunden pro Tag</td></tr>
+<tr><td>3</td><td>Breite und Länge in Zoll (Inch)</td><td>cm ÷ 2,54</td></tr>
+<tr><td>4</td><td>Breite und Länge in Pixel</td><td>Zoll × dpi</td></tr>
+<tr><td>5</td><td>Pixel pro Scan</td><td>Pixel Breite × Pixel Länge</td></tr>
+<tr><td>6</td><td>Bit pro Scan</td><td>Pixel × Farbtiefe</td></tr>
+<tr><td>7</td><td>MiB pro Scan</td><td>Bit ÷ 8 ÷ 1.024 ÷ 1.024</td></tr>
+<tr><td>8</td><td>TiB pro Tag</td><td>Aufnahmen pro Tag × MiB ÷ 1.024 ÷ 1.024</td></tr></tbody></table>
+<p><b>dpi</b> (dots per inch) sagt, wie viele Pixel auf ein Zoll kommen. 1 Zoll = 2,54 cm.</p>
+<div class="formel">Bit → (÷ 8) Byte → (÷ 1.024) KiB → (÷ 1.024) MiB → (÷ 1.024) GiB → (÷ 1.024) TiB</div>
+<div class="bsp"><b>Beispiel:</b> Stoffbahn mit 10,16 m/min, 16 Stunden pro Tag. Ein Scan ist 40,64 cm breit und 25,4 cm lang, 300 dpi, 24 Bit.<br>
+<b>Aufnahmen:</b> 1.016 cm ÷ 25,4 cm = 40 pro Minute. 40 × 60 × 16 = <b>38.400</b> pro Tag.<br>
+<b>Pixel:</b> 40,64 ÷ 2,54 = 16 Zoll × 300 = 4.800. 25,4 ÷ 2,54 = 10 Zoll × 300 = 3.000. 4.800 × 3.000 = 14.400.000 Pixel.<br>
+<b>Ein Scan:</b> 14.400.000 × 24 = 345.600.000 Bit ÷ 8 ÷ 1.024 ÷ 1.024 ≈ <b>41,20 MiB</b>.<br>
+<b>Ein Tag:</b> 38.400 × 41,20 = 1.582.080 MiB ÷ 1.024 ÷ 1.024 ≈ 1,51 TiB, aufgerundet <b>2 TiB</b>.</div>
+<div class="merke"><b>Merke:</b> „Auf volle TiB aufrunden“ heißt immer nach oben, denn der Speicher muss reichen. Auch 5,03 TiB werden zu 6 TiB.</div>
+<div class="fehler"><b>Typische Fehler:</b> m und cm mischen, cm nicht in Zoll umrechnen, ÷ 8 vergessen, mit 1.000 statt 1.024 rechnen (MiB und TiB sind Binärpräfixe).</div>`,
+    make(r = Math.random) {
+      // Maße als ganze Zoll, damit Pixel und Aufnahmen pro Minute glatt aufgehen
+      const wIn = pick(r, [8, 10, 12, 16, 20]);
+      const lIn = pick(r, [8, 10, 12, 16, 20]);
+      const wCm = round(wIn * 2.54);
+      const lCm = round(lIn * 2.54);
+      const dpi = pick(r, [200, 300, 400, 600]);
+      const depth = pick(r, [8, 16, 24]);
+      // Vielfache von 25, damit die Geschwindigkeit mit 2 Nachkommastellen exakt bleibt
+      const perMin = pick(r, [25, 50, 75, 100]);
+      const speed = round((perMin * lCm) / 100);
+      const hours = pick(r, [8, 10, 12, 16, 24]);
+
+      const perDay = perMin * 60 * hours;
+      const wPx = wIn * dpi;
+      const lPx = lIn * dpi;
+      const px = wPx * lPx;
+      const mib = round((px * depth) / 8 / 1024 ** 2);
+      const dayMib = perDay * mib;
+      const tib = dayMib / 1024 ** 2;
+
+      const line = `Eine Kamera prüft eine Materialbahn, die mit <b>${f(speed)} m/min</b> läuft, an <b>${hours} Stunden</b> pro Tag.`;
+      const scan = `Ein Scan ist <b>${f(wCm)} cm</b> breit und <b>${f(lCm)} cm</b> lang, Auflösung <b>${dpi} dpi</b>, Farbtiefe <b>${depth} Bit</b> (1 Zoll = 2,54 cm).`;
+      const daySteps = [
+        `${f(speed)} m = ${f(speed * 100)} cm; ${f(speed * 100)} ÷ ${f(lCm)} = ${perMin} Aufnahmen pro Minute`,
+        `${perMin} × 60 × ${hours} = <b>${f(perDay)} Aufnahmen pro Tag</b>`,
+      ];
+      const scanSteps = [
+        `Breite: ${f(wCm)} ÷ 2,54 = ${wIn} Zoll × ${dpi} = ${f(wPx)} Pixel`,
+        `Länge: ${f(lCm)} ÷ 2,54 = ${lIn} Zoll × ${dpi} = ${f(lPx)} Pixel`,
+        `${f(wPx)} × ${f(lPx)} = ${f(px)} Pixel; × ${depth} = ${f(px * depth)} Bit`,
+        `÷ 8 ÷ 1.024 ÷ 1.024 = <b>${f(mib)} MiB pro Scan</b>`,
+      ];
+
+      const kind = int(r, 0, 2);
+      if (kind === 0)
+        return {
+          q: `${line} Ein Scan erfasst <b>${f(lCm)} cm</b> der Länge. Wie viele Aufnahmen entstehen pro Tag?`,
+          answer: perDay,
+          tol: 0,
+          unit: 'Aufnahmen',
+          steps: daySteps,
+        };
+      if (kind === 1)
+        return {
+          q: `${scan} Wie viele MiB braucht ein Scan unkomprimiert (auf 2 Stellen)?`,
+          answer: mib,
+          tol: 0.01,
+          unit: 'MiB',
+          steps: scanSteps,
+        };
+      return {
+        q: `${line} ${scan} Wie viele TiB fallen pro Tag an (auf volle TiB aufrunden)?`,
+        answer: Math.ceil(tib),
+        tol: 0,
+        unit: 'TiB',
+        steps: [
+          ...daySteps,
+          ...scanSteps,
+          `${f(perDay)} × ${f(mib)} MiB = ${f(dayMib)} MiB`,
+          `÷ 1.024 ÷ 1.024 = ${f(tib)} TiB, aufgerundet <b>${Math.ceil(tib)} TiB</b>`,
+        ],
+      };
+    },
+  },
   // ------------------------------------------------------------------ Audio
   {
     id: 'audio',
