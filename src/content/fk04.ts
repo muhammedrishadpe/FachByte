@@ -187,12 +187,13 @@ const fk04: FkContent = {
 <li><b>Freie Adressen wählen:</b> Jede darf nur einmal vorkommen. Netzwerkgeräte und Endgeräte bekommen getrennte Bereiche.</li>
 <li><b>Gateway überall eintragen</b>, auch beim Switch. Nur so ist er aus einem anderen Teilnetz zur Wartung erreichbar.</li></ol>
 <div class="bsp"><b>Beispiel:</b> Der Router hat <code>2001:db8:4a:10::1/64</code>. Netzwerkgeräte bekommen Adressen ab ::1, Endgeräte ab ::100.</div>
-<table class="t"><thead><tr><th>Gerät</th><th>Adresse</th><th>Gateway</th></tr></thead><tbody>
-<tr><td>Router</td><td>2001:db8:4a:10::1/64</td><td>(ist selbst das Gateway)</td></tr>
-<tr><td>Switch</td><td>2001:db8:4a:10::2/64</td><td>2001:db8:4a:10::1</td></tr>
-<tr><td>Access Point</td><td>2001:db8:4a:10::3/64</td><td>2001:db8:4a:10::1</td></tr>
-<tr><td>PC</td><td>2001:db8:4a:10::100/64</td><td>2001:db8:4a:10::1</td></tr>
-<tr><td>Drucker</td><td>2001:db8:4a:10::101/64</td><td>2001:db8:4a:10::1</td></tr></tbody></table>
+<table class="t"><thead><tr><th>Gerät</th><th>Adresse</th></tr></thead><tbody>
+<tr><td>Router</td><td>2001:db8:4a:10::1/64</td></tr>
+<tr><td>Switch</td><td>2001:db8:4a:10::2/64</td></tr>
+<tr><td>Access Point</td><td>2001:db8:4a:10::3/64</td></tr>
+<tr><td>PC</td><td>2001:db8:4a:10::100/64</td></tr>
+<tr><td>Drucker</td><td>2001:db8:4a:10::101/64</td></tr></tbody></table>
+<div class="formel">Gateway für alle außer dem Router: 2001:db8:4a:10::1</div>
 <p>IPv6-Blöcke sind hexadezimal: Nach ::109 kommt ::10a, nicht ::110.</p>
 <div class="fehler"><b>Typische Fehler:</b> das Präfix verändern, eine Adresse doppelt vergeben, beim Switch das Gateway vergessen oder als Gateway den Switch eintragen.</div>`,
           check: {
