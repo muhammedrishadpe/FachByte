@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useStore } from '@/state/store';
 import { useUi } from '@/state/ui';
-import { useSync } from '@/sync/sync';
 import { Logo, NavIcon } from './Icons';
 import { LanguageDialog } from './LanguageDialog';
 import { LanguagePicker } from './LanguagePicker';
@@ -29,16 +28,7 @@ const SAVE_TEXT = {
   loading: 'verbinde …',
 };
 
-const SYNC_TEXT = {
-  busy: 'wird abgeglichen …',
-  live: 'auf allen Geräten aktuell',
-  offline: 'offline, wird nachgeholt',
-  full: 'Abgleich heute nicht möglich',
-  error: 'Abgleich gestört',
-};
-
 export function Layout() {
-  const sync = useSync((s) => s.status);
   const where = useStore((s) => s.where);
   const dialog = useUi((s) => s.dialog);
   const { pathname } = useLocation();
@@ -78,7 +68,7 @@ export function Layout() {
         </div>
         <Link className="save" to="/profil#datenschutz">
           <span className="savestate" data-w={where}>
-            {sync === 'off' ? SAVE_TEXT[where] : SYNC_TEXT[sync]}
+            {SAVE_TEXT[where]}
           </span>
         </Link>
         <Link className="legal-link" to="/datenschutz">
