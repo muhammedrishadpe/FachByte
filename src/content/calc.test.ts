@@ -44,4 +44,30 @@ describe('Rechenarten', () => {
       expect(raid.answer).toBeGreaterThan(0);
     }
   });
+
+  it('scan: die Zahlen im Aufgabentext führen genau zur Lösung', () => {
+    const scan = CALC.find((c) => c.id === 'scan')!;
+    const num = (text: string, re: RegExp) => Number(re.exec(text)![1].replace(/\./g, '').replace(',', '.'));
+    const r = seeded(7);
+    for (let i = 0; i < 1000; i++) {
+      const t = scan.make(r);
+      const q = t.q.replace(/<\/?b>/g, '');
+      let perDay = 0;
+      let mib = 0;
+      if (t.unit !== 'MiB') {
+        const perMin = (num(q, /([\d,]+) m\/min/) * 100) / num(q, /([\d,]+) cm (?:der Länge|lang)/);
+        expect(perMin, q).toBeCloseTo(Math.round(perMin), 8);
+        perDay = Math.round(perMin) * 60 * num(q, /(\d+) Stunden/);
+      }
+      if (t.unit !== 'Aufnahmen') {
+        const dpi = num(q, /(\d+) dpi/);
+        const px = (re: RegExp) => Math.round((num(q, re) / 2.54) * dpi);
+        mib = (px(/([\d,]+) cm breit/) * px(/([\d,]+) cm lang/) * num(q, /(\d+) Bit/)) / 8 / 1024 ** 2;
+      }
+      if (t.unit === 'Aufnahmen') expect(t.answer, q).toBe(perDay);
+      else if (t.unit === 'MiB') expect(Math.abs(t.answer - mib), q).toBeLessThanOrEqual(0.005);
+      // gerundetes und ungerundetes MiB müssen dieselbe aufgerundete TiB-Zahl ergeben
+      else expect(t.answer, q).toBe(Math.ceil((perDay * mib) / 1024 ** 2));
+    }
+  });
 });
