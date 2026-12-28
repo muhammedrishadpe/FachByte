@@ -603,7 +603,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
       min: 40,
       goal: 'Du kannst eine Veränderung (zum Beispiel ein neues System) motivierend einführen, die Schritte darstellen, Mitarbeitende einbeziehen und qualifizieren, typische Rollen erkennen und Ursachen von Widerstand behandeln.',
       sum: [
-        'Veränderung erzeugt Unsicherheit. Motivierte Herangehensweise: Chancen und Nutzen betonen, ehrlich informieren, früh beteiligen.',
+        'Veränderung erzeugt Unsicherheit. Deshalb motivierend einführen: Chancen und Nutzen betonen, ehrlich informieren, früh beteiligen.',
         'Veränderungsschritte darstellen: Ausgangslage, Ziel, Zeitplan mit Meilensteinen, Verantwortliche. Phasen nach Lewin: Auftauen, Verändern, Stabilisieren.',
         'Einbeziehung: Mitarbeitende qualifizieren, zum Beispiel mit Blended Learning (Präsenz plus E-Learning) und Multiplikatoren (Key User schulen Kollegen).',
         'Rollen: Promotoren treiben voran, Bremser verzögern, Skeptiker zweifeln und fragen kritisch, Widerständler lehnen offen oder verdeckt ab.',
@@ -617,12 +617,12 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
         {
           h: 'Motiviert einführen und die Schritte zeigen',
           body: `<p>Neue Software, neue Geräte oder neue Abläufe ändern die tägliche Arbeit. Menschen reagieren darauf oft mit Unsicherheit. Eine IT-Lösung ist erst erfolgreich, wenn die Menschen sie auch nutzen.</p>
-<p><b>Motivierte Herangehensweise und Betonung der Chancen:</b></p>
+<p><b>Mit Motivation einführen und die Chancen zeigen:</b></p>
 <ul><li>den <b>Nutzen</b> für die Betroffenen zeigen, nicht nur für die Firma („Sie müssen Kundendaten nicht mehr doppelt eintippen.“),</li>
 <li><b>früh und ehrlich</b> informieren, auch über Nachteile und offene Fragen,</li>
 <li>selbst positiv und überzeugt auftreten, Fragen und Kritik ernst nehmen,</li>
 <li><b>Quick Wins</b>: schnelle sichtbare Erfolge zeigen.</li></ul>
-<p><b>Identifizierung und Darstellung der Veränderungsschritte:</b> Was ändert sich für wen und wann? Gut ist ein einfacher Plan mit Ausgangslage, Ziel, Schritten, Terminen und Ansprechpartnern, zum Beispiel als Zeitstrahl oder Gantt-Diagramm.</p>
+<p><b>Veränderungsschritte erkennen und verständlich darstellen:</b> Was ändert sich für wen und wann? Gut ist ein einfacher Plan mit Ausgangslage, Ziel, Schritten, Terminen und Ansprechpartnern, zum Beispiel als Zeitstrahl oder Gantt-Diagramm.</p>
 <table class="t"><thead><tr><th>Phase nach Kurt Lewin</th><th>Was passiert</th><th>Beispiel neues Ticketsystem</th></tr></thead><tbody>
 <tr><td>1. <b>Auftauen</b> (Unfreeze)</td><td>Notwendigkeit erklären, Betroffene beteiligen</td><td>zeigen, wie viele E-Mails verloren gehen, Team fragt nach Wünschen</td></tr>
 <tr><td>2. <b>Verändern</b> (Change/Move)</td><td>Neues einführen, schulen, unterstützen</td><td>Pilotgruppe, Schulungen, Hilfe vor Ort</td></tr>
@@ -862,7 +862,7 @@ Gewinn Ist = 6.000 € − 5.000 € = <b>1.000 €</b> (geplant waren vielleich
 <li>Was machen wir beim nächsten Mal <b>anders</b>?</li></ul>
 <p>Die Ergebnisse werden <b>dokumentiert</b> (zum Beispiel im Wiki, in Checklisten oder Vorlagen) und bei ähnlichen Aufträgen genutzt. Wichtig: Es geht um Abläufe, nicht um Schuldige.</p>
 <div class="bsp"><b>Beispiel:</b> „Die Monitore kamen zwei Tage zu spät, weil wir erst nach Auftragseingang bestellt haben. Künftig bestellen wir lange Lieferzeiten sofort nach Zusage.“</div>
-<p><b>Generierung von Nachfolgeaufträgen:</b> Ein zufriedener Kunde ist der beste Weg zu neuen Aufträgen. Bei der Übergabe und danach achtest du auf Bedarf und sprichst ihn an:</p>
+<p><b>Nachfolgeaufträge gewinnen:</b> Ein zufriedener Kunde ist der beste Weg zu neuen Aufträgen. Bei der Übergabe und danach achtest du auf Bedarf und sprichst ihn an:</p>
 <ul><li><b>Wartungs- oder Servicevertrag</b> mit SLA für die neuen Systeme</li>
 <li><b>Erweiterung</b>: weitere Arbeitsplätze, andere Standorte, WLAN, Backup-Lösung</li>
 <li><b>Schulungen</b> für weitere Mitarbeitende</li>
