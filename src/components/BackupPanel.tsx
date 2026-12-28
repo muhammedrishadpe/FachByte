@@ -24,6 +24,8 @@ export function BackupPanel() {
       if (file.size > 5_000_000) throw new Error('zu groß');
       const raw: unknown = JSON.parse(await file.text());
       const inner = raw && typeof raw === 'object' && 's' in raw ? (raw as { s: unknown }).s : raw;
+      // beliebige JSON-Dateien ablehnen, statt eine Übernahme zu melden
+      if (!inner || typeof inner !== 'object' || (inner as { v?: unknown }).v !== 1) throw new Error('kein Lernstand');
       mergeIn(sanitize(inner));
       toast('Lernstand aus der Datei übernommen.');
     } catch {

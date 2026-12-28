@@ -28,6 +28,11 @@ describe('Zahlen eingeben', () => {
     ['', null],
     ['abc', null],
     ['12abc', null],
+    ['0.125', 0.125],
+    ['0.001', 0.001],
+    ['1.2.3', null],
+    ['1,2,3', null],
+    ['12.500', 12500],
   ])('%s → %s', (input, expected) => expect(parseNumber(input)).toBe(expected));
 });
 

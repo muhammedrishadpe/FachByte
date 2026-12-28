@@ -17,7 +17,9 @@ export const formatHours = (minutes: number) => {
 export function parseNumber(input: string): number | null {
   let s = input.replace(/[\s€%]/g, '');
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  // genau eine Zahl: parseFloat würde aus "1.2.3" sonst still 1,2 machen
+  if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(s)) return null;
   const value = Number.parseFloat(s);
-  return Number.isFinite(value) && /^-?[\d.]+$/.test(s) ? value : null;
+  return Number.isFinite(value) ? value : null;
 }

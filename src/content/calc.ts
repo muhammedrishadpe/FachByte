@@ -767,7 +767,7 @@ export const CALC: CalcKind[] = [
     guide: `<p>Teure Geräte verlieren über die Jahre an Wert. Bei der <b>linearen Abschreibung</b> (AfA) wird jedes Jahr der gleiche Betrag abgeschrieben.</p>
 <div class="formel">Abschreibung pro Jahr = Anschaffungskosten ÷ Nutzungsdauer</div>
 <div class="formel">Restbuchwert = Anschaffungskosten − Jahre × Abschreibung</div>
-<div class="bsp"><b>Beispiel:</b> Server für 9.000 €, Nutzungsdauer 5 Jahre (Server und Netzwerktechnik: laut AfA-Tabelle). 9.000 ÷ 5 = 1.800 € pro Jahr. Nach 3 Jahren: 9.000 − 3 × 1.800 = <b>3.600 €</b>.</div>
+<div class="bsp"><b>Beispiel:</b> Server für 9.000 €, Nutzungsdauer 5 Jahre (die Nutzungsdauer steht in der AfA-Tabelle oder in der Aufgabe). 9.000 ÷ 5 = 1.800 € pro Jahr. Nach 3 Jahren: 9.000 − 3 × 1.800 = <b>3.600 €</b>.</div>
 <p>Hinweis: Computerhardware und Software dürfen in Deutschland seit 2021 auch über <b>ein Jahr</b> abgeschrieben werden. In Aufgaben steht, mit welcher Nutzungsdauer du rechnen sollst.</p>`,
     make(r = Math.random) {
       const cost = pick(r, [3000, 4500, 6000, 7200, 9000, 12000, 15000]);

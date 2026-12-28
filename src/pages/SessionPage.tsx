@@ -21,25 +21,34 @@ const RATINGS: { g: Grade; label: string }[] = [
   { g: 4, label: 'Leicht' },
 ];
 
+// immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
+const current = () => useSession.getState().session!;
+const finish = () => useSession.setState({ session: { ...current(), finished: true } });
+const advance = () => {
+  const s = current();
+  if (s.index + 1 < s.items.length) useSession.setState({ session: { ...s, index: s.index + 1 } });
+  else finish();
+};
+
 export function SessionPage() {
   const session = useSession((s) => s.session);
-  const [finished, setFinished] = useState(false);
-  /** zuletzt beantwortete Aufgabe: Sie lässt sich nicht mehr überspringen */
-  const [answeredKey, setAnsweredKey] = useState('');
   const data = useData();
   const stage = useRef<HTMLDivElement>(null);
+  // Zurück auf der Seite: eine schon beantwortete Aufgabe nicht noch einmal stellen
+  useEffect(() => {
+    const s = useSession.getState().session;
+    if (s && !s.finished && s.answeredKey && s.items[s.index]?.key === s.answeredKey) advance();
+  }, []);
   if (!session) return <Navigate to="/ueben" replace />;
-  const { title, items, index, answered, correct, xp, points } = session;
+  const { title, items, index, answered, correct, xp, points, finished, answeredKey } = session;
   const max = totalPoints(items);
 
-  // immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
-  const current = () => useSession.getState().session!;
   const record = (item: StudyItem, ok: boolean, gained: number) => {
     const s = current();
-    setAnsweredKey(item.key);
     useSession.setState({
       session: {
         ...s,
+        answeredKey: item.key,
         answered: s.answered + 1,
         correct: s.correct + (ok ? 1 : 0),
         xp: s.xp + gained,
@@ -47,18 +56,11 @@ export function SessionPage() {
       },
     });
   };
-  const advance = () => {
-    const s = current();
-    if (s.index + 1 < s.items.length) useSession.setState({ session: { ...s, index: s.index + 1 } });
-    else setFinished(true);
-  };
-
   /** Vorgemerkte Aufgabe ohne Antwort auslassen. Sie zählt in dieser Übung nicht mit. */
   const skip = () => {
     const s = current();
     const rest = s.items.filter((_, i) => i !== s.index);
-    if (s.index >= rest.length) setFinished(true);
-    useSession.setState({ session: { ...s, items: rest } });
+    useSession.setState({ session: { ...s, items: rest, finished: s.index >= rest.length } });
     stage.current?.focus({ preventScroll: true });
   };
 
@@ -93,7 +95,7 @@ export function SessionPage() {
         <span>
           {index + 1} von {items.length}
         </span>
-        <button type="button" className="btn sec sm" onClick={() => setFinished(true)}>
+        <button type="button" className="btn sec sm" onClick={finish}>
           Beenden
         </button>
       </div>

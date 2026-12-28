@@ -627,7 +627,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <tr><td>1. <b>Auftauen</b> (Unfreeze)</td><td>Notwendigkeit erklären, Betroffene beteiligen</td><td>zeigen, wie viele E-Mails verloren gehen, Team fragt nach Wünschen</td></tr>
 <tr><td>2. <b>Verändern</b> (Change/Move)</td><td>Neues einführen, schulen, unterstützen</td><td>Pilotgruppe, Schulungen, Hilfe vor Ort</td></tr>
 <tr><td>3. <b>Stabilisieren</b> (Refreeze)</td><td>Neues festigen, alte Wege abschalten, Erfolge zeigen</td><td>E-Mail-Postfach schließen, Kennzahlen zeigen, Feedback einbauen</td></tr></tbody></table>
-<p>Die <b>Veränderungskurve</b> zeigt, wie Menschen emotional reagieren: Schock, Ablehnung, rationale Einsicht, emotionale Akzeptanz, Ausprobieren, Erkenntnis, Integration. In der Phase der Ablehnung sinkt die Leistung zuerst. Das ist normal, und gerade dann braucht es Unterstützung.</p>`,
+<p>Die <b>Veränderungskurve</b> zeigt, wie Menschen emotional reagieren: Schock, Ablehnung, rationale Einsicht, emotionale Akzeptanz, Ausprobieren, Erkenntnis, Integration. Unterwegs sinkt die Leistung vorübergehend, der Tiefpunkt liegt etwa bei rationaler Einsicht und emotionaler Akzeptanz. Das ist normal, und gerade dann braucht es Unterstützung.</p>`,
           check: {
             type: 'order',
             q: 'Bringe die Phasen der Veränderung nach Kurt Lewin in die richtige Reihenfolge.',
@@ -734,7 +734,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <li>Die <b>Gewährleistungsfrist</b> beginnt.</li>
 <li>Die <b>Gefahr</b> (Risiko des zufälligen Untergangs) geht auf den Kunden über.</li>
 <li>Die <b>Beweislast</b> für Mängel liegt danach beim Kunden.</li>
-<li>Bekannte Mängel, die nicht vorbehalten werden, können später nicht mehr geltend gemacht werden.</li></ul>
+<li>Wer einen <b>bekannten Mangel</b> ohne Vorbehalt abnimmt, verliert dafür Nacherfüllung, Selbstvornahme, Rücktritt und Minderung (§ 640 Abs. 3 BGB). Schadensersatz bleibt möglich.</li></ul>
 <p>Der Kunde darf die Abnahme nur bei <b>wesentlichen Mängeln</b> verweigern.</p>
 <p><b>Inhalt des Abnahmeprotokolls:</b></p>
 <ul><li>Auftrag bzw. Projekt, Vertragsnummer</li>
@@ -772,7 +772,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <p><b>Mängel nach der Erkennbarkeit:</b></p>
 <ul><li><b>offener Mangel:</b> bei der Prüfung sofort sichtbar (Kratzer auf dem Display). Zwischen Kaufleuten sofort rügen.</li>
 <li><b>versteckter Mangel:</b> erst später erkennbar (Festplatte fällt nach 3 Wochen aus). Sofort nach Entdeckung rügen.</li>
-<li><b>arglistig verschwiegener Mangel:</b> der Verkäufer kannte den Mangel und hat ihn verschwiegen. Längere Verjährung (3 Jahre ab Kenntnis).</li></ul>`,
+<li><b>arglistig verschwiegener Mangel:</b> der Verkäufer kannte den Mangel und hat ihn verschwiegen. Es gilt die regelmäßige Verjährung: 3 Jahre ab Ende des Jahres, in dem der Käufer den Mangel entdeckt (§§ 438 Abs. 3, 195, 199 BGB).</li></ul>`,
           check: {
             type: 'match',
             q: 'Ordne den Fall der Mangelart zu.',
@@ -1762,7 +1762,7 @@ Gewinn Ist = 6.000 € − 5.000 € = <b>1.000 €</b> (geplant waren vielleich
       tk: 7,
       lv: 2,
       type: 'mc',
-      q: 'Welche Ursache einer Kostenabweichung kann der Kunde in Rechnung gestellt bekommen?',
+      q: 'Bei welcher Ursache einer Kostenabweichung darfst du dem Kunden die Mehrkosten in Rechnung stellen?',
       options: [
         'Der Techniker hat sich verschätzt',
         'Der Kunde hat nachträglich zusätzliche Leistungen gewünscht und schriftlich freigegeben',

@@ -17,6 +17,10 @@ export interface PracticeSession {
   xp: number;
   /** erreichte Punkte (richtig = volle Punktzahl der Aufgabe) */
   points: number;
+  /** Auswertung wird angezeigt */
+  finished?: boolean;
+  /** zuletzt beantwortete Aufgabe: nicht mehr überspringen und nicht noch einmal werten */
+  answeredKey?: string;
 }
 
 export const PRACTICE_TITLES: Record<PracticeMode, string> = {
@@ -42,7 +46,12 @@ export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): 
   let items: StudyItem[];
   switch (mode) {
     case 'due':
-      items = shuffle(dueItems(s).slice(0, 30));
+      // die am längsten fälligen zuerst, nicht die ersten aus dem Katalog
+      items = shuffle(
+        dueItems(s)
+          .sort((a, b) => s.srs[a.key]!.due.localeCompare(s.srs[b.key]!.due))
+          .slice(0, 30),
+      );
       break;
     case 'later':
       items = laterList(s).items;
