@@ -171,7 +171,7 @@ erDiagram
   LEKTION ||--o{ KARTEIKARTE : "ordnet zu"
 ```
 
-Die Typen stehen in [`src/content/types.ts`](../src/content/types.ts). Es gibt fünf Aufgabentypen: Einfachauswahl (`mc`), Mehrfachauswahl (`multi`), Zahleneingabe (`num`), Zuordnung (`match`) und Reihenfolge (`order`). Jede Aufgabe hat ein Niveau: 1 Grundlagen, 2 Anwendung, 3 Prüfungsniveau.
+Die Typen stehen in [`src/content/types.ts`](../src/content/types.ts). Es gibt fünf Aufgabentypen: Einfachauswahl (`mc`), Mehrfachauswahl (`multi`), Zahleneingabe (`num`), Zuordnung (`match`) und Reihenfolge (`order`). Jede Aufgabe hat ein Niveau: 1 Grundlagen, 2 Anwendung, 3 Prüfungsniveau. Für den Wiederholungstag gibt es zu jedem Abschnitt zusätzlich kurze Stichpunkte in `src/content/recap/`. Ein Test prüft, dass kein Abschnitt fehlt.
 
 ### Lernstand
 

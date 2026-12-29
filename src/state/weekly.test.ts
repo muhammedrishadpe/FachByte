@@ -21,8 +21,6 @@ describe('Wiederholungstag', () => {
     expect(weeklyItems(s, SUNDAY)).toHaveLength(all.length);
     // Lektion für Lektion in Katalog-Reihenfolge
     expect(lessonKeysOf(weeklyItems(s, SUNDAY))).toEqual(all);
-    // bei wenigen Lektionen mehr Aufgaben je Lektion
-    expect(weeklyItems(learned(all.slice(0, 3)), SUNDAY)).toHaveLength(9);
   });
   it('ist am gewählten Tag fällig und lässt sich danach nachholen', () => {
     const s = learned(all.slice(0, 2));

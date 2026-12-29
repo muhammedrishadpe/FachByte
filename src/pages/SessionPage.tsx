@@ -5,12 +5,14 @@ import { Bar } from '@/components/Bar';
 import { Html } from '@/components/Html';
 import { LaterButton } from '@/components/LaterButton';
 import { QuestionCard } from '@/components/QuestionCard';
+import { RecapPoints } from '@/components/RecapPoints';
 import { ScorePanel } from '@/components/ScorePanel';
 import { getFk, readyFks } from '@/content/catalog';
+import { recapOf } from '@/content/recap';
 import { earnedPoints, totalPoints } from '@/lib/points';
 import type { Grade } from '@/lib/srs';
 import { answerQuestion, markRevised, rateFlashcard } from '@/state/actions';
-import { isLater, lessonKeyOf, lessonKeysOf, lessonOfItem, type StudyItem } from '@/state/selectors';
+import { isLater, lessonKeyOf, lessonOfItem, type StudyItem } from '@/state/selectors';
 import { startRetry, useSession } from '@/state/session';
 import { useData } from '@/state/store';
 
@@ -28,7 +30,7 @@ export function SessionPage() {
   const data = useData();
   const stage = useRef<HTMLDivElement>(null);
   if (!session) return <Navigate to="/ueben" replace />;
-  const { mode, title, items, index, answered, correct, xp, points, missed, recap, finished } = session;
+  const { mode, title, items, index, answered, correct, xp, points, missed, lessons, recap, finished } = session;
   const max = totalPoints(items);
 
   // immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
@@ -36,7 +38,6 @@ export function SessionPage() {
   const record = (item: StudyItem, ok: boolean, gained: number) => {
     const s = current();
     setAnsweredKey(item.key);
-    if (s.mode === 'weekly' && endsLesson(s.items, s.index)) markRevised(lessonKeyOf(item));
     useSession.setState({
       session: {
         ...s,
@@ -51,7 +52,7 @@ export function SessionPage() {
   const advance = () => {
     const s = current();
     const next = s.index + 1;
-    if (s.mode === 'weekly' && endsLesson(s.items, s.index))
+    if (s.mode === 'weekly')
       useSession.setState({ session: { ...s, index: next, recap: lessonKeyOf(s.items[s.index]) } });
     else if (next < s.items.length) useSession.setState({ session: { ...s, index: next } });
     else finish();
@@ -67,13 +68,10 @@ export function SessionPage() {
   const skip = () => {
     const s = current();
     const rest = s.items.filter((_, i) => i !== s.index);
-    // war das die letzte Aufgabe einer Lektion, die schon begonnen ist, kommt trotzdem die Zusammenfassung
-    const before = s.items[s.index - 1];
-    const key = lessonKeyOf(s.items[s.index]);
-    const done = s.mode === 'weekly' && before && lessonKeyOf(before) === key && endsLesson(s.items, s.index);
-    if (done) markRevised(key);
+    // am Wiederholungstag kommt der Schnelldurchgang der Lektion trotzdem
+    const next = s.mode === 'weekly' ? lessonKeyOf(s.items[s.index]) : null;
     useSession.setState({
-      session: { ...s, items: rest, recap: done ? key : null, finished: !done && s.index >= rest.length },
+      session: { ...s, items: rest, recap: next, finished: !next && s.index >= rest.length },
     });
     stage.current?.focus({ preventScroll: true });
   };
@@ -119,7 +117,6 @@ export function SessionPage() {
     );
 
   const item = items[index];
-  const lessons = mode === 'weekly' ? lessonKeysOf(items) : [];
   const lessonNr = lessons.indexOf(recap ?? (item ? lessonKeyOf(item) : '')) + 1;
   return (
     <section className="band sess">
@@ -130,8 +127,11 @@ export function SessionPage() {
           Beenden
         </button>
       </div>
-      <Bar value={index / items.length} label="Fortschritt der Übung" />
-      <div className="sess-grid">
+      <Bar
+        value={lessons.length ? (lessonNr - (recap ? 0.5 : 1)) / lessons.length : index / items.length}
+        label="Fortschritt der Übung"
+      />
+      <div className={`sess-grid ${recap ? 'solo' : ''}`}>
         <div className="stage" ref={stage} tabIndex={-1}>
           {recap ? (
             <Recap key={recap} lessonKey={recap} last={index >= items.length} onNext={closeRecap} />
@@ -160,11 +160,7 @@ export function SessionPage() {
                   key={item.key}
                   item={item}
                   nextLabel={
-                    mode === 'weekly' && endsLesson(items, index)
-                      ? 'Zur Zusammenfassung'
-                      : index + 1 === items.length
-                        ? 'Auswertung'
-                        : 'Nächste'
+                    mode === 'weekly' ? 'Zum Schnelldurchgang' : index + 1 === items.length ? 'Auswertung' : 'Nächste'
                   }
                   onAnswer={(ok, gained) => record(item, ok, gained)}
                   onNext={advance}
@@ -173,29 +169,42 @@ export function SessionPage() {
             </>
           )}
         </div>
-        <ScorePanel
-          earned={points}
-          max={max}
-          answered={answered}
-          answeredMax={totalPoints(items.slice(0, answered))}
-          total={items.length}
-        />
+        {!recap && (
+          <ScorePanel
+            earned={points}
+            max={max}
+            answered={answered}
+            answeredMax={totalPoints(items.slice(0, answered))}
+            total={items.length}
+          />
+        )}
       </div>
     </section>
   );
 }
 
-/** Letzte Aufgabe einer Lektion? Am Wiederholungstag stehen die Aufgaben einer Lektion hintereinander. */
-const endsLesson = (items: StudyItem[], i: number) =>
-  !items[i + 1] || lessonKeyOf(items[i + 1]) !== lessonKeyOf(items[i]);
-
-/** Nach den Aufgaben einer Lektion: das Wichtigste in Kürze zum Vergleichen */
+/**
+ * Schnelldurchgang durch alle Themen einer Lektion: erst selbst überlegen, dann aufdecken.
+ * Als wiederholt zählt die Lektion, sobald alle Themen aufgedeckt sind.
+ */
 function Recap({ lessonKey, last, onNext }: { lessonKey: string; last: boolean; onNext(): void }) {
   const [fkId, lessonId] = lessonKey.split(':');
   const fk = getFk(fkId)!;
   const lesson = fk.data!.lessons.find((l) => l.id === lessonId)!;
+  const recap = recapOf(lessonKey);
+  const [open, setOpen] = useState(0);
+  const done = open >= lesson.sections.length;
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  const next = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const el = (open ? next : heading).current;
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [open]);
+  const reveal = (n: number) => {
+    setOpen(n);
+    if (n >= lesson.sections.length) markRevised(lessonKey);
+  };
   return (
     <div className="recap">
       <p className="meta">
@@ -204,19 +213,32 @@ function Recap({ lessonKey, last, onNext }: { lessonKey: string; last: boolean; 
       <h2 ref={heading} tabIndex={-1}>
         {lesson.title}
       </h2>
-      <div className="sum">
-        <h3>Das Wichtigste in Kürze</h3>
-        <ul>
-          {lesson.sum?.map((x, i) => (
-            <Html key={i} as="li" html={x} />
-          ))}
-        </ul>
-      </div>
-      <p className="muted">Vergleiche: Was wusstest du schon, was hat gefehlt?</p>
+      <p className="muted">Schnelldurchgang: Überlege kurz, was du zum Thema noch weißt. Dann decke es auf.</p>
+      <ol className="topics" aria-live="polite">
+        {lesson.sections.map((s, i) => (
+          <li key={s.h} className={i < open ? 'open' : i === open ? 'next' : ''}>
+            <h3>
+              {i + 1}. {s.h}
+            </h3>
+            {i < open && <RecapPoints points={recap[i]} />}
+            {i === open && (
+              <button ref={next} type="button" className="btn sm" onClick={() => reveal(i + 1)}>
+                Aufdecken
+              </button>
+            )}
+          </li>
+        ))}
+      </ol>
       <div className="row">
-        <button type="button" className="btn" onClick={onNext}>
-          {last ? 'Auswertung' : 'Nächste Lektion'}
-        </button>
+        {done ? (
+          <button ref={next} type="button" className="btn" onClick={onNext}>
+            {last ? 'Auswertung' : 'Nächste Lektion'}
+          </button>
+        ) : (
+          <button type="button" className="btn sec" onClick={() => reveal(lesson.sections.length)}>
+            Alle Themen aufdecken
+          </button>
+        )}
       </div>
     </div>
   );
