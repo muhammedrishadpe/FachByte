@@ -13,7 +13,7 @@ FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den G
 | Bereich              | Inhalt                                                                                                 |
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Lernen**           | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                            |
-| **Üben**             | 401 Aufgaben und 294 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
+| **Üben**             | 403 Aufgaben und 295 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
 | **Wiederholungstag** | Einmal pro Woche alle Themen der gelernten Lektionen schnell durchgehen, mit Kalender-Erinnerung       |
 | **Merkliste**        | Lektionen, Rechenarten und Aufgaben für später vormerken und noch einmal lernen                        |
 | **Rechnen**          | 20 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
