@@ -4,12 +4,14 @@ import { PracticeIcon } from '@/components/Icons';
 import { allItems, dueItems, isLearned, laterList, scoreOf } from '@/state/selectors';
 import type { PracticeMode } from '@/state/session';
 import { useData } from '@/state/store';
+import { weeklyReview } from '@/state/weekly';
 import { useStartPractice } from './HomePage';
 
 export function PracticePage() {
   const data = useData();
   const startPractice = useStartPractice();
   const learned = allItems().filter((i) => isLearned(data, i));
+  const { open } = weeklyReview(data);
   const questions = learned.filter((i) => i.kind === 'q');
   const tiles: { mode: PracticeMode; title: string; text: string; count: number }[] = [
     {
@@ -59,6 +61,16 @@ export function PracticePage() {
             <span className="n">{t.count} verfügbar</span>
           </button>
         ))}
+        <Link className="tile" to="/wiederholungstag">
+          <PracticeIcon mode="weekly" />
+          <b>Wiederholungstag</b>
+          <span>Einmal pro Woche alles Gelernte auffrischen</span>
+          <span className="n">
+            {open.length
+              ? `${open.length} ${open.length === 1 ? 'Lektion' : 'Lektionen'} offen`
+              : 'Tag und Erinnerung einstellen'}
+          </span>
+        </Link>
         <Link className="tile" to="/merkliste">
           <PracticeIcon mode="later" />
           <b>Merkliste</b>

@@ -7,7 +7,7 @@ import { HeroArt, Ring, WeekChart } from '@/components/Dashboard';
 import { FkIcon } from '@/components/FkIcon';
 import { TopicList } from '@/components/TopicList';
 import { FRAGENKOMPLEXE, readyFks } from '@/content/catalog';
-import { formatDate, formatLong, formatShort, today } from '@/lib/dates';
+import { formatDate, formatLong, formatShort, today, WEEKDAYS } from '@/lib/dates';
 import { isLearnDay } from '@/lib/plan';
 import { streak, XP } from '@/lib/progress';
 import {
@@ -24,6 +24,7 @@ import {
 import { buildSession, useSession, type PracticeMode } from '@/state/session';
 import { useData, useStore } from '@/state/store';
 import { useUi } from '@/state/ui';
+import { weeklyReview, type WeeklyReview } from '@/state/weekly';
 
 /** Übung starten und zur Übungsseite wechseln */
 export function useStartPractice() {
@@ -48,6 +49,9 @@ export function HomePage() {
   const due = dueItems(data).length;
   const later = laterList(data).count;
   const next = nextLesson(data);
+  const review = weeklyReview(data);
+  // Am Wiederholungstag selbst ist die Wiederholung der nächste Schritt, später wird sie nur nachgeholt
+  const reviewFirst = review.isToday && review.open.length > 0;
   const week =
     plan.weeks.find((w) => t >= w.from && t <= w.to) ??
     (plan.weeks[0] && t < plan.weeks[0].from ? plan.weeks[0] : null);
@@ -133,16 +137,15 @@ export function HomePage() {
         </div>
         <div className="todo">
           <h2>Heute</h2>
+          {reviewFirst && <WeeklyTask week={review} main />}
           {next ? (
-            <Link className="task main" to={`/lernen/${next.fk.id}/${next.lesson.id}`}>
+            <Link className={`task ${reviewFirst ? '' : 'main'}`} to={`/lernen/${next.fk.id}/${next.lesson.id}`}>
               <span className="k">
                 Weiterlernen · {next.fk.nr} {next.fk.title}
               </span>
               <b>{next.lesson.title}</b>
               <span className="m">ca. {next.lesson.min} Minuten</span>
-              <svg className="go" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
+              {!reviewFirst && <GoArrow />}
             </Link>
           ) : (
             <div className="task">
@@ -150,6 +153,7 @@ export function HomePage() {
               <span className="m">Übe und wiederhole, bis neue Inhalte da sind.</span>
             </div>
           )}
+          {review.open.length > 0 && !reviewFirst && <WeeklyTask week={review} />}
           <button type="button" className="task" disabled={!due} onClick={() => startPractice('due')}>
             <span className="k">Wiederholen</span>
             <b>{due ? `${due} fällig` : 'Nichts fällig'}</b>
@@ -237,5 +241,25 @@ export function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+const GoArrow = () => (
+  <svg className="go" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+function WeeklyTask({ week, main = false }: { week: WeeklyReview; main?: boolean }) {
+  const n = week.open.length;
+  return (
+    <Link className={`task ${main ? 'main' : ''}`} to="/wiederholungstag">
+      <span className="k">{main ? 'Heute ist Wiederholungstag' : `Wiederholungstag vom ${WEEKDAYS[week.day]}`}</span>
+      <b>{main ? 'Alles Gelernte auffrischen' : 'Jetzt nachholen'}</b>
+      <span className="m">
+        {n} {n === 1 ? 'Lektion' : 'Lektionen'} offen
+      </span>
+      {main && <GoArrow />}
+    </Link>
   );
 }

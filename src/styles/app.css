@@ -1733,6 +1733,83 @@
     height: 100%;
     background: hsl(var(--h) 60% 50%);
   }
+  /* Wiederholungstag */
+  .weekly-now {
+    margin-top: 20px;
+  }
+  .weekly-now .row {
+    align-items: center;
+  }
+  .weekly-now p,
+  .weekly-hint {
+    margin-top: 10px;
+  }
+  .weekly-list {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .weekly-list > li {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .weekly-list summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .weekly-list summary::-webkit-details-marker {
+    display: none;
+  }
+  .weekly-list summary::after {
+    content: '+';
+    width: 16px;
+    text-align: center;
+    font-size: 20px;
+    color: var(--acc);
+  }
+  .weekly-list [open] > summary::after {
+    content: '–';
+  }
+  .wl-title {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .wl-state {
+    font-size: 13px;
+    color: var(--ink2);
+  }
+  .wl-state.ok {
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .wl-body {
+    padding: 0 16px 14px;
+  }
+  .wl-body ul,
+  .missed ul {
+    list-style: disc;
+    margin: 0 0 12px;
+    padding-left: 20px;
+  }
+  .wl-body li,
+  .missed li {
+    margin-bottom: 6px;
+  }
+  .missed {
+    margin: 20px 0;
+  }
+
   .weeks {
     list-style: none;
     padding: 0;

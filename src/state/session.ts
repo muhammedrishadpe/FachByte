@@ -4,10 +4,12 @@ import { getFk } from '@/content/catalog';
 import { pickWeighted, shuffle } from '@/lib/random';
 import { allItems, dueItems, isLearned, laterList, scoreOf, type StudyItem } from './selectors';
 import { useStore } from './store';
+import { weeklyItems } from './weekly';
 
-export type PracticeMode = 'due' | 'mix' | 'cards' | 'calc' | 'weak' | 'lesson' | 'later';
+export type PracticeMode = 'due' | 'mix' | 'cards' | 'calc' | 'weak' | 'lesson' | 'later' | 'weekly';
 
 export interface PracticeSession {
+  mode: PracticeMode;
   title: string;
   items: StudyItem[];
   index: number;
@@ -17,6 +19,10 @@ export interface PracticeSession {
   xp: number;
   /** erreichte Punkte (richtig = volle Punktzahl der Aufgabe) */
   points: number;
+  /** falsch beantwortet oder nicht gewusst */
+  missed: StudyItem[];
+  /** Auswertung wird gezeigt */
+  finished: boolean;
 }
 
 export const PRACTICE_TITLES: Record<PracticeMode, string> = {
@@ -27,6 +33,7 @@ export const PRACTICE_TITLES: Record<PracticeMode, string> = {
   weak: 'Schwächen trainieren',
   lesson: 'Aufgaben zur Lektion',
   later: 'Merkliste',
+  weekly: 'Wiederholungstag',
 };
 
 /** Schwache und noch nie geübte Aufgaben kommen häufiger dran */
@@ -46,6 +53,9 @@ export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): 
       break;
     case 'later':
       items = laterList(s).items;
+      break;
+    case 'weekly':
+      items = weeklyItems(s);
       break;
     case 'cards':
       items = pool
@@ -76,7 +86,18 @@ export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): 
       items = pickWeighted(questions, 10, weight).sort((a, b) => lv(a) - lv(b));
   }
   return items.length
-    ? { title: PRACTICE_TITLES[mode], items, index: 0, answered: 0, correct: 0, xp: 0, points: 0 }
+    ? {
+        mode,
+        title: PRACTICE_TITLES[mode],
+        items,
+        index: 0,
+        answered: 0,
+        correct: 0,
+        xp: 0,
+        points: 0,
+        missed: [],
+        finished: false,
+      }
     : null;
 }
 

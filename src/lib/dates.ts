@@ -47,7 +47,7 @@ export function isoWeekKey(iso: IsoDate): string {
   return `${thursday.getFullYear()}-${week}`;
 }
 
-const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+export const WEEKDAYS = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
 /** 24.02.2027 */
 export const formatDate = (iso: IsoDate) => iso.split('-').reverse().join('.');
