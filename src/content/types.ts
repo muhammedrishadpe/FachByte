@@ -63,3 +63,6 @@ export interface FkContent {
   /** Welche Aufgaben und Karten gehören zu welcher Lektion */
   map: Record<string, string[]>;
 }
+
+/** Schnelldurchgang: je Lektion ein Eintrag pro Abschnitt, darin die Stichpunkte (HTML wie bei den Lektionen) */
+export type FkRecap = Record<string, string[][]>;

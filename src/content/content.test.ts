@@ -1,6 +1,7 @@
 // Prüft alle Lerninhalte auf Fehler: Lösungen gültig, jede Aufgabe einer Lektion zugeordnet, nichts doppelt.
 import { describe, expect, it } from 'vitest';
 import { readyFks } from './catalog';
+import { recapOf } from './recap';
 import type { Question } from './types';
 
 function validQuestion(q: Question): string | null {
@@ -50,8 +51,17 @@ for (const f of readyFks()) {
         expect(l.sections.length).toBeGreaterThan(0);
       }
     });
+    it('Der Schnelldurchgang enthält jedes Thema jeder Lektion', () => {
+      for (const l of d.lessons) {
+        const recap = recapOf(`${f.id}:${l.id}`);
+        expect(recap.length, l.id).toBe(l.sections.length);
+        for (const points of recap) expect(points.length, l.id).toBeGreaterThan(0);
+      }
+    });
     it('Inhalte enthalten kein ausführbares HTML', () => {
-      const html = d.lessons.flatMap((l) => l.sections.map((s) => s.body)).join('\n');
+      const html = d.lessons
+        .flatMap((l) => [...l.sections.map((s) => s.body), ...recapOf(`${f.id}:${l.id}`).flat()])
+        .join('\n');
       expect(html).not.toMatch(/<script|<iframe|javascript:|\son[a-z]+=/i);
     });
   });

@@ -171,7 +171,7 @@ erDiagram
   LEKTION ||--o{ KARTEIKARTE : "ordnet zu"
 ```
 
-Die Typen stehen in [`src/content/types.ts`](../src/content/types.ts). Es gibt fünf Aufgabentypen: Einfachauswahl (`mc`), Mehrfachauswahl (`multi`), Zahleneingabe (`num`), Zuordnung (`match`) und Reihenfolge (`order`). Jede Aufgabe hat ein Niveau: 1 Grundlagen, 2 Anwendung, 3 Prüfungsniveau.
+Die Typen stehen in [`src/content/types.ts`](../src/content/types.ts). Es gibt fünf Aufgabentypen: Einfachauswahl (`mc`), Mehrfachauswahl (`multi`), Zahleneingabe (`num`), Zuordnung (`match`) und Reihenfolge (`order`). Jede Aufgabe hat ein Niveau: 1 Grundlagen, 2 Anwendung, 3 Prüfungsniveau. Für den Wiederholungstag gibt es zu jedem Abschnitt zusätzlich kurze Stichpunkte in `src/content/recap/`. Ein Test prüft, dass kein Abschnitt fehlt.
 
 ### Lernstand
 
@@ -183,6 +183,8 @@ Der Lernstand ist ein JSON-Objekt vom Typ `LearnState` ([`src/state/types.ts`](.
 | `lessons`                                | Freigeschaltete Abschnitte und Abschlusstag je Lektion        |
 | `answers`                                | Die letzten sechs Ergebnisse je Aufgabe                       |
 | `srs`                                    | Wiederholungsplan je Aufgabe und Karteikarte                  |
+| `review`                                 | Wochentag und Uhrzeit des Wiederholungstags                   |
+| `revised`                                | Letzte Wiederholung je Lektion am Wiederholungstag            |
 | `later`                                  | Merkliste                                                     |
 | `exams`                                  | Ergebnisse der letzten 60 Mini-Prüfungen                      |
 | `exam`                                   | Prüfungsdatum, Lernstart, Lerntage pro Woche, Minuten pro Tag |
@@ -197,14 +199,15 @@ Das Farbschema gilt nur für das jeweilige Gerät und liegt getrennt unter `fach
 
 ## 8 Fachlogik
 
-| Modul        | Regel                                                                                                                                                                                                     |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `grading.ts` | Bewertet Antworten über Positionen statt über Text. So bleibt das Ergebnis auch bei übersetzter Oberfläche richtig. Zahlen dürfen je Aufgabe um eine festgelegte Toleranz abweichen.                      |
-| `srs.ts`     | Plant Wiederholungen nach FSRS-4.5 mit 90 % angestrebter Erinnerungswahrscheinlichkeit. Der Abstand beträgt höchstens 21 Tage.                                                                            |
-| `plan.ts`    | Verteilt die offene Lernzeit (Lektionsminuten × 1,5) in Katalog-Reihenfolge auf die Lerntage. Vor der Prüfung bleiben 21 Tage für Wiederholung frei, bei weniger als 70 Tagen Vorlauf rund 30 % der Zeit. |
-| `exam.ts`    | Stellt eine Mini-Prüfung zusammen: 15 Aufgaben in 30 Minuten, bis zu 4 Rechenaufgaben vorab, der Rest reihum aus allen Themenkreisen.                                                                     |
-| `points.ts`  | Vergibt 1 bis 3 Punkte je Aufgabe nach Niveau und 5 Punkte je abgeschlossener Lektion.                                                                                                                    |
-| `calc.ts`    | Erzeugt Rechenaufgaben mit neuen Zahlen und vollständigem Lösungsweg (in `src/content`).                                                                                                                  |
+| Modul         | Regel                                                                                                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `grading.ts`  | Bewertet Antworten über Positionen statt über Text. So bleibt das Ergebnis auch bei übersetzter Oberfläche richtig. Zahlen dürfen je Aufgabe um eine festgelegte Toleranz abweichen.                      |
+| `srs.ts`      | Plant Wiederholungen nach FSRS-4.5 mit 90 % angestrebter Erinnerungswahrscheinlichkeit. Der Abstand beträgt höchstens 21 Tage.                                                                            |
+| `calendar.ts` | Erzeugt den wöchentlichen Kalendereintrag für den Wiederholungstag als `.ics`-Datei auf dem Gerät.                                                                                                        |
+| `plan.ts`     | Verteilt die offene Lernzeit (Lektionsminuten × 1,5) in Katalog-Reihenfolge auf die Lerntage. Vor der Prüfung bleiben 21 Tage für Wiederholung frei, bei weniger als 70 Tagen Vorlauf rund 30 % der Zeit. |
+| `exam.ts`     | Stellt eine Mini-Prüfung zusammen: 15 Aufgaben in 30 Minuten, bis zu 4 Rechenaufgaben vorab, der Rest reihum aus allen Themenkreisen.                                                                     |
+| `points.ts`   | Vergibt 1 bis 3 Punkte je Aufgabe nach Niveau und 5 Punkte je abgeschlossener Lektion.                                                                                                                    |
+| `calc.ts`     | Erzeugt Rechenaufgaben mit neuen Zahlen und vollständigem Lösungsweg (in `src/content`).                                                                                                                  |
 
 ## 9 Sicherheit und Datenschutz
 

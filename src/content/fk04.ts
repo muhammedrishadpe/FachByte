@@ -23,7 +23,7 @@ const fk04: FkContent = {
       id: 'l1',
       tk: 1,
       title: 'Bedarfsanalyse, Lastenheft und Pflichtenheft',
-      min: 25,
+      min: 32,
       goal: 'Du kannst eine Bedarfsanalyse für ein IT-System durchführen und Lastenheft und Pflichtenheft nach Zweck, Urheber und Inhalt unterscheiden.',
       sum: [
         'Bedarfsanalyse: Ist-Zustand aufnehmen, Soll-Zustand festlegen, Anforderungen ableiten.',
@@ -45,7 +45,13 @@ const fk04: FkContent = {
 <p>Anforderungen teilt man ein in:</p>
 <ul><li><b>funktionale Anforderungen:</b> Was soll das System tun? Beispiel: „Mitarbeitende können von zu Hause auf das Netzlaufwerk zugreifen.“</li>
 <li><b>nicht-funktionale Anforderungen:</b> Wie gut soll es das tun? Beispiel: Leistung, Verfügbarkeit, Sicherheit, Bedienbarkeit, Barrierefreiheit, Datenschutz.</li></ul>
-<div class="bsp"><b>Beispiel:</b> Ist: 8 PCs mit Windows 10, Dateien auf einem USB-Datenträger. Soll: zentrale Ablage mit täglicher Sicherung, Zugriff auch im Homeoffice. Anforderungen: NAS mit Freigaben und Benutzerrechten, Backup, VPN.</div>`,
+<div class="bsp"><b>Beispiel:</b> Ist: 8 PCs mit Windows 10, Dateien auf einem USB-Datenträger. Soll: zentrale Ablage mit täglicher Sicherung, Zugriff auch im Homeoffice. Anforderungen: NAS mit Freigaben und Benutzerrechten, Backup, VPN.</div>
+<p><b>Wie findet man den Bedarf heraus?</b> Mit den Nutzern sprechen (Interview), bei der Arbeit zusehen (Beobachtung), Fragebogen verteilen, vorhandene Unterlagen und Inventarlisten lesen.</p>
+<p><b>Gute Anforderungen sind messbar.</b> Nur dann kann man am Ende prüfen, ob sie erfüllt sind.</p>
+<table class="t"><thead><tr><th>Schlecht</th><th>Besser</th></tr></thead><tbody>
+<tr><td>„Der PC soll schnell sein.“</td><td>„Der PC startet in höchstens 30 Sekunden.“</td></tr>
+<tr><td>„Genug Speicher“</td><td>„Mindestens 4 TB nutzbarer Speicher für die nächsten 3 Jahre“</td></tr>
+<tr><td>„Die Daten sollen sicher sein.“</td><td>„Tägliche Sicherung um 22 Uhr, eine Kopie an einem anderen Ort“</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Welche Anforderung ist nicht-funktional?',
@@ -69,7 +75,11 @@ const fk04: FkContent = {
 <tr><td>Inhalt</td><td>Ausgangslage (Ist), Ziele (Soll), funktionale und nicht-funktionale Anforderungen, Rahmenbedingungen (Budget, Termine)</td><td>technische Lösung, Hardware, Software, Konfiguration, Zeitplan, Testfälle, Abnahmekriterien</td></tr>
 <tr><td>Reihenfolge</td><td>zuerst</td><td>danach, auf Basis des Lastenhefts</td></tr></tbody></table>
 <div class="tipp"><b>Eselsbrücke:</b> <b>L</b>astenheft = <b>L</b>aie bzw. Kunde schreibt, was er will. <b>P</b>flichtenheft = <b>P</b>rofi schreibt, wie er es macht.</div>
-<div class="fehler"><b>Typischer Fehler:</b> Zu sagen, das Pflichtenheft schreibe der Kunde. Es ist genau umgekehrt.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Zu sagen, das Pflichtenheft schreibe der Kunde. Es ist genau umgekehrt.</div>
+<div class="bsp"><b>Dieselbe Anforderung in beiden Dokumenten:</b><br>
+<b>Lastenheft</b> (Kunde): „Unsere 8 Mitarbeitenden sollen auch von zu Hause auf die Projektdateien zugreifen können. Budget: 5.000 €, Termin: 31. März.“<br>
+<b>Pflichtenheft</b> (Systemhaus): „Wir liefern ein NAS mit 2 × 4 TB im RAID 1. Der Zugriff von außen läuft über ein VPN mit Zwei-Faktor-Anmeldung. Abnahmetest: Jeder der 8 Zugänge öffnet von außen eine Testdatei.“</div>
+<p><b>Ablauf:</b> Kunde schreibt das Lastenheft → Systemhaus schreibt das Pflichtenheft → Kunde prüft und gibt es frei → Umsetzung → Abnahme anhand des Pflichtenhefts.</p>`,
           check: {
             type: 'match',
             q: 'Ordne die Aussage dem richtigen Dokument zu.',
@@ -87,7 +97,7 @@ const fk04: FkContent = {
       id: 'l2',
       tk: 1,
       title: 'Systeme einrichten: Installation, IPv4, IPv6 und Fernzugriff',
-      min: 40,
+      min: 55,
       goal: 'Du kannst die Schritte einer Systeminstallation nennen, IPv4- und IPv6-Adressen konfigurieren, Hosts in einem Subnetz berechnen und Fernzugriff einrichten.',
       sum: [
         'Installation: Firmware (BIOS/UEFI) einstellen, partitionieren, formatieren, Betriebssystem installieren, Treiber und Updates, Netzwerk, Software, testen, dokumentieren.',
@@ -115,7 +125,13 @@ const fk04: FkContent = {
 <li><b>Dokumentieren:</b> Gerätename, Seriennummer, IP-Adresse, installierte Software, Lizenzen, Besonderheiten.</li></ol>
 <p><b>Partitionieren</b> teilt einen Datenträger in getrennte Bereiche (Partitionen), z. B. eine für das System und eine für Daten. Die Partitionstabelle ist entweder <b>MBR</b> (alt, BIOS, höchstens 2 TB und 4 primäre Partitionen) oder <b>GPT</b> (UEFI, über 2 TB, bis zu 128 Partitionen). <b>Formatieren</b> legt auf einer Partition ein Dateisystem an. Eine Schnellformatierung löscht die Daten nicht sicher.</p>
 <p>Viele Geräte richtet man nicht einzeln ein, sondern automatisch über ein <b>Image</b> (Abbild) oder eine Softwareverteilung.</p>
-<div class="merke"><b>Merke:</b> Ohne Dokumentation weiß beim nächsten Fehler niemand, wie das System eingerichtet ist.</div>`,
+<div class="merke"><b>Merke:</b> Ohne Dokumentation weiß beim nächsten Fehler niemand, wie das System eingerichtet ist.</div>
+<table class="t"><thead><tr><th>Dateisystem</th><th>System</th><th>Wichtig zu wissen</th></tr></thead><tbody>
+<tr><td>NTFS</td><td>Windows</td><td>Benutzerrechte, sehr große Dateien, Verschlüsselung möglich</td></tr>
+<tr><td>ext4</td><td>Linux</td><td>Standard bei vielen Distributionen, Benutzerrechte</td></tr>
+<tr><td>APFS</td><td>macOS, iOS</td><td>Standard bei Apple</td></tr>
+<tr><td>FAT32</td><td>fast alle</td><td>eine Datei höchstens 4 GiB, keine Rechte</td></tr>
+<tr><td>exFAT</td><td>fast alle</td><td>für USB-Sticks und Speicherkarten mit großen Dateien, keine Rechte</td></tr></tbody></table>`,
           check: {
             type: 'order',
             q: 'Bringe die Installationsschritte in eine sinnvolle Reihenfolge.',
@@ -147,7 +163,15 @@ const fk04: FkContent = {
 <tr><td>/26</td><td>255.255.255.192</td><td>62</td></tr>
 <tr><td>/27</td><td>255.255.255.224</td><td>30</td></tr>
 <tr><td>/28</td><td>255.255.255.240</td><td>14</td></tr></tbody></table>
-<p><b>Besondere Adressen:</b> private Bereiche 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16 (nicht im Internet geroutet), Loopback 127.0.0.1, APIPA 169.254.x.x (selbst vergeben, wenn kein DHCP-Server antwortet).</p>`,
+<p><b>Besondere Adressen:</b> private Bereiche 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16 (nicht im Internet geroutet), Loopback 127.0.0.1, APIPA 169.254.x.x (selbst vergeben, wenn kein DHCP-Server antwortet).</p>
+<div class="bsp"><b>Beispiel Netz bestimmen:</b> Ein PC hat 192.168.10.77/26. In welchem Netz ist er?<br>
+1. /26 heißt Maske 255.255.255.<b>192</b>. Schrittweite: 256 − 192 = <b>64</b>.<br>
+2. Die Netze beginnen bei .0, .64, .128 und .192.<br>
+3. 77 liegt zwischen 64 und 127. Netzadresse: <b>192.168.10.64</b>.<br>
+4. Broadcast ist die letzte Adresse vor dem nächsten Netz: <b>192.168.10.127</b>.<br>
+5. Nutzbar sind .65 bis .126, also 62 Hosts.</div>
+<div class="merke"><b>Merke:</b> Zwei Geräte können nur dann direkt miteinander sprechen, wenn sie im selben Netz sind. Sonst brauchen sie einen Router (das Gateway). Das Gateway muss immer im eigenen Netz liegen.</div>
+<div class="fehler"><b>Typischer Fehler:</b> PC 192.168.10.25/24 mit Gateway 192.168.<b>1</b>.1. Das Gateway liegt in einem anderen Netz und ist nicht erreichbar. Lokal geht alles, aber das Internet nicht.</div>`,
           check: {
             type: 'num',
             q: 'Wie viele Hosts kann man in einem Netz mit dem Präfix /27 adressieren?',
@@ -169,7 +193,16 @@ const fk04: FkContent = {
 <tr><td>Link-Local</td><td>fe80::/10</td><td>nur im lokalen Netzsegment, jede Schnittstelle hat eine</td></tr>
 <tr><td>Unique Local</td><td>fc00::/7 (meist fd…)</td><td>privat, wie 192.168.x.x bei IPv4</td></tr>
 <tr><td>Loopback</td><td>::1</td><td>das eigene Gerät</td></tr></tbody></table>
-<p>Meist ist das Präfix <b>/64</b>: Die ersten 64 Bit sind das Netz, die letzten 64 Bit die Schnittstelle. Geräte können sich ihre Adresse selbst bilden (<b>SLAAC</b>) oder per DHCPv6 bekommen.</p>`,
+<p>Meist ist das Präfix <b>/64</b>: Die ersten 64 Bit sind das Netz, die letzten 64 Bit die Schnittstelle. Geräte können sich ihre Adresse selbst bilden (<b>SLAAC</b>) oder per DHCPv6 bekommen.</p>
+<table class="t"><thead><tr><th></th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
+<tr><td>Länge</td><td>32 Bit</td><td>128 Bit</td></tr>
+<tr><td>Schreibweise</td><td>4 Dezimalzahlen mit Punkt</td><td>8 Hexadezimal-Blöcke mit Doppelpunkt</td></tr>
+<tr><td>Loopback</td><td>127.0.0.1</td><td>::1</td></tr>
+<tr><td>Broadcast</td><td>ja</td><td>nein, dafür Multicast</td></tr>
+<tr><td>automatisch einrichten</td><td>DHCP</td><td>SLAAC oder DHCPv6</td></tr></tbody></table>
+<div class="bsp"><b>Kürzen Schritt für Schritt:</b> <code>2001:0db8:0000:0000:00a0:0000:0000:0005</code><br>
+1. Führende Nullen weg: <code>2001:db8:0:0:a0:0:0:5</code><br>
+2. Eine Nullfolge durch :: ersetzen. Bei zwei gleich langen nimmt man die erste: <code>2001:db8::a0:0:0:5</code></div>`,
           check: {
             type: 'mc',
             q: 'Welche Schreibweise ist eine korrekte Kürzung von 2001:0db8:0000:0000:0000:0000:0000:0001?',
@@ -213,7 +246,8 @@ const fk04: FkContent = {
 <p><b>KI-Software</b> (z. B. Assistenten in Office-Programmen oder Chatbots) richtet man wie andere Software ein, prüft aber zusätzlich:</p>
 <ul><li>Wo werden die Daten verarbeitet? Gibt es einen Vertrag zur Auftragsverarbeitung (DSGVO)?</li>
 <li>Welche Daten dürfen eingegeben werden? Keine vertraulichen oder personenbezogenen Daten ohne Freigabe.</li>
-<li>Wer darf sie nutzen (Berechtigungen, Lizenzen)? Werden die Nutzer geschult?</li></ul>`,
+<li>Wer darf sie nutzen (Berechtigungen, Lizenzen)? Werden die Nutzer geschult?</li></ul>
+<div class="bsp"><b>Remote-Desktop einrichten, Schritt für Schritt:</b><br>1. Auf dem Ziel-PC Remotedesktop einschalten (gibt es bei Windows Pro, nicht bei Home).<br>2. Festlegen, welche Benutzer sich verbinden dürfen.<br>3. In der Firewall nur Zugriffe aus dem VPN-Netz erlauben.<br>4. VPN-Verbindung aufbauen, dann mit dem Gerätenamen oder der IP-Adresse verbinden.<br>5. Testen, abmelden und dokumentieren.</div>`,
           check: {
             type: 'mc',
             q: 'Wie sollte ein Remote-Desktop-Zugriff auf einen Firmen-PC von außen abgesichert werden?',
@@ -235,7 +269,7 @@ const fk04: FkContent = {
       id: 'l3',
       tk: 2,
       title: 'Hardware bedarfsgerecht auswählen und Barrierefreiheit',
-      min: 30,
+      min: 34,
       goal: 'Du kannst Geräteklassen und Arbeitsplatzsysteme dem Bedarf zuordnen, deine Wahl begründen und Hilfsmittel für barrierefreie Arbeitsplätze nennen.',
       sum: [
         'Geräteklassen: Desktop, Notebook, All-in-One, Thin Client, Tablet, Smartphone. Jede hat Stärken für einen bestimmten Einsatz.',
@@ -258,7 +292,9 @@ const fk04: FkContent = {
 <tr><td>Thin Client</td><td>günstig, stromsparend, zentral verwaltet, keine lokalen Daten</td><td>ohne Server oder Netz unbenutzbar</td><td>viele gleiche Arbeitsplätze, Callcenter, Terminalserver/VDI</td></tr>
 <tr><td>Tablet</td><td>leicht, Touch, lange Akkulaufzeit</td><td>wenig Leistung, unbequem für viel Text</td><td>Lager, Pflege, Präsentationen beim Kunden</td></tr>
 <tr><td>Smartphone</td><td>immer dabei, Telefon, mobile Daten</td><td>kleiner Bildschirm</td><td>Erreichbarkeit, Zwei-Faktor-Anmeldung, Apps</td></tr></tbody></table>
-<div class="merke"><b>Merke:</b> Begründe eine Empfehlung immer mit dem Bedarf: „Notebook, <i>weil</i> der Mitarbeiter an drei Standorten arbeitet.“</div>`,
+<div class="merke"><b>Merke:</b> Begründe eine Empfehlung immer mit dem Bedarf: „Notebook, <i>weil</i> der Mitarbeiter an drei Standorten arbeitet.“</div>
+<div class="bsp"><b>So sieht eine volle Antwort in der Prüfung aus:</b> „Ich empfehle für Herrn K. ein <b>Notebook mit 14 Zoll</b>, weil er drei Tage pro Woche bei Kunden ist (Bedarf). Es wiegt nur 1,3 kg und hält ohne Steckdose einen Arbeitstag durch (Kriterium). Im Büro schließt er es an eine Dockingstation mit großem Monitor an.“ Empfehlung + Bedarf + Kriterium = volle Punkte.</div>
+<p>Eine <b>Workstation</b> ist ein besonders leistungsstarker PC, zum Beispiel für CAD, Videoschnitt oder das Training von KI-Modellen.</p>`,
           check: {
             type: 'mc',
             q: 'Ein Callcenter mit 40 gleichen Arbeitsplätzen will Geräte, die zentral verwaltet werden und keine Daten lokal speichern. Was empfiehlst du?',
@@ -281,7 +317,8 @@ const fk04: FkContent = {
 <tr><td>Stabilität</td><td>sehr stabil</td><td>abhängig von Wänden, Abstand, Störungen</td></tr>
 <tr><td>Sicherheit</td><td>physischer Zugang nötig</td><td>Funk reicht über Wände, gute Verschlüsselung nötig (WPA2 oder WPA3)</td></tr>
 <tr><td>Flexibilität</td><td>Kabel nötig</td><td>mobil, keine Kabel</td></tr></tbody></table>
-<div class="tipp"><b>Prüfungstipp:</b> Für feste Arbeitsplätze und Server gilt LAN als erste Wahl. WLAN ergänzt für mobile Geräte und Besprechungsräume.</div>`,
+<div class="tipp"><b>Prüfungstipp:</b> Für feste Arbeitsplätze und Server gilt LAN als erste Wahl. WLAN ergänzt für mobile Geräte und Besprechungsräume.</div>
+<p><b>Mobile Geräte brauchen mehr Schutz,</b> weil sie leicht verloren gehen: Datenträger verschlüsseln, Bildschirmsperre, VPN unterwegs, Blickschutzfolie und Fernlöschung über eine zentrale Geräteverwaltung (Mobile Device Management, MDM).</p>`,
           check: {
             type: 'multi',
             q: 'Welche Gründe sprechen bei einem festen Büroarbeitsplatz für LAN statt WLAN? (mehrere richtig)',
@@ -303,7 +340,7 @@ const fk04: FkContent = {
 <tr><td>Blindheit</td><td>Screenreader (Bildschirmleseprogramm), Braillezeile (Ausgabe in Blindenschrift), Lautsprecher oder Headset</td></tr>
 <tr><td>Hörbehinderung</td><td>Headset mit Verstärkung, Untertitel, Chat statt Telefon</td></tr>
 <tr><td>motorische Einschränkung</td><td>ergonomische oder Einhand-Tastatur, Trackball, Spracheingabe mit Mikrofon, höhenverstellbarer Tisch</td></tr></tbody></table>
-<p>Auch die Software muss mitspielen: Tastaturbedienung, Skalierung, hoher Kontrast und Unterstützung für Screenreader (Lektion 11).</p>`,
+<p>Auch die Software muss mitspielen: Tastaturbedienung, Skalierung, hoher Kontrast und Unterstützung für Screenreader (Lektion 13).</p>`,
           check: {
             type: 'match',
             q: 'Ordne das passende Hilfsmittel zu.',
@@ -323,7 +360,7 @@ const fk04: FkContent = {
       id: 'l4',
       tk: 3,
       title: 'Software bedarfsgerecht auswählen',
-      min: 35,
+      min: 40,
       goal: 'Du kannst Software nach Art, Herkunft und Lizenz einordnen, Betriebssysteme mit Dateiverwaltung und Freigaben bewerten und eine Auswahl mit Kriterien begründen.',
       sum: [
         'Anwendungssoftware löst eine Fachaufgabe (Office, ERP, Grafik). Systemsoftware betreibt den Rechner (Betriebssystem, Treiber).',
@@ -376,7 +413,14 @@ const fk04: FkContent = {
 <p><b>Freigaben managen:</b> Ein Ordner kann im Netzwerk <b>freigegeben</b> werden (Windows: SMB-Freigabe, Pfad <code>\\\\server\\projekte</code>). Unter Windows gibt es zwei Ebenen von Rechten:</p>
 <ul><li><b>Freigabeberechtigungen</b> gelten nur beim Zugriff über das Netzwerk (Lesen, Ändern, Vollzugriff).</li>
 <li><b>NTFS-Berechtigungen</b> gelten immer, auch lokal (z. B. Lesen, Schreiben, Ändern, Vollzugriff).</li></ul>
-<div class="merke"><b>Merke:</b> Greift jemand über das Netz zu, gilt die <b>strengere</b> der beiden Berechtigungen. Vergib Rechte an <b>Gruppen</b>, nicht an einzelne Personen, und nur so viel wie nötig (Prinzip der minimalen Rechte).</div>`,
+<div class="merke"><b>Merke:</b> Greift jemand über das Netz zu, gilt die <b>strengere</b> der beiden Berechtigungen. Vergib Rechte an <b>Gruppen</b>, nicht an einzelne Personen, und nur so viel wie nötig (Prinzip der minimalen Rechte).</div>
+<div class="bsp"><b>Freigabe Schritt für Schritt:</b> Das Team „Vertrieb“ soll Preislisten lesen, Frau M. soll sie pflegen.<br>
+1. Gruppen anlegen: „Preise-Lesen“ und „Preise-Ändern“.<br>
+2. Mitglieder eintragen: Vertrieb in „Preise-Lesen“, Frau M. in „Preise-Ändern“.<br>
+3. Ordner freigeben, NTFS-Rechte an die beiden Gruppen vergeben.<br>
+4. Mit je einem Konto testen, ob Lesen und Ändern stimmen.<br>
+Kommt später jemand Neues, trägst du ihn nur in die Gruppe ein.</div>
+<p>Ein <b>Verweigern</b> geht vor einem Zulassen auf derselben Ebene. Darum setzt man es nur selten ein.</p>`,
           check: {
             type: 'mc',
             q: 'Freigabeberechtigung: Ändern. NTFS-Berechtigung: Lesen. Was darf ein Benutzer, der über das Netzwerk zugreift?',
@@ -442,7 +486,7 @@ const fk04: FkContent = {
       id: 'l5',
       tk: 4,
       title: 'Urheberrecht und Lizenzmodelle',
-      min: 30,
+      min: 36,
       goal: 'Du kannst erklären, wie Software urheberrechtlich geschützt ist, und Lizenzarten wie EULA, OEM, GNU GPL und Pay-per-Use unterscheiden.',
       sum: [
         'Software ist nach dem Urheberrechtsgesetz (UrhG, §§ 69a ff.) geschützt, automatisch und ohne Anmeldung.',
@@ -493,7 +537,10 @@ const fk04: FkContent = {
 <tr><td><b>MIT, Apache, BSD</b></td><td>freizügige Open-Source-Lizenzen: Nutzung auch in proprietärer Software erlaubt, Lizenzhinweis muss erhalten bleiben</td></tr>
 <tr><td><b>Freeware</b></td><td>kostenlos nutzbar, aber nicht Open Source, oft nur privat</td></tr>
 <tr><td><b>Shareware</b></td><td>kostenlos testen, danach kaufen</td></tr></tbody></table>
-<p>Wichtig für den Betrieb ist außerdem, <b>wie</b> lizenziert wird: pro Gerät, pro Benutzer, pro gleichzeitigem Benutzer (Concurrent) oder pro Prozessorkern bei Servern.</p>`,
+<p>Wichtig für den Betrieb ist außerdem, <b>wie</b> lizenziert wird: pro Gerät, pro Benutzer, pro gleichzeitigem Benutzer (Concurrent) oder pro Prozessorkern bei Servern.</p>
+<div class="tipp"><b>Genauer hingesehen:</b> Nach den Bedingungen des Herstellers gehört eine OEM-Lizenz zum Gerät. In der EU darf man gebrauchte Kauflizenzen aber unter bestimmten Bedingungen weiterverkaufen, zum Beispiel wenn der erste Käufer seine Kopie unbrauchbar macht. Für die AP1 merkst du dir: OEM = mit Hardware verkauft und an sie gebunden.</div>
+<div class="bsp"><b>Beispiel Lizenzzählung:</b> 60 Mitarbeitende arbeiten in drei Schichten zu je 20 Personen an 20 PCs. Pro Benutzer: 60 Lizenzen. Pro Gerät: 20 Lizenzen. Pro gleichzeitigem Benutzer: 20 Lizenzen. Hier ist die Lizenz pro Gerät oder gleichzeitigem Benutzer günstiger, wenn alle gleich viel kosten.</div>
+<p><b>Unterlizenzierung</b> heißt: Es sind mehr Installationen als Lizenzen da. Das ist ein Verstoß und kann teuer werden. <b>Überlizenzierung</b> heißt: Man bezahlt Lizenzen, die niemand nutzt. Ein <b>Lizenzmanagement</b> vergleicht beides regelmäßig.</p>`,
           check: {
             type: 'match',
             q: 'Ordne die Lizenz der Beschreibung zu.',
@@ -530,7 +577,7 @@ const fk04: FkContent = {
       id: 'l6',
       tk: 5,
       title: 'Installieren, anpassen und die Kommandozeile',
-      min: 35,
+      min: 45,
       goal: 'Du kannst Hardware und Betriebssystem fachgerecht installieren und konfigurieren, Software anpassen und Dateien mit Konsolenbefehlen unter Windows und Linux bearbeiten.',
       sum: [
         'Hardware einbauen: Strom aus, ESD-Schutz, Kompatibilität prüfen, danach Treiber und Funktionstest.',
@@ -577,7 +624,10 @@ dir     /s         C:\\Daten</pre>
 <ul><li><b>Befehl:</b> was getan werden soll</li>
 <li><b>Parameter</b> (Optionen, Schalter): wie es getan werden soll. Unter Linux mit <code>-</code> oder <code>--</code>, unter Windows cmd meist mit <code>/</code>.</li>
 <li><b>Argument:</b> womit, z. B. eine Datei oder ein Ordner</li></ul>
-<p><b>Hilfe:</b> Windows <code>befehl /?</code>, Linux <code>befehl --help</code> oder <code>man befehl</code>. Linux unterscheidet Groß- und Kleinschreibung, Windows nicht.</p>`,
+<p><b>Hilfe:</b> Windows <code>befehl /?</code>, Linux <code>befehl --help</code> oder <code>man befehl</code>. Linux unterscheidet Groß- und Kleinschreibung, Windows nicht.</p>
+<p><b>Pfade:</b> Ein <b>absoluter</b> Pfad beginnt ganz oben (<code>/home/anna/bilder</code>, <code>C:\\Daten</code>). Ein <b>relativer</b> Pfad beginnt im aktuellen Ordner (<code>bilder</code>). <code>.</code> ist der aktuelle Ordner, <code>..</code> der Ordner darüber.</p>
+<p><b>Platzhalter:</b> <code>*</code> steht für beliebig viele Zeichen. <code>del *.tmp</code> löscht also alle Dateien mit der Endung .tmp im aktuellen Ordner.</p>
+<p><b>Administratorrechte:</b> Linux: <code>sudo</code> vor den Befehl setzen. Windows: die Eingabeaufforderung „Als Administrator ausführen“.</p>`,
           check: {
             type: 'mc',
             q: 'Was ist im Befehl ls -a /etc der Parameter?',
@@ -602,7 +652,17 @@ dir     /s         C:\\Daten</pre>
 <table class="t"><thead><tr><th>Ziffer</th><th>Rechte</th></tr></thead><tbody>
 <tr><td>7</td><td>rwx (4 + 2 + 1)</td></tr><tr><td>6</td><td>rw- (4 + 2)</td></tr><tr><td>5</td><td>r-x (4 + 1)</td></tr><tr><td>4</td><td>r-- (4)</td></tr><tr><td>0</td><td>--- (keine)</td></tr></tbody></table>
 <div class="bsp"><code>chmod 640 bericht.txt</code>: Besitzer lesen und schreiben, Gruppe lesen, andere nichts.<br><code>alias ll='ls -l'</code>: Danach zeigt <code>ll</code> die ausführliche Liste.</div>
-<div class="fehler"><b>Vorsicht:</b> <code>rm</code> und <code>del</code> löschen ohne Papierkorb. Erst prüfen, in welchem Ordner du bist.</div>`,
+<div class="fehler"><b>Vorsicht:</b> <code>rm</code> und <code>del</code> löschen ohne Papierkorb. Erst prüfen, in welchem Ordner du bist.</div>
+<div class="bsp"><b>Eine Aufgabe, zwei Systeme:</b> Einen Ordner „sicherung“ anlegen, bericht.txt hineinkopieren, das Original löschen, prüfen.
+<pre>Windows (cmd)                      Linux
+mkdir sicherung                    mkdir sicherung
+copy bericht.txt sicherung         cp bericht.txt sicherung
+del bericht.txt                    rm bericht.txt
+dir sicherung                      ls sicherung</pre></div>
+<div class="bsp"><b>Die Ausgabe von ls -l lesen:</b>
+<pre>-rwxr-x--- 1 anna technik 420 bericht.sh</pre>
+Das erste Zeichen: <code>-</code> ist eine Datei, <code>d</code> ein Ordner. Danach kommen dreimal drei Zeichen: Besitzer <code>rwx</code> = 7, Gruppe <code>r-x</code> = 5, andere <code>---</code> = 0. Das entspricht <code>chmod 750</code>. Besitzerin ist anna, die Gruppe ist technik.</div>
+<p>chmod geht auch mit Buchstaben: <code>chmod u+x skript.sh</code> gibt dem Besitzer (u) das Recht zum Ausführen (x) dazu.</p>`,
           check: {
             type: 'num',
             q: 'Welche Zahl gibst du bei chmod an, damit der Besitzer lesen, schreiben und ausführen darf, die Gruppe lesen und ausführen und alle anderen nur lesen?',
@@ -618,7 +678,7 @@ dir     /s         C:\\Daten</pre>
       id: 'l7',
       tk: 5,
       title: 'Netzwerkverbindungen konfigurieren, testen und Fehler finden',
-      min: 40,
+      min: 52,
       goal: 'Du kannst Netzwerkverbindungen mit DHCP, WLAN und VPN einrichten, sie mit Konsolenbefehlen testen, Fehler systematisch eingrenzen und alles dokumentieren.',
       sum: [
         'DHCP vergibt IP-Adresse, Maske, Gateway und DNS automatisch. Ablauf DORA: Discover, Offer, Request, Acknowledge.',
@@ -641,7 +701,9 @@ dir     /s         C:\\Daten</pre>
 <li><b>Offer:</b> Der Server bietet eine freie Adresse an.</li>
 <li><b>Request:</b> Der Client fordert diese Adresse an.</li>
 <li><b>Acknowledge:</b> Der Server bestätigt. Der Client nutzt die Adresse für die <b>Leasedauer</b>.</li></ol>
-<p>Der DHCP-Server vergibt Adressen aus einem <b>Bereich</b> (Pool). Für Geräte, die immer dieselbe Adresse brauchen, legt man eine <b>Reservierung</b> anhand der MAC-Adresse an. DHCP nutzt UDP, Port 67 (Server) und 68 (Client).</p>`,
+<p>Der DHCP-Server vergibt Adressen aus einem <b>Bereich</b> (Pool). Für Geräte, die immer dieselbe Adresse brauchen, legt man eine <b>Reservierung</b> anhand der MAC-Adresse an. DHCP nutzt UDP, Port 67 (Server) und 68 (Client).</p>
+<p><b>Statisch oder dynamisch?</b> Server, Drucker und Router müssen immer unter derselben Adresse erreichbar sein, also statisch oder mit Reservierung. PCs und Smartphones bekommen ihre Adresse dynamisch.</p>
+<div class="fehler"><b>Typischer Fehler:</b> Eine statische Adresse mitten aus dem DHCP-Bereich vergeben. Der Server gibt sie später noch einmal aus, und zwei Geräte haben dieselbe Adresse (IP-Konflikt). Lösung: Statische Adressen außerhalb des Bereichs wählen.</div>`,
           check: {
             type: 'order',
             q: 'Bringe die DHCP-Nachrichten in die richtige Reihenfolge.',
@@ -657,7 +719,9 @@ dir     /s         C:\\Daten</pre>
 <tr><td>Wenn jemand das Unternehmen verlässt</td><td>Passwort muss überall geändert werden</td><td>nur sein Konto wird gesperrt</td></tr>
 <tr><td>Einsatz</td><td>Zuhause, kleine Büros, Gäste-WLAN</td><td>Unternehmen</td></tr></tbody></table>
 <p>Verschlüsselung immer mit <b>WPA3</b> oder mindestens WPA2 (AES). WEP und WPA gelten als unsicher. Gäste kommen in ein eigenes, vom Firmennetz getrenntes Gäste-WLAN.</p>
-<p>Ein <b>VPN</b> (Virtual Private Network) baut einen <b>verschlüsselten Tunnel</b> durch ein unsicheres Netz wie das Internet. So arbeitet man im Homeoffice, als säße man im Firmennetz. Arten: <b>Client-to-Site</b> (ein Mitarbeiter ins Firmennetz) und <b>Site-to-Site</b> (zwei Standorte dauerhaft verbunden). Übliche Verfahren: IPsec, OpenVPN, WireGuard.</p>`,
+<p>Ein <b>VPN</b> (Virtual Private Network) baut einen <b>verschlüsselten Tunnel</b> durch ein unsicheres Netz wie das Internet. So arbeitet man im Homeoffice, als säße man im Firmennetz. Arten: <b>Client-to-Site</b> (ein Mitarbeiter ins Firmennetz) und <b>Site-to-Site</b> (zwei Standorte dauerhaft verbunden). Übliche Verfahren: IPsec, OpenVPN, WireGuard.</p>
+<p><b>VPN für das Homeoffice einrichten:</b></p>
+<ol><li>VPN-Server im Firmennetz einrichten, meist auf Router oder Firewall.</li><li>Für jede Person einen eigenen Zugang mit Zwei-Faktor-Anmeldung anlegen.</li><li>VPN-Programm auf dem Notebook installieren und das Profil einspielen.</li><li>Verbindung von außen testen: Ist das Netzlaufwerk erreichbar?</li><li>Einstellungen dokumentieren, die Person kurz einweisen.</li></ol>`,
           check: {
             type: 'mc',
             q: 'Ein Unternehmen mit 80 Mitarbeitenden will, dass sich jeder mit eigenem Konto im WLAN anmeldet. Was richtest du ein?',
@@ -690,7 +754,19 @@ dir     /s         C:\\Daten</pre>
 <li><code>ping</code> Gateway: lokales Netz in Ordnung?</li>
 <li><code>ping</code> einer IP im Internet: Router und Internetzugang in Ordnung?</li>
 <li><code>nslookup</code> eines Namens: DNS in Ordnung?</li></ol>
-<p><b>Dokumentieren:</b> Fehlerbild, Tests mit Ergebnis, Ursache, Lösung, Datum. So geht es beim nächsten Mal schneller (siehe Ticketsystem in FK01).</p>`,
+<p><b>Dokumentieren:</b> Fehlerbild, Tests mit Ergebnis, Ursache, Lösung, Datum. So geht es beim nächsten Mal schneller (siehe Ticketsystem in FK01).</p>
+<div class="bsp"><b>Eine Ausgabe lesen:</b> Ein PC kommt nicht ins Internet. <code>ipconfig</code> zeigt:
+<pre>IPv4-Adresse . . . . : 192.168.20.34
+Subnetzmaske . . . . : 255.255.255.0
+Standardgateway  . . :</pre>
+Adresse und Maske sind in Ordnung, aber das <b>Gateway fehlt</b>. Der PC findet den Weg aus dem eigenen Netz nicht. Lösung: Gateway 192.168.20.1 eintragen oder die DHCP-Einstellung prüfen, danach mit <code>ping</code> testen.</div>
+<table class="t"><thead><tr><th>Testergebnis</th><th>Wahrscheinliche Ursache</th></tr></thead><tbody>
+<tr><td>Adresse 169.254.x.x</td><td>DHCP-Server nicht erreichbar</td></tr>
+<tr><td>ping auf das Gateway klappt nicht</td><td>Kabel, WLAN, falsche IP oder Maske</td></tr>
+<tr><td>Gateway geht, IP im Internet nicht</td><td>Router oder Internetleitung</td></tr>
+<tr><td>IP im Internet geht, Name nicht</td><td>DNS</td></tr>
+<tr><td>Name geht, nur eine Webseite nicht</td><td>der Server der Webseite, Proxy oder Firewall</td></tr></tbody></table>
+<p>Vorsicht: Manche Firewalls beantworten <code>ping</code> nicht. Keine Antwort heißt also nicht immer, dass das Ziel ausgeschaltet ist.</p>`,
           check: {
             type: 'match',
             q: 'Ordne den Befehl seiner Aufgabe zu.',
@@ -711,7 +787,7 @@ dir     /s         C:\\Daten</pre>
       id: 'l8',
       tk: 6,
       title: 'Programmiersprachen: Compiler, Interpreter und Paradigmen',
-      min: 30,
+      min: 34,
       goal: 'Du kannst erklären, wie aus Quellcode ein lauffähiges Programm wird, Compiler, Linker und Interpreter unterscheiden und prozedurale, objektorientierte und Skriptsprachen einordnen.',
       sum: [
         'Compiler: übersetzt den ganzen Quellcode vor dem Start in Maschinencode. Schnell beim Ausführen.',
@@ -734,7 +810,15 @@ dir     /s         C:\\Daten</pre>
 <li>Das Programm wird gestartet, ohne dass der Quellcode gebraucht wird.</li></ol>
 <p>Beispiele für kompilierte Sprachen: C, C++, Rust, Go.</p>
 <ul><li>Vorteile: <b>schnelle Ausführung</b>, Fehler in der Syntax fallen vor dem Start auf, Quellcode muss nicht weitergegeben werden.</li>
-<li>Nachteile: Für jedes Betriebssystem und jeden Prozessortyp muss neu kompiliert werden, nach jeder Änderung erneut übersetzen.</li></ul>`,
+<li>Nachteile: Für jedes Betriebssystem und jeden Prozessortyp muss neu kompiliert werden, nach jeder Änderung erneut übersetzen.</li></ul>
+<pre>rechnung.c  --Compiler--&gt;  rechnung.obj  --Linker + Bibliothek--&gt;  rechnung.exe
+Quellcode                  Objektdatei                             fertiges Programm</pre>
+<table class="t"><thead><tr><th></th><th>Compiler</th><th>Interpreter</th></tr></thead><tbody>
+<tr><td>Wann wird übersetzt?</td><td>vor dem Start, alles auf einmal</td><td>während das Programm läuft</td></tr>
+<tr><td>Tempo beim Ausführen</td><td>schnell</td><td>langsamer</td></tr>
+<tr><td>Nach einer Änderung</td><td>neu übersetzen</td><td>sofort starten</td></tr>
+<tr><td>Syntaxfehler fallen auf</td><td>beim Übersetzen</td><td>beim Start oder erst beim Ausführen</td></tr>
+<tr><td>Beispiele</td><td>C, C++, Rust, Go</td><td>Python, PHP, Shell</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Welches Werkzeug fügt übersetzte Programmteile und Bibliotheken zu einer ausführbaren Datei zusammen?',
@@ -800,7 +884,7 @@ echo "Sicherung fertig"</pre>`,
       id: 'l9',
       tk: 6,
       title: 'Variablen, Datentypen und Kontrollstrukturen',
-      min: 40,
+      min: 52,
       goal: 'Du kannst Variablen mit passendem Datentyp anlegen, Datenstrukturen wie Arrays nutzen, Verzweigungen und Schleifen lesen und schreiben und Prozeduren von Funktionen unterscheiden.',
       sum: [
         'Variable: benannter Speicherplatz für einen Wert. Konstante: Wert ändert sich nicht.',
@@ -829,7 +913,16 @@ echo "Sicherung fertig"</pre>`,
 <ul><li><b>Array</b> (Feld): feste Anzahl Werte gleichen Typs, Zugriff über einen <b>Index</b>, der meist bei <b>0</b> beginnt: <code>noten[0]</code> ist der erste Wert.</li>
 <li><b>Liste:</b> wie ein Array, kann aber wachsen und schrumpfen.</li>
 <li><b>Dictionary / Map:</b> Paare aus Schlüssel und Wert, z. B. Artikelnummer → Preis.</li>
-<li><b>Record / Struct:</b> mehrere zusammengehörige Werte verschiedener Typen, z. B. ein Kunde mit Name, PLZ und Umsatz.</li></ul>`,
+<li><b>Record / Struct:</b> mehrere zusammengehörige Werte verschiedener Typen, z. B. ein Kunde mit Name, PLZ und Umsatz.</li></ul>
+<p><b>Rechenzeichen und Vergleiche:</b></p>
+<table class="t"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td><code>+ − * /</code></td><td>rechnen</td><td>7 / 2 = 3,5</td></tr>
+<tr><td><code>DIV</code></td><td>ganzzahlige Division</td><td>7 DIV 2 = 3</td></tr>
+<tr><td><code>MOD</code> (oft <code>%</code>)</td><td>Rest der Division</td><td>7 MOD 2 = 1</td></tr>
+<tr><td><code>UND</code></td><td>wahr, wenn beide wahr sind</td><td>alter ≥ 18 UND ausweis = wahr</td></tr>
+<tr><td><code>ODER</code></td><td>wahr, wenn mindestens eins wahr ist</td><td>karte = wahr ODER bar = wahr</td></tr>
+<tr><td><code>NICHT</code></td><td>kehrt um</td><td>NICHT gesperrt</td></tr></tbody></table>
+<div class="fehler"><b>Typischer Fehler:</b> In vielen Sprachen ergibt <code>7 / 2</code> mit zwei Integern <b>3</b>, nicht 3,5. Die Nachkommastelle wird abgeschnitten. Auch <code>"5" + "3"</code> ergibt <code>"53"</code>, denn Texte werden aneinandergehängt.</div>`,
           check: {
             type: 'match',
             q: 'Ordne jedem Wert den passenden Datentyp zu.',
@@ -863,7 +956,23 @@ FÜR i ← 1 BIS 5
     summe ← summe + i
 ENDE FÜR
 AUSGABE summe          // 15</pre>
-<div class="fehler"><b>Typischer Fehler:</b> Eine Schleife, deren Bedingung nie falsch wird, läuft endlos (Endlosschleife). Prüfe, ob sich die Variable in der Bedingung im Schleifenkörper ändert.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Eine Schleife, deren Bedingung nie falsch wird, läuft endlos (Endlosschleife). Prüfe, ob sich die Variable in der Bedingung im Schleifenkörper ändert.</div>
+<p><b>Dasselbe mit allen drei Schleifen:</b> die Zahlen 1 bis 3 ausgeben.</p>
+<pre>FÜR i ← 1 BIS 3        i ← 1                  i ← 1
+  AUSGABE i            SOLANGE i ≤ 3          MACHE
+ENDE FÜR                 AUSGABE i              AUSGABE i
+                         i ← i + 1              i ← i + 1
+                       ENDE SOLANGE           SOLANGE i ≤ 3</pre>
+<p>Starten wir mit i ← 5, gibt die mittlere Schleife <b>nichts</b> aus, die rechte aber einmal die <b>5</b>. Das ist der Unterschied zwischen kopf- und fußgesteuert.</p>
+<div class="bsp"><b>Mehrere Bedingungen nacheinander:</b> Ab 1.000 € gibt es 10 % Rabatt, ab 500 € 5 %.
+<pre>WENN betrag ≥ 1000 DANN
+  rabatt ← 10
+SONST WENN betrag ≥ 500 DANN
+  rabatt ← 5
+SONST
+  rabatt ← 0
+ENDE WENN</pre>
+Die Reihenfolge ist wichtig. Prüfst du zuerst „≥ 500“, bekommt auch ein Kunde mit 2.000 € nur 5 %.</div>`,
           check: {
             type: 'mc',
             q: 'Welche Schleife wird auf jeden Fall mindestens einmal durchlaufen?',
@@ -883,7 +992,14 @@ AUSGABE summe          // 15</pre>
     RÜCKGABE netto * 1.19
 ENDE FUNKTION
 
-preis ← berechneBrutto(100)   // preis = 119</pre>`,
+preis ← berechneBrutto(100)   // preis = 119</pre>
+<div class="bsp"><b>Funktion in echtem Code (Python):</b>
+<pre>def berechne_brutto(netto):
+    return netto * 1.19
+
+preis = berechne_brutto(200)   # 238.0
+print(preis)</pre>
+<code>netto</code> ist der Parameter, <code>200</code> der übergebene Wert, <code>return</code> gibt das Ergebnis zurück. Ändert sich der Steuersatz, änderst du nur eine einzige Stelle.</div>`,
           check: {
             type: 'mc',
             q: 'Was unterscheidet eine Funktion von einer Prozedur?',
@@ -905,7 +1021,7 @@ preis ← berechneBrutto(100)   // preis = 119</pre>`,
       id: 'l10',
       tk: 6,
       title: 'Objektorientierung, Bibliotheken und Debugging',
-      min: 35,
+      min: 42,
       goal: 'Du kannst Klassen, Objekte, Attribute, Methoden und Sichtbarkeiten erklären, Bibliotheken von Frameworks unterscheiden und formale von inhaltlichen Fehlern trennen und mit dem Debugger finden.',
       sum: [
         'Klasse = Bauplan. Objekt = konkretes Exemplar (Instanz) der Klasse.',
@@ -943,7 +1059,17 @@ d1.drucken(20)</pre>
 <tr><td>#</td><td>protected</td><td>Klasse und ihre Unterklassen</td></tr>
 <tr><td>~</td><td>package</td><td>im selben Paket</td></tr></tbody></table>
 <p><b>Kapselung:</b> Attribute sind private. Andere Teile des Programms ändern sie nur über Methoden, die prüfen können, ob der Wert erlaubt ist. So kann z. B. niemand <code>tonerProzent</code> auf 150 setzen.</p>
-<p><b>Vererbung:</b> Eine Unterklasse übernimmt Attribute und Methoden einer Oberklasse und ergänzt eigene, z. B. <code>Farbdrucker</code> erbt von <code>Drucker</code>.</p>`,
+<p><b>Vererbung:</b> Eine Unterklasse übernimmt Attribute und Methoden einer Oberklasse und ergänzt eigene, z. B. <code>Farbdrucker</code> erbt von <code>Drucker</code>.</p>
+<div class="bsp"><b>Kapselung in Aktion:</b> Die Methode prüft den Wert, bevor sie ihn speichert.
+<pre>METHODE setTonerProzent(wert: Integer)
+  WENN wert ≥ 0 UND wert ≤ 100 DANN
+    tonerProzent ← wert
+  SONST
+    AUSGABE "Ungültiger Wert"
+  ENDE WENN
+ENDE METHODE</pre>
+Eine Methode, die einen Wert liest, heißt <b>Getter</b>. Eine, die ihn setzt, heißt <b>Setter</b>.</div>
+<p><b>Beispiel zu Klasse und Objekt:</b> Klasse <code>Notebook</code> mit den Attributen marke und ram. Objekt 1: marke = „Alpha“, ram = 16. Objekt 2: marke = „Beta“, ram = 32. Beide haben dieselben Attribute, aber eigene Werte.</p>`,
           check: {
             type: 'match',
             q: 'Ordne die Begriffe zu.',
@@ -989,7 +1115,12 @@ d1.drucken(20)</pre>
 <ul><li><b>Haltepunkt</b> (Breakpoint) setzen: Das Programm hält an dieser Zeile an.</li>
 <li><b>Schrittweise</b> ausführen: Zeile für Zeile (Step over) oder in eine Funktion hinein (Step into).</li>
 <li><b>Variablen beobachten</b> (Watch): Welchen Wert hat eine Variable gerade?</li>
-<li>Aufrufliste (Call Stack) ansehen: Welche Funktion hat welche aufgerufen?</li></ul>`,
+<li>Aufrufliste (Call Stack) ansehen: Welche Funktion hat welche aufgerufen?</li></ul>
+<div class="bsp"><b>Einen Fehler mit dem Debugger finden:</b> Der Durchschnitt von 2, 4 und 6 soll 4 sein, das Programm zeigt 2.<br>
+1. Haltepunkt in die Schleife setzen, Programm starten.<br>
+2. <code>summe</code> beobachten: nach Durchlauf 1 ist sie 2, nach Durchlauf 2 ist sie 6. Dann endet die Schleife.<br>
+3. Die 6 wurde nie addiert: Die Schleife läuft einmal zu wenig. 6 ÷ 3 = 2 erklärt das falsche Ergebnis.<br>
+4. Bedingung korrigieren, noch einmal testen: 12 ÷ 3 = 4. Richtig.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Programm soll den Durchschnitt von 4 Noten berechnen, teilt die Summe aber durch 5. Es läuft ohne Meldung. Was für ein Fehler ist das?',
@@ -1006,7 +1137,7 @@ d1.drucken(20)</pre>
       id: 'l11',
       tk: 7,
       title: 'Pseudocode, Schreibtischtest und Fehler im Quellcode',
-      min: 45,
+      min: 55,
       goal: 'Du kannst Verzweigungen und Schleifen in Pseudocode darstellen, einen gegebenen Quellcode mit einem Schreibtischtest Schritt für Schritt durchrechnen und Fehler darin finden und korrigieren.',
       sum: [
         'Pseudocode: Programmablauf in einfacher, sprachunabhängiger Form. Wichtig sind eindeutige Schlüsselwörter und Einrückung.',
@@ -1038,7 +1169,17 @@ FÜR i ← 1 BIS länge(werte) − 1
     ENDE WENN
 ENDE FÜR
 AUSGABE max</pre></div>
-<p>Gleiche Abläufe lassen sich auch grafisch darstellen: im <b>Programmablaufplan</b> (PAP, Flussdiagramm) oder im <b>Struktogramm</b> (Nassi-Shneiderman). Den Ablauf eines Geschäftsprozesses zeigt das UML-Aktivitätsdiagramm (Lektion 12).</p>`,
+<p>Gleiche Abläufe lassen sich auch grafisch darstellen: im <b>Programmablaufplan</b> (PAP, Flussdiagramm) oder im <b>Struktogramm</b> (Nassi-Shneiderman). Den Ablauf eines Geschäftsprozesses zeigt das UML-Aktivitätsdiagramm (Lektion 12).</p>
+<p><b>Vom Text zum Pseudocode:</b></p>
+<ol><li>Was ist gegeben (Eingabe)? Was soll herauskommen (Ausgabe)?</li><li>„wenn“, „falls“, „ab“ im Text → <b>Verzweigung</b>.</li><li>„für jeden“, „solange“, „bis“ im Text → <b>Schleife</b>.</li><li>Startwerte vor die Schleife, Ausgabe hinter die Schleife.</li><li>Mit einfachen Zahlen testen.</li></ol>
+<div class="bsp"><b>Aufgabe:</b> Für jeden PC im Array <code>alter</code> soll geprüft werden, ob er älter als 5 Jahre ist. Am Ende soll die Anzahl dieser PCs ausgegeben werden.
+<pre>anzahl ← 0
+FÜR i ← 0 BIS länge(alter) − 1
+  WENN alter[i] &gt; 5 DANN
+    anzahl ← anzahl + 1
+  ENDE WENN
+ENDE FÜR
+AUSGABE anzahl</pre></div>`,
           check: {
             type: 'mc',
             q: 'Ein Rabatt soll gelten, wenn der Kunde Stammkunde ist ODER mehr als 500 € bestellt. Welcher Pseudocode ist richtig?',
@@ -1072,7 +1213,20 @@ AUSGABE summe</pre>
 <tr><td>3</td><td>3</td><td>nein</td><td>2</td><td>4</td></tr>
 <tr><td>4</td><td>4</td><td>ja</td><td>6</td><td>5</td></tr></tbody></table>
 <p>Jetzt ist i = 5, die Bedingung <code>5 ≤ 4</code> ist falsch, die Schleife endet. Ausgabe: <b>6</b> (2 + 4).</p>
-<div class="merke"><b>Tipp für die Prüfung:</b> Lege für jede Variable eine Spalte an und schreibe wirklich jeden Schritt auf. Die meisten Fehler passieren in der letzten Runde, wenn man die Abbruchbedingung nicht genau prüft.</div>`,
+<div class="merke"><b>Tipp für die Prüfung:</b> Lege für jede Variable eine Spalte an und schreibe wirklich jeden Schritt auf. Die meisten Fehler passieren in der letzten Runde, wenn man die Abbruchbedingung nicht genau prüft.</div>
+<p><b>Zweites Beispiel, mit Array:</b> <code>werte = [4, 9, 2]</code>. Gesucht ist das Maximum.</p>
+<pre>max ← werte[0]
+FÜR i ← 1 BIS 2
+  WENN werte[i] &gt; max DANN
+    max ← werte[i]
+  ENDE WENN
+ENDE FÜR
+AUSGABE max</pre>
+<table class="t"><thead><tr><th>i</th><th>werte[i]</th><th>werte[i] &gt; max?</th><th>max</th></tr></thead><tbody>
+<tr><td>vor der Schleife</td><td></td><td></td><td>4</td></tr>
+<tr><td>1</td><td>9</td><td>9 &gt; 4: ja</td><td>9</td></tr>
+<tr><td>2</td><td>2</td><td>2 &gt; 9: nein</td><td>9</td></tr></tbody></table>
+<p>Ausgabe: <b>9</b>.</p>`,
           check: {
             type: 'num',
             q: `Führe einen Schreibtischtest durch. Welcher Wert wird ausgegeben?<pre>x ← 1
@@ -1132,7 +1286,7 @@ ENDE FÜR</pre>`,
       id: 'l12',
       tk: 7,
       title: 'UML: Anwendungsfall-, Klassen- und Aktivitätsdiagramm',
-      min: 45,
+      min: 54,
       goal: 'Du kannst ein Anwendungsfalldiagramm, ein Klassendiagramm und ein Aktivitätsdiagramm lesen, ihre Elemente benennen und einfache Diagramme zu einer Situation selbst erstellen.',
       sum: [
         'UML (Unified Modeling Language) ist eine einheitliche grafische Sprache, um Software zu planen.',
@@ -1168,7 +1322,9 @@ ENDE FÜR</pre>`,
 <text x="40" y="155">Mitarbeiter</text><text x="300" y="30">Ticketsystem</text>
 <text x="220" y="74">Ticket erstellen</text><text x="420" y="74">Anmelden</text><text x="220" y="169">Screenshot anhängen</text>
 <text x="322" y="58" font-size="11">«include»</text><text x="262" y="124" font-size="11">«extend»</text></g></svg>
-<p>Gelesen: Der Mitarbeiter erstellt ein Ticket. Dafür muss er sich <b>immer</b> anmelden (include). <b>Manchmal</b> hängt er zusätzlich einen Screenshot an (extend). Der Pfeil zeigt bei include vom Basisfall weg, bei extend auf den Basisfall zu.</p>`,
+<p>Gelesen: Der Mitarbeiter erstellt ein Ticket. Dafür muss er sich <b>immer</b> anmelden (include). <b>Manchmal</b> hängt er zusätzlich einen Screenshot an (extend). Der Pfeil zeigt bei include vom Basisfall weg, bei extend auf den Basisfall zu.</p>
+<p><b>So zeichnest du es aus einem Text:</b></p>
+<ol><li>Systemgrenze zeichnen und benennen.</li><li>Personen und andere Systeme suchen, das sind die <b>Akteure</b>. Sie stehen außen.</li><li>Tätigkeiten (Verben) suchen, das sind die <b>Anwendungsfälle</b>. Sie stehen innen.</li><li>Akteure mit ihren Anwendungsfällen verbinden.</li><li>„immer“, „muss“ → include. „optional“, „bei Bedarf“ → extend.</li></ol>`,
           check: {
             type: 'mc',
             q: 'Beim Anwendungsfall „Bestellung aufgeben“ wird nur bei Neukunden zusätzlich „Kundenkonto anlegen“ ausgeführt. Welche Beziehung ist richtig?',
@@ -1200,7 +1356,12 @@ ENDE FÜR</pre>`,
 <table class="t"><thead><tr><th>Angabe</th><th>Bedeutung</th></tr></thead><tbody>
 <tr><td>1</td><td>genau eins</td></tr><tr><td>0..1</td><td>keins oder eins</td></tr>
 <tr><td>* oder 0..*</td><td>beliebig viele, auch keins</td></tr><tr><td>1..*</td><td>mindestens eins</td></tr></tbody></table>
-<div class="bsp">Kunde <b>1</b> ——— <b>0..*</b> Bestellung: Ein Kunde hat keine oder beliebig viele Bestellungen. Jede Bestellung gehört zu genau einem Kunden.</div>`,
+<div class="bsp">Kunde <b>1</b> ——— <b>0..*</b> Bestellung: Ein Kunde hat keine oder beliebig viele Bestellungen. Jede Bestellung gehört zu genau einem Kunden.</div>
+<div class="bsp"><b>Vom Text zum Klassendiagramm:</b> „Eine Abteilung hat einen Namen und mindestens einen Mitarbeiter. Jeder Mitarbeiter hat eine Personalnummer und gehört zu genau einer Abteilung.“<br>
+Hauptwörter mit eigenen Daten sind Klassen: <b>Abteilung</b>, <b>Mitarbeiter</b>.<br>
+Eigenschaften sind Attribute: <code>- name: String</code>, <code>- personalNr: Integer</code>.<br>
+Beziehung: Abteilung <b>1</b> ——— <b>1..*</b> Mitarbeiter.</div>
+<div class="fehler"><b>Typischer Fehler:</b> Die Multiplizitäten vertauschen. Die Zahl steht immer bei der Klasse, deren Objekte man zählt: „Eine Abteilung hat 1..* Mitarbeiter“, also steht 1..* bei Mitarbeiter.</div>`,
           check: {
             type: 'match',
             q: 'Ordne die Beziehung dem passenden Beispiel zu.',
@@ -1235,7 +1396,9 @@ ENDE FÜR</pre>`,
 <g fill="currentColor" font-size="12" text-anchor="middle">
 <text x="95" y="79">Name prüfen</text><text x="315" y="79">Link senden</text><text x="315" y="127">Fehler melden</text>
 <text x="240" y="68" font-size="11">[gefunden]</text><text x="225" y="117" font-size="11">[nicht gefunden]</text></g></svg>
-<p>Gelesen: Start, der Benutzername wird geprüft. Wird er gefunden, wird ein Link gesendet und der Ablauf endet. Sonst wird ein Fehler gemeldet.</p>`,
+<p>Gelesen: Start, der Benutzername wird geprüft. Wird er gefunden, wird ein Link gesendet und der Ablauf endet. Sonst wird ein Fehler gemeldet.</p>
+<div class="bsp"><b>Beispiel mit Gabelung:</b> Ein neuer Mitarbeiter fängt an. Nach dem Vertrag laufen zwei Dinge <b>gleichzeitig</b>: „Notebook einrichten“ und „Benutzerkonto anlegen“. Der erste dicke Balken teilt den Ablauf. Am zweiten Balken wird gewartet, bis <b>beide</b> fertig sind. Erst dann folgt „Mitarbeiter einweisen“.</div>
+<div class="fehler"><b>Typischer Fehler:</b> Raute und Balken verwechseln. Bei der Raute wird nur <b>ein</b> Weg genommen, beim Balken <b>alle</b>.</div>`,
           check: {
             type: 'mc',
             q: 'Welches Symbol im Aktivitätsdiagramm bedeutet, dass mehrere Aktionen gleichzeitig ablaufen?',
@@ -1252,7 +1415,7 @@ ENDE FÜR</pre>`,
       id: 'l13',
       tk: 7,
       title: 'Bildschirmmasken entwerfen: Ergonomie, CI und Barrierefreiheit',
-      min: 30,
+      min: 35,
       goal: 'Du kannst eine Eingabemaske nach den Grundsätzen der Softwareergonomie, der Corporate Identity und der Barrierefreiheit entwerfen und Mängel in einer Maske begründet benennen.',
       sum: [
         'Softwareergonomie nach DIN EN ISO 9241-110: Software soll zur Aufgabe passen, verständlich und fehlertolerant sein.',
@@ -1322,7 +1485,13 @@ ENDE FÜR</pre>`,
 <tr><td><b>bedienbar</b></td><td>alles mit der <b>Tastatur</b> erreichbar, sichtbarer Fokus, große Klickflächen, genug Zeit</td></tr>
 <tr><td><b>verständlich</b></td><td>einfache Sprache, jedes Feld hat eine <b>Beschriftung</b> (Label), klare Fehlermeldungen mit Lösung</td></tr>
 <tr><td><b>robust</b></td><td>sauberer Code, damit <b>Screenreader</b> und andere Hilfsmittel die Maske lesen können</td></tr></tbody></table>
-<div class="fehler"><b>Typische Mängel:</b> graue Schrift auf grauem Grund, Felder nur mit Platzhaltertext statt Beschriftung, Fehler nur als roter Rahmen, Funktionen nur mit der Maus erreichbar, CAPTCHA nur als Bild.</div>`,
+<div class="fehler"><b>Typische Mängel:</b> graue Schrift auf grauem Grund, Felder nur mit Platzhaltertext statt Beschriftung, Fehler nur als roter Rahmen, Funktionen nur mit der Maus erreichbar, CAPTCHA nur als Bild.</div>
+<div class="bsp"><b>Eine Maske verbessern:</b> Das Formular „Urlaub beantragen“ hat zwei Felder ohne Beschriftung und einen Knopf „OK“ in Hellgrau. Falsche Eingaben melden „Fehler 17“.<br>
+<b>Mangel 1:</b> keine Beschriftung → „Erster Urlaubstag (TT.MM.JJJJ)“ über das Feld schreiben.<br>
+<b>Mangel 2:</b> Knopf unklar und kontrastarm → „Antrag senden“ in dunkler Hausfarbe mit weißer Schrift.<br>
+<b>Mangel 3:</b> Meldung unverständlich → „Der letzte Urlaubstag muss nach dem ersten liegen.“<br>
+<b>Mangel 4:</b> kein Zurück → Knopf „Abbrechen“ ergänzen.</div>
+<p>In der Prüfung nennst du immer drei Dinge: den <b>Mangel</b>, <b>warum</b> er stört und die <b>Verbesserung</b>.</p>`,
           check: {
             type: 'multi',
             q: 'Welche Mängel verletzen die Barrierefreiheit einer Eingabemaske?',
@@ -1344,7 +1513,7 @@ ENDE FÜR</pre>`,
       id: 'l14',
       tk: 8,
       title: 'Relationale Datenbanken und einfache ER-Modelle',
-      min: 40,
+      min: 48,
       goal: 'Du kannst Grundbegriffe relationaler Datenbanken erklären, ein einfaches ER-Modell mit Entitäten, Attributen und Beziehungen erstellen, Kardinalitäten bestimmen und es in Tabellen mit Primär- und Fremdschlüsseln überführen.',
       sum: [
         'Relationale Datenbank: Daten in Tabellen (Relationen) aus Zeilen (Datensätze) und Spalten (Attribute).',
@@ -1368,7 +1537,16 @@ ENDE FÜR</pre>`,
 <tr><td><b>Primärschlüssel</b> (PK)</td><td>Attribut, das jeden Datensatz <b>eindeutig</b> kennzeichnet, z. B. KundenNr. Darf nicht leer und nicht doppelt sein.</td></tr>
 <tr><td><b>Fremdschlüssel</b> (FK)</td><td>Attribut, das auf den Primärschlüssel einer <b>anderen</b> Tabelle verweist und so die Tabellen verbindet</td></tr></tbody></table>
 <div class="bsp"><b>Kunde</b>(<u>KundenNr</u>, Name, Ort)<br><b>Bestellung</b>(<u>BestellNr</u>, Datum, <i>KundenNr</i>)<br>KundenNr in Bestellung ist der Fremdschlüssel. Jede Bestellung weiß so, zu welchem Kunden sie gehört.</div>
-<p><b>Warum mehrere Tabellen?</b> Steht der Kundenname in jeder Bestellung, gibt es <b>Redundanz</b> (doppelte Daten). Ändert sich die Adresse, muss man sie an vielen Stellen ändern, und vergisst man eine, sind die Daten widersprüchlich (Anomalie).</p>`,
+<p><b>Warum mehrere Tabellen?</b> Steht der Kundenname in jeder Bestellung, gibt es <b>Redundanz</b> (doppelte Daten). Ändert sich die Adresse, muss man sie an vielen Stellen ändern, und vergisst man eine, sind die Daten widersprüchlich (Anomalie).</p>
+<p><b>So sehen die Tabellen mit Daten aus:</b></p>
+<table class="t"><thead><tr><th>Kunde: KundenNr (PK)</th><th>Name</th><th>Ort</th></tr></thead><tbody>
+<tr><td>1</td><td>Keller GmbH</td><td>Köln</td></tr>
+<tr><td>2</td><td>Lenz KG</td><td>Bonn</td></tr></tbody></table>
+<table class="t"><thead><tr><th>Bestellung: BestellNr (PK)</th><th>Datum</th><th>KundenNr (FK)</th></tr></thead><tbody>
+<tr><td>501</td><td>03.02.</td><td>1</td></tr>
+<tr><td>502</td><td>04.02.</td><td>2</td></tr>
+<tr><td>503</td><td>09.02.</td><td>1</td></tr></tbody></table>
+<p>Kunde 1 hat zwei Bestellungen (501 und 503). Sein Name steht trotzdem nur <b>einmal</b> in der Datenbank. Eine Bestellung mit KundenNr 7 wäre ein Fehler, denn diesen Kunden gibt es nicht. Die Datenbank kann das verhindern (referenzielle Integrität).</p>`,
           check: {
             type: 'mc',
             q: 'Was ist ein Fremdschlüssel?',
@@ -1421,7 +1599,16 @@ ENDE FÜR</pre>`,
 <b>Kurs</b>(<u>KursNr</u>, Titel)<br>
 <b>Belegung</b>(<u><i>SchuelerNr</i>, <i>KursNr</i></u>, Note)<br>
 Die Note gehört weder zum Schüler allein noch zum Kurs allein, sondern zur Belegung.</div>
-<div class="merke"><b>So gehst du in der Prüfung vor:</b> 1. Substantive im Text als Entitäten finden. 2. Eigenschaften als Attribute, Schlüssel festlegen. 3. Verben als Beziehungen. 4. Für jede Beziehung beide Richtungen fragen: „Wie viele B hat ein A? Wie viele A hat ein B?“ 5. In Tabellen überführen.</div>`,
+<div class="merke"><b>So gehst du in der Prüfung vor:</b> 1. Substantive im Text als Entitäten finden. 2. Eigenschaften als Attribute, Schlüssel festlegen. 3. Verben als Beziehungen. 4. Für jede Beziehung beide Richtungen fragen: „Wie viele B hat ein A? Wie viele A hat ein B?“ 5. In Tabellen überführen.</div>
+<div class="bsp"><b>Komplettes Beispiel:</b> „Techniker reparieren Geräte. Ein Techniker repariert viele Geräte, ein Gerät kann von mehreren Technikern repariert werden. Zu jeder Reparatur wird das Datum notiert. Jedes Gerät gehört genau einem Kunden, ein Kunde kann viele Geräte haben.“<br>
+<b>Entitäten:</b> Techniker, Gerät, Kunde.<br>
+<b>Beziehungen:</b> Techniker – Gerät ist n:m, Kunde – Gerät ist 1:n.<br>
+<b>Tabellen:</b><br>
+Techniker(<u>TechnikerNr</u>, Name)<br>
+Kunde(<u>KundenNr</u>, Name)<br>
+Geraet(<u>GeraeteNr</u>, Bezeichnung, <i>KundenNr</i>)<br>
+Reparatur(<u>ReparaturNr</u>, <i>TechnikerNr</i>, <i>GeraeteNr</i>, Datum)<br>
+Die Zwischentabelle hat hier einen eigenen Schlüssel, weil derselbe Techniker dasselbe Gerät mehrmals reparieren kann.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Artikel kann in vielen Bestellungen vorkommen, eine Bestellung enthält viele Artikel. Wie setzt du das in Tabellen um?',
@@ -1808,7 +1995,7 @@ Die Note gehört weder zum Schüler allein noch zum Kurs allein, sondern zur Bel
       type: 'mc',
       q: 'Ein Kunde kauft einen gebrauchten PC und will die darauf vorhandene OEM-Windows-Lizenz auf seinen neuen Rechner übertragen. Was sagst du?',
       options: [
-        'Das geht nicht, die OEM-Lizenz ist an die ursprüngliche Hardware gebunden.',
+        'Nach den Lizenzbedingungen geht das nicht, die OEM-Lizenz ist an die ursprüngliche Hardware gebunden.',
         'Das geht immer, Lizenzen sind frei übertragbar.',
         'OEM-Lizenzen sind Open Source.',
         'Eine OEM-Lizenz gilt für beliebig viele Geräte.',
@@ -2544,6 +2731,213 @@ ENDE SOLANGE</pre>`,
       explain:
         'Drei Tabellen für die Entitätstypen und je eine Zwischentabelle für die beiden n:m-Beziehungen: 3 + 2 = 5.',
     },
+    {
+      id: 'qx1',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Welche Anforderung ist so formuliert, dass man sie bei der Abnahme prüfen kann?',
+      options: [
+        'Das Notebook soll schnell sein',
+        'Der Akku hält bei Büroarbeit mindestens 8 Stunden',
+        'Das Gerät soll modern aussehen',
+        'Es soll genug Speicher haben',
+      ],
+      answer: 1,
+      explain: 'Eine gute Anforderung ist messbar. „Schnell“, „modern“ und „genug“ versteht jeder anders.',
+    },
+    {
+      id: 'qx2',
+      tk: 1,
+      lv: 3,
+      type: 'mc',
+      q: 'Ein PC hat die Adresse 192.168.5.100/27. Wie lautet seine Netzadresse?',
+      options: ['192.168.5.0', '192.168.5.64', '192.168.5.96', '192.168.5.100'],
+      answer: 2,
+      explain:
+        '/27 = 255.255.255.224, Schrittweite 256 − 224 = 32. Netze: .0, .32, .64, .96, .128 … 100 liegt zwischen 96 und 127, also 192.168.5.96.',
+    },
+    {
+      id: 'qx3',
+      tk: 1,
+      lv: 3,
+      type: 'mc',
+      q: 'Ein PC mit 10.0.4.20/24 erreicht den Drucker 10.0.4.50, aber keine Webseite und keine IP im Internet. Eingetragenes Gateway: 10.0.40.1. Was ist falsch?',
+      options: [
+        'Der DNS-Server fehlt',
+        'Das Gateway liegt nicht im eigenen Netz',
+        'Der Drucker blockiert das Netz',
+        'Die IP-Adresse ist öffentlich',
+      ],
+      answer: 1,
+      explain:
+        'Das Gateway 10.0.40.1 liegt nicht im Netz 10.0.4.0/24. Richtig wäre zum Beispiel 10.0.4.1. Der Drucker geht, weil er im selben Netz ist.',
+    },
+    {
+      id: 'qx4',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Du willst eine 6 GB große Videodatei auf einem USB-Stick zwischen Windows und macOS austauschen. Welches Dateisystem passt?',
+      options: ['FAT32', 'exFAT', 'ext4', 'NTFS'],
+      answer: 1,
+      explain:
+        'FAT32 speichert höchstens 4 GiB pro Datei. exFAT kann größere Dateien und wird von beiden Systemen gelesen und beschrieben. macOS kann NTFS ohne Zusatzprogramm nur lesen.',
+    },
+    {
+      id: 'qx5',
+      tk: 2,
+      lv: 2,
+      type: 'multi',
+      q: 'Ein Außendienst-Notebook könnte gestohlen werden. Welche Maßnahmen schützen die Daten darauf?',
+      options: [
+        'Datenträger verschlüsseln',
+        'Bildschirmsperre mit starkem Passwort',
+        'Fernlöschung über eine Geräteverwaltung (MDM)',
+        'größerer Monitor',
+      ],
+      answer: [0, 1, 2],
+      explain:
+        'Verschlüsselung, Sperre und Fernlöschung schützen die Daten. Ein größerer Monitor hat damit nichts zu tun.',
+    },
+    {
+      id: 'qx6',
+      tk: 4,
+      lv: 3,
+      type: 'num',
+      q: 'In einem Callcenter arbeiten 90 Personen in drei Schichten zu je 30 an 30 PCs. Es gibt Lizenzen pro Benutzer oder pro Gerät zum gleichen Preis. Wie viele Lizenzen brauchst du mindestens?',
+      answer: 30,
+      tol: 0,
+      unit: 'Lizenzen',
+      explain: 'Pro Benutzer wären es 90, pro Gerät nur 30. Gerätelizenzen sind hier günstiger.',
+    },
+    {
+      id: 'qx7',
+      tk: 5,
+      lv: 2,
+      type: 'num',
+      q: 'ls -l zeigt für eine Datei die Rechte -rw-r-----. Welcher chmod-Zahl entspricht das?',
+      answer: 640,
+      tol: 0,
+      explain: 'Besitzer rw- = 4 + 2 = 6, Gruppe r-- = 4, andere --- = 0. Also 640.',
+    },
+    {
+      id: 'qx8',
+      tk: 5,
+      lv: 1,
+      type: 'mc',
+      q: 'Du bist unter Linux im Ordner /home/anna/bilder. In welchen Ordner bringt dich cd ..?',
+      options: ['/home/anna', '/home', '/', '/home/anna/bilder/..txt'],
+      answer: 0,
+      explain: '.. steht für den übergeordneten Ordner, also /home/anna.',
+    },
+    {
+      id: 'qx9',
+      tk: 5,
+      lv: 3,
+      type: 'mc',
+      q: 'Nach dem Einbau eines Druckers mit fester IP-Adresse meldet ein PC einen IP-Adresskonflikt. Was ist die wahrscheinlichste Ursache?',
+      options: [
+        'Der DNS-Server ist aus',
+        'Die feste Adresse liegt im DHCP-Bereich und wurde doppelt vergeben',
+        'Das Kabel ist zu lang',
+        'Der Drucker hat keinen Toner',
+      ],
+      answer: 1,
+      explain:
+        'Liegt die feste Adresse im DHCP-Bereich, kann der Server sie noch einmal vergeben. Man wählt eine Adresse außerhalb des Bereichs oder legt eine Reservierung an.',
+    },
+    {
+      id: 'qx10',
+      tk: 6,
+      lv: 2,
+      type: 'num',
+      q: 'Was ist das Ergebnis von 17 MOD 5?',
+      answer: 2,
+      tol: 0,
+      explain: '5 passt dreimal in 17 (15), der Rest ist 2.',
+    },
+    {
+      id: 'qx11',
+      tk: 6,
+      lv: 3,
+      type: 'num',
+      q: 'Welcher Rabatt wird bei betrag = 1200 gesetzt?<pre>WENN betrag ≥ 500 DANN\n  rabatt ← 5\nSONST WENN betrag ≥ 1000 DANN\n  rabatt ← 10\nSONST\n  rabatt ← 0\nENDE WENN</pre>',
+      answer: 5,
+      tol: 0,
+      explain:
+        '1200 ≥ 500 ist schon wahr, also wird 5 gesetzt. Der zweite Zweig wird nie erreicht. Das ist ein logischer Fehler: Die größere Grenze muss zuerst geprüft werden.',
+    },
+    {
+      id: 'qx12',
+      tk: 6,
+      lv: 2,
+      type: 'mc',
+      q: 'Wie oft wird „Test“ ausgegeben?<pre>i ← 5\nMACHE\n  AUSGABE "Test"\n  i ← i + 1\nSOLANGE i ≤ 3</pre>',
+      options: ['nie', 'einmal', 'dreimal', 'endlos'],
+      answer: 1,
+      explain: 'Die Schleife ist fußgesteuert: Sie läuft einmal, dann ist i = 6 und die Bedingung falsch.',
+    },
+    {
+      id: 'qx13',
+      tk: 7,
+      lv: 3,
+      type: 'num',
+      q: 'werte = [3, 8, 5, 8]. Was wird ausgegeben?<pre>z ← 0\nFÜR i ← 0 BIS 3\n  WENN werte[i] = 8 DANN\n    z ← z + i\n  ENDE WENN\nENDE FÜR\nAUSGABE z</pre>',
+      answer: 4,
+      tol: 0,
+      explain: 'Die 8 steht an Index 1 und 3. Addiert wird der Index i, nicht der Wert: 1 + 3 = 4.',
+    },
+    {
+      id: 'qx14',
+      tk: 7,
+      lv: 2,
+      type: 'match',
+      q: 'Welche Struktur im Pseudocode passt zu der Formulierung im Aufgabentext?',
+      pairs: [
+        ['Für jeden Artikel im Lager …', 'Zählschleife (FÜR)'],
+        ['Falls der Bestand unter 10 liegt …', 'Verzweigung (WENN)'],
+        ['Eingabe wiederholen, bis sie gültig ist …', 'fußgesteuerte Schleife'],
+      ],
+      explain:
+        '„Für jeden“ heißt feste Anzahl. „Falls“ ist eine Verzweigung. „So lange wiederholen, bis“ mit mindestens einer Eingabe ist fußgesteuert.',
+    },
+    {
+      id: 'qx15',
+      tk: 7,
+      lv: 3,
+      type: 'mc',
+      q: '„Eine Rechnung hat mindestens eine Position. Jede Position gehört zu genau einer Rechnung.“ Welche Multiplizitäten sind richtig?',
+      options: [
+        'Rechnung 1 — 1..* Position',
+        'Rechnung 1..* — 1 Position',
+        'Rechnung 0..1 — 0..* Position',
+        'Rechnung * — * Position',
+      ],
+      answer: 0,
+      explain:
+        'Man fragt: Wie viele Positionen hat eine Rechnung? 1..*, das steht bei Position. Wie viele Rechnungen hat eine Position? 1, das steht bei Rechnung.',
+    },
+    {
+      id: 'qx16',
+      tk: 7,
+      lv: 2,
+      type: 'mc',
+      q: 'Im Aktivitätsdiagramm müssen „Konto anlegen“ und „Notebook einrichten“ beide fertig sein, bevor es weitergeht. Was zeichnest du davor und danach?',
+      options: ['zwei Rauten', 'zwei dicke Balken (Gabelung und Vereinigung)', 'zwei Endknoten', 'zwei Akteure'],
+      answer: 1,
+      explain: 'Gabelung und Vereinigung sind dicke Balken. Bei der Raute würde nur einer der Wege genommen.',
+    },
+    {
+      id: 'qx17',
+      tk: 8,
+      lv: 3,
+      type: 'mc',
+      q: 'Die Tabelle Bestellung enthält eine KundenNr 99. In der Tabelle Kunde gibt es keine 99. Welche Regel ist verletzt?',
+      options: ['Referenzielle Integrität', 'Softwareergonomie', 'Copyleft', 'Kapselung'],
+      answer: 0,
+      explain: 'Referenzielle Integrität: Jeder Fremdschlüssel muss auf einen vorhandenen Datensatz zeigen.',
+    },
   ],
   cards: [
     {
@@ -2796,22 +3190,83 @@ ENDE SOLANGE</pre>`,
       f: '1:n und n:m in Tabellen?',
       b: '1:n: Fremdschlüssel auf die n-Seite. n:m: Zwischentabelle mit beiden Fremdschlüsseln.',
     },
+    {
+      id: 'cx1',
+      tk: 1,
+      f: 'Netzadresse schnell finden?',
+      b: 'Schrittweite = 256 − letzte Zahl der Maske. Das Netz beginnt beim größten Vielfachen, das nicht über der Adresse liegt. Beispiel .77/26: Schritt 64, Netz .64.',
+    },
+    {
+      id: 'cx2',
+      tk: 1,
+      f: 'FAT32, exFAT, NTFS, ext4?',
+      b: 'FAT32: höchstens 4 GiB pro Datei. exFAT: große Dateien auf USB-Sticks. NTFS: Windows mit Rechten. ext4: Linux mit Rechten.',
+    },
+    {
+      id: 'cx3',
+      tk: 1,
+      f: 'Woran erkennt man eine gute Anforderung?',
+      b: 'Sie ist messbar. „Akku mindestens 8 Stunden“ statt „langer Akku“.',
+    },
+    {
+      id: 'cx4',
+      tk: 4,
+      f: 'Unter- und Überlizenzierung?',
+      b: 'Unter: mehr Installationen als Lizenzen, ein Verstoß. Über: bezahlte Lizenzen, die niemand nutzt.',
+    },
+    { id: 'cx5', tk: 5, f: '-rwxr-x--- als Zahl?', b: 'Besitzer 7, Gruppe 5, andere 0: chmod 750.' },
+    {
+      id: 'cx6',
+      tk: 5,
+      f: 'IP-Konflikt: Ursache?',
+      b: 'Zwei Geräte haben dieselbe Adresse, oft weil eine feste Adresse im DHCP-Bereich liegt.',
+    },
+    { id: 'cx7', tk: 6, f: 'MOD und DIV?', b: 'DIV: ganzzahlige Division (7 DIV 2 = 3). MOD: Rest (7 MOD 2 = 1).' },
+    {
+      id: 'cx8',
+      tk: 7,
+      f: 'Raute oder Balken im Aktivitätsdiagramm?',
+      b: 'Raute: nur ein Weg wird genommen. Balken: alle Wege laufen gleichzeitig.',
+    },
+    {
+      id: 'cx9',
+      tk: 8,
+      f: 'Referenzielle Integrität?',
+      b: 'Jeder Fremdschlüssel zeigt auf einen Datensatz, den es wirklich gibt.',
+    },
   ],
   map: {
-    l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3', 'q10'],
-    l2: ['c5', 'c6', 'c7', 'c8', 'c9', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'],
-    l3: ['c10', 'c11', 'c12', 'c13', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17'],
+    l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3', 'q10', 'qx1', 'cx3'],
+    l2: ['c5', 'c6', 'c7', 'c8', 'c9', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'qx2', 'qx3', 'qx4', 'cx1', 'cx2'],
+    l3: ['c10', 'c11', 'c12', 'c13', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'qx5'],
     l4: ['c14', 'c15', 'c16', 'c17', 'c18', 'q18', 'q19', 'q20', 'q21', 'q22', 'q23', 'q24'],
-    l5: ['c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31', 'q32'],
-    l6: ['c25', 'c26', 'c27', 'c28', 'q33', 'q34', 'q35', 'q42', 'q44'],
-    l7: ['c29', 'c30', 'c31', 'c32', 'q36', 'q37', 'q38', 'q39', 'q40', 'q41', 'q43'],
+    l5: [
+      'c19',
+      'c20',
+      'c21',
+      'c22',
+      'c23',
+      'c24',
+      'q25',
+      'q26',
+      'q27',
+      'q28',
+      'q29',
+      'q30',
+      'q31',
+      'q32',
+      'qx6',
+      'cx4',
+    ],
+    l6: ['c25', 'c26', 'c27', 'c28', 'q33', 'q34', 'q35', 'q42', 'q44', 'qx7', 'qx8', 'cx5'],
+    l7: ['c29', 'c30', 'c31', 'c32', 'q36', 'q37', 'q38', 'q39', 'q40', 'q41', 'q43', 'qx9', 'cx6'],
     l8: ['c33', 'c34', 'c35', 'q45', 'q46', 'q54'],
-    l9: ['c36', 'c37', 'q47', 'q48', 'q49'],
+    l9: ['c36', 'c37', 'q47', 'q48', 'q49', 'qx10', 'qx11', 'qx12', 'cx7'],
     l10: ['c38', 'c39', 'c40', 'q50', 'q51', 'q52', 'q53', 'q55', 'q56'],
-    l11: ['c41', 'c42', 'q57', 'q58', 'q59', 'q60', 'q61'],
-    l12: ['c43', 'c44', 'c45', 'q62', 'q63', 'q64', 'q65', 'q66'],
+    l11: ['c41', 'c42', 'q57', 'q58', 'q59', 'q60', 'q61', 'qx13', 'qx14'],
+    l12: ['c43', 'c44', 'c45', 'q62', 'q63', 'q64', 'q65', 'q66', 'qx15', 'qx16', 'cx8'],
     l13: ['c46', 'c47', 'q67', 'q68', 'q69', 'q70', 'q71'],
-    l14: ['c48', 'c49', 'c50', 'q72', 'q73', 'q74', 'q75', 'q76', 'q77', 'q78', 'q79'],
+    l14: ['c48', 'c49', 'c50', 'q72', 'q73', 'q74', 'q75', 'q76', 'q77', 'q78', 'q79', 'qx17', 'cx9'],
   },
 };
 

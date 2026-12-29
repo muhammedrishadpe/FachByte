@@ -105,7 +105,8 @@ const fk03: FkContent = {
 <tr><td>Blindheit</td><td>Screenreader mit Sprachausgabe, Braillezeile, vollständige Tastaturbedienung</td></tr>
 <tr><td>Hörbehinderung</td><td>Untertitel, visuelle Signale statt Töne, Headset mit Verstärkung</td></tr>
 <tr><td>motorische Einschränkung</td><td>Spracheingabe, große oder spezielle Tastatur, Trackball, Kopf- oder Augensteuerung</td></tr></tbody></table>
-<p>Einstellungen auf Webseiten und im Betriebssystem: Schriftgröße, Kontrastmodus, Bildschirmlupe, Bildschirmtastatur, Sprachsteuerung, Animationen reduzieren.</p>`,
+<p>Einstellungen auf Webseiten und im Betriebssystem: Schriftgröße, Kontrastmodus, Bildschirmlupe, Bildschirmtastatur, Sprachsteuerung, Animationen reduzieren.</p>
+<div class="bsp"><b>Beispiel aus dem Alltag:</b> Ein Formular zeigt Pflichtfelder nur mit roter Farbe an. Wer Rot und Grün nicht unterscheiden kann, sieht das nicht. Lösung: zusätzlich ein Sternchen und der Text „Pflichtfeld“.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Mitarbeiter ist blind. Welche Lösung hilft ihm am meisten am PC?',
@@ -128,7 +129,7 @@ const fk03: FkContent = {
 <li><b>Recyclingfähigkeit:</b> sortenreine Materialien, Rücknahme durch den Hersteller (in Deutschland regelt das Elektro- und Elektronikgerätegesetz, ElektroG, die Rücknahme)</li>
 <li><b>Verpackung</b> und Transportwege</li></ul>
 <p>Umweltsiegel helfen beim Vergleich. Sie stehen ausführlich in der Lektion zu Energie und Leistung.</p>
-<div class="merke"><b>Merke:</b> Das längste genutzte Gerät ist oft das umweltfreundlichste, weil der größte Teil der Umweltbelastung bei der Herstellung entsteht.</div>`,
+<div class="merke"><b>Merke:</b> Das am längsten genutzte Gerät ist oft das umweltfreundlichste, weil der größte Teil der Umweltbelastung bei der Herstellung entsteht.</div>`,
           check: {
             type: 'mc',
             q: 'Welche Maßnahme verbessert die Ökobilanz eines Notebooks am stärksten?',
@@ -150,7 +151,7 @@ const fk03: FkContent = {
       id: 'l2',
       tk: 1,
       title: 'Hardware: PC-Komponenten und Netzwerkgeräte',
-      min: 40,
+      min: 55,
       goal: 'Du kennst die Komponenten eines PCs und die wichtigsten Netzwerkgeräte, ihre Kenngrößen und weißt, worauf es bei der Auswahl ankommt.',
       sum: [
         'CPU: Kerne, Threads, Takt, Cache, TDP; GHz nur innerhalb einer Architektur vergleichbar.',
@@ -175,7 +176,13 @@ const fk03: FkContent = {
 <tr><td>TDP</td><td>Thermal Design Power in Watt: wie viel Wärme die Kühlung abführen muss, ein Hinweis auf den Stromverbrauch</td></tr>
 <tr><td>Architektur</td><td>x86-64 (Intel, AMD) oder ARM (z. B. Apple M-Chips, Smartphones)</td></tr>
 <tr><td>Sockel</td><td>muss zum Mainboard passen</td></tr></tbody></table>
-<div class="fehler"><b>Typischer Fehler:</b> „Mehr GHz ist immer schneller.“ Eine moderne CPU mit 3,5 GHz kann deutlich schneller sein als eine alte mit 4,0 GHz, weil sie pro Takt mehr Arbeit erledigt.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> „Mehr GHz ist immer schneller.“ Eine moderne CPU mit 3,5 GHz kann deutlich schneller sein als eine alte mit 4,0 GHz, weil sie pro Takt mehr Arbeit erledigt.</div>
+<p><b>Was heißt das für die Auswahl?</b></p>
+<table class="t"><thead><tr><th>Arbeitsplatz</th><th>Wichtig bei der CPU</th></tr></thead><tbody>
+<tr><td>Büro (Office, Browser)</td><td>4 bis 6 Kerne reichen, niedrige TDP: leise und sparsam</td></tr>
+<tr><td>Softwareentwicklung, virtuelle Maschinen</td><td>viele Kerne, Virtualisierung wird unterstützt</td></tr>
+<tr><td>CAD, einzelne schwere Programme</td><td>hohe Leistung pro Kern</td></tr>
+<tr><td>Notebook unterwegs</td><td>niedrige TDP für lange Akkulaufzeit</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Eine CPU hat 6 Kerne und SMT. Wie viele Threads kann sie gleichzeitig bearbeiten?',
@@ -192,7 +199,9 @@ const fk03: FkContent = {
 <li><b>Kapazität:</b> 8 GB für einfache Büroarbeit knapp, 16 GB üblich, 32 GB und mehr für Entwicklung, CAD, Videoschnitt</li>
 <li><b>Datenrate</b> in MT/s (z. B. DDR5-5600) und <b>Latenz</b> (CL)</li>
 <li><b>Dual-Channel:</b> zwei gleiche Module sind schneller als eins</li>
-<li><b>ECC-RAM</b> erkennt und korrigiert Speicherfehler, üblich in Servern</li></ul>`,
+<li><b>ECC-RAM</b> erkennt und korrigiert Speicherfehler, üblich in Servern</li></ul>
+<div class="bsp"><b>Beispiel Aufrüsten:</b> Ein PC hat 8 GB RAM (1 Modul DDR4) und zwei Steckplätze. Er ist langsam, wenn viele Programme offen sind. Vor dem Kauf prüfst du: Ist ein Steckplatz frei? Welcher Typ passt (DDR4, nicht DDR5)? Wie viel RAM erlaubt das Mainboard? Lösung: ein zweites gleiches Modul mit 8 GB. Das ergibt 16 GB und Dual-Channel.</div>
+<p><b>RAM oder SSD?</b> Der RAM ist der Schreibtisch: klein, schnell, wird jeden Abend leer. Die SSD ist der Schrank: groß, langsamer, behält alles.</p>`,
           check: {
             type: 'mc',
             q: 'Was bedeutet „RAM ist flüchtig“?',
@@ -233,7 +242,8 @@ const fk03: FkContent = {
 <ul><li><b>Leistung</b> in Watt: Summe aller Komponenten plus Reserve (etwa 20–30 %)</li>
 <li><b>Wirkungsgrad:</b> Ein Teil der Energie wird zu Wärme. Das Siegel <b>80 PLUS</b> (Bronze, Silber, Gold, Platinum, Titanium) zeigt die Effizienz.</li>
 <li>Anschlüsse und Formfaktor, leiser Lüfter</li></ul>
-<p>Die <b>Grafikkarte (GPU)</b> berechnet die Bildausgabe. <b>Integrierte</b> Grafik (in der CPU) reicht für Büroarbeit. Eine <b>dedizierte</b> Grafikkarte mit eigenem Grafikspeicher (VRAM) braucht man für CAD, Videoschnitt, Spiele und KI-Anwendungen. Kenngrößen: VRAM in GB, Recheneinheiten, Anschlüsse (HDMI, DisplayPort), Stromverbrauch.</p>`,
+<p>Die <b>Grafikkarte (GPU)</b> berechnet die Bildausgabe. <b>Integrierte</b> Grafik (in der CPU) reicht für Büroarbeit. Eine <b>dedizierte</b> Grafikkarte mit eigenem Grafikspeicher (VRAM) braucht man für CAD, Videoschnitt, Spiele und KI-Anwendungen. Kenngrößen: VRAM in GB, Recheneinheiten, Anschlüsse (HDMI, DisplayPort), Stromverbrauch.</p>
+<div class="bsp"><b>Beispiel Netzteil auswählen:</b> CPU 125 W, Grafikkarte 220 W, Mainboard, RAM, SSD und Lüfter zusammen 75 W. Summe: 420 W. Mit 25 % Reserve: 420 × 1,25 = 525 W. Du wählst die nächste Größe, zum Beispiel <b>550 W</b>.</div>`,
           check: {
             type: 'mc',
             q: 'Eine Sachbearbeiterin arbeitet nur mit Office und Browser. Braucht sie eine dedizierte Grafikkarte?',
@@ -262,7 +272,16 @@ const fk03: FkContent = {
 <tr><td>USB 3.2 Gen 2</td><td>10 Gbit/s</td></tr>
 <tr><td>USB 3.2 Gen 2×2</td><td>20 Gbit/s</td></tr>
 <tr><td>USB4 / Thunderbolt 4</td><td>40 Gbit/s</td></tr></tbody></table>
-<div class="merke"><b>Merke:</b> Datenraten von Schnittstellen und Netzwerken werden in <b>Bit</b> pro Sekunde angegeben, Dateigrößen in <b>Byte</b>. Für Rechnungen musst du umrechnen: 1 Byte = 8 Bit.</div>`,
+<div class="merke"><b>Merke:</b> Datenraten von Schnittstellen und Netzwerken werden in <b>Bit</b> pro Sekunde angegeben, Dateigrößen in <b>Byte</b>. Für Rechnungen musst du umrechnen: 1 Byte = 8 Bit.</div>
+<p><b>Drucker auswählen:</b></p>
+<table class="t"><thead><tr><th>Druckerart</th><th>So druckt er</th><th>Stärken</th><th>Schwächen</th></tr></thead><tbody>
+<tr><td>Laserdrucker</td><td>Toner (Pulver) wird mit Hitze fixiert</td><td>schnell, wischfest, günstig bei vielen Textseiten</td><td>teurer im Kauf, schwächer bei Fotos</td></tr>
+<tr><td>Tintenstrahldrucker</td><td>sprüht feine Tintentropfen</td><td>günstig im Kauf, gute Fotos</td><td>Tinte kann eintrocknen, Seite je nach Modell teuer</td></tr>
+<tr><td>Thermodrucker</td><td>Hitze färbt Spezialpapier oder überträgt Farbe von einem Band</td><td>klein, leise, gut für Etiketten und Kassenbons</td><td>Spezialpapier, Schrift verblasst oft</td></tr>
+<tr><td>Nadeldrucker</td><td>Nadeln schlagen auf ein Farbband</td><td>druckt Durchschläge</td><td>laut, langsam</td></tr></tbody></table>
+<p>Kenngrößen: Seiten pro Minute, Auflösung in dpi, Kosten pro Seite, automatischer Duplexdruck (beidseitig), Anschluss (USB, LAN, WLAN).</p>
+<p><b>Anschlüsse:</b> <b>HDMI</b> und <b>DisplayPort</b> übertragen Bild und Ton. <b>USB-C</b> ist nur die <i>Form</i> des Steckers. Je nach Gerät überträgt er Daten, Bild (DisplayPort über USB-C) und Strom (USB Power Delivery). So kann ein Notebook mit einem einzigen Kabel an der Dockingstation hängen.</p>
+<div class="fehler"><b>Typischer Fehler:</b> „USB-C ist immer schnell.“ Der Stecker sagt nichts über die Geschwindigkeit. Es gibt USB-C-Anschlüsse, die nur USB 2.0 können. Immer ins Datenblatt sehen.</div>`,
           check: {
             type: 'mc',
             q: 'Welches Gerät ist ein reines Eingabegerät?',
@@ -282,7 +301,13 @@ const fk03: FkContent = {
 <tr><td>Gateway</td><td>3 bis 7</td><td>Übergang zwischen Netzen, oft mit Übersetzung zwischen Protokollen. Im Alltag heißt der Router ins Internet „Standardgateway“.</td></tr></tbody></table>
 <p>Die Schichtnummern beziehen sich auf das OSI-Modell, das du in Lektion 4 genau kennenlernst.</p>
 <p>Ein <b>Layer-3-Switch</b> kann zusätzlich routen. Ein <b>WLAN-Router</b> für zu Hause vereint Router, Switch, Access Point, DHCP-Server und Firewall in einem Gerät.</p>
-<div class="fehler"><b>Typischer Fehler:</b> Switch und Router verwechseln. Merksatz: Der Switch bleibt <i>im</i> Netz (MAC), der Router verbindet <i>zwischen</i> Netzen (IP).</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Switch und Router verwechseln. Merksatz: Der Switch bleibt <i>im</i> Netz (MAC), der Router verbindet <i>zwischen</i> Netzen (IP).</div>
+<p><b>Weitere Geräte:</b></p>
+<ul><li><b>Modem:</b> wandelt das Signal der Leitung (DSL, Kabel) in Netzwerkdaten um. Oft ist es im Router eingebaut.</li>
+<li><b>Firewall:</b> prüft den Datenverkehr nach Regeln und sperrt Unerlaubtes.</li>
+<li><b>Repeater:</b> verstärkt ein Signal und vergrößert so die Reichweite, zum Beispiel im WLAN.</li>
+<li><b>Managed Switch:</b> lässt sich einstellen, zum Beispiel für getrennte Netze (VLAN). Ein <b>Unmanaged Switch</b> arbeitet ohne Einstellungen.</li></ul>
+<p><b>MAC-Adresse und IP-Adresse:</b> Die MAC-Adresse gehört fest zur Netzwerkkarte und hat 48 Bit, zum Beispiel <code>3C:52:82:1A:0B:7F</code>. Sie gilt nur im eigenen Netz. Die IP-Adresse hängt vom Netz ab, in dem das Gerät gerade ist. Vergleich: Die MAC-Adresse ist wie dein Name, die IP-Adresse wie deine Postanschrift.</p>`,
           check: {
             type: 'mc',
             q: 'Welches Gerät verbindet das Firmennetz mit dem Internet und arbeitet mit IP-Adressen?',
@@ -299,7 +324,7 @@ const fk03: FkContent = {
       id: 'l5',
       tk: 1,
       title: 'Software, Cloud, KI und virtuelle Desktops',
-      min: 30,
+      min: 40,
       goal: 'Du kannst Softwarearten unterscheiden, Cloud-Modelle erklären und kennst KI-Software und virtuelle Desktops.',
       sum: [
         'Systemsoftware betreibt die Hardware, Standardsoftware ist für viele gleich, Branchensoftware (ERP, SCM, CRM) für bestimmte Prozesse.',
@@ -341,7 +366,14 @@ const fk03: FkContent = {
 <tr><td>DaaS (Desktop as a Service)</td><td>kompletter Arbeitsplatz-Desktop aus der Cloud</td><td>Cloud-PC</td></tr></tbody></table>
 <p>Bereitstellungsmodelle: <b>Public Cloud</b> (für alle), <b>Private Cloud</b> (nur ein Unternehmen), <b>Hybrid Cloud</b> (Mischung).</p>
 <ul><li><b>Vorteile:</b> schnell skalierbar, Bezahlung nach Nutzung (Pay-per-Use), keine eigene Hardware, Zugriff von überall</li>
-<li><b>Nachteile:</b> abhängig von Internetverbindung und Anbieter (Vendor-Lock-in), laufende Kosten, Datenschutz: Serverstandort und DSGVO prüfen, Vertrag zur Auftragsverarbeitung (AVV) nötig</li></ul>`,
+<li><b>Nachteile:</b> abhängig von Internetverbindung und Anbieter (Vendor-Lock-in), laufende Kosten, Datenschutz: Serverstandort und DSGVO prüfen, Vertrag zur Auftragsverarbeitung (AVV) nötig</li></ul>
+<p><b>Wer kümmert sich um was?</b></p>
+<table class="t"><thead><tr><th>Aufgabe</th><th>eigener Server</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>
+<tr><td>Gebäude, Strom, Hardware</td><td>du</td><td>Anbieter</td><td>Anbieter</td><td>Anbieter</td></tr>
+<tr><td>Betriebssystem und Updates</td><td>du</td><td>du</td><td>Anbieter</td><td>Anbieter</td></tr>
+<tr><td>Anwendung</td><td>du</td><td>du</td><td>du</td><td>Anbieter</td></tr>
+<tr><td>eigene Daten und Benutzerrechte</td><td>du</td><td>du</td><td>du</td><td>du</td></tr></tbody></table>
+<div class="merke"><b>Merke:</b> Für die eigenen Daten und Zugriffsrechte bist du in jedem Modell selbst verantwortlich.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Kunde will ein fertiges Buchhaltungsprogramm im Browser nutzen, ohne sich um Server oder Updates zu kümmern. Welches Modell ist das?',
@@ -358,7 +390,13 @@ const fk03: FkContent = {
 <li><b>Vorteile:</b> zentrale Verwaltung und Updates, Daten verlassen das Rechenzentrum nicht, schneller Austausch defekter Endgeräte</li>
 <li><b>Nachteile:</b> ohne Netzwerk kein Arbeiten, Server muss leistungsstark sein</li></ul>
 <p><b>KI-Software</b> sind Programme, die mit künstlicher Intelligenz arbeiten: Chat-Assistenten auf Basis großer Sprachmodelle, Übersetzung, Bild- und Spracherkennung, Code-Assistenten. Bei der Auswahl prüfst du:</p>
-<ul><li>Datenschutz: Wohin gehen die Eingaben? Werden sie zum Training genutzt?</li><li>Zuverlässigkeit: KI kann falsche Antworten erzeugen („Halluzinationen“), Ergebnisse müssen geprüft werden.</li><li>Kosten und Lizenz, Betrieb lokal oder in der Cloud</li><li>Rechtliche Vorgaben, z. B. die EU-KI-Verordnung (AI Act)</li></ul>`,
+<ul><li>Datenschutz: Wohin gehen die Eingaben? Werden sie zum Training genutzt?</li><li>Zuverlässigkeit: KI kann falsche Antworten erzeugen („Halluzinationen“), Ergebnisse müssen geprüft werden.</li><li>Kosten und Lizenz, Betrieb lokal oder in der Cloud</li><li>Rechtliche Vorgaben, z. B. die EU-KI-Verordnung (AI Act)</li></ul>
+<p>Der <b>AI Act</b> teilt KI nach Risiko ein:</p>
+<table class="t"><thead><tr><th>Risiko</th><th>Folge</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>unannehmbar</td><td>verboten</td><td>Bewertung von Menschen nach ihrem Verhalten (Social Scoring)</td></tr>
+<tr><td>hoch</td><td>strenge Pflichten, menschliche Aufsicht</td><td>KI wählt Bewerber aus</td></tr>
+<tr><td>begrenzt</td><td>Transparenz: Nutzer müssen wissen, dass es KI ist</td><td>Chatbot im Support</td></tr>
+<tr><td>minimal</td><td>keine besonderen Pflichten</td><td>Spamfilter</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Was ist ein Thin Client?',
@@ -380,7 +418,7 @@ const fk03: FkContent = {
       id: 'l4',
       tk: 2,
       title: 'Kommunikation, Client-Server, Domäne und OSI-Modell',
-      min: 40,
+      min: 52,
       goal: 'Du kennst typische IT-Systeme im Unternehmen, kannst Client-Server und Domäne erklären, die 7 OSI-Schichten nennen und Protokolle zuordnen.',
       sum: [
         'Kommunikationssysteme: Videokonferenz, Chat, VoIP; mobile Geräte werden per MDM verwaltet.',
@@ -400,7 +438,15 @@ const fk03: FkContent = {
 <p>Anforderungen an einen <b>Videokonferenz-Arbeitsplatz</b>: Webcam, Headset mit Mikrofon (Geräuschunterdrückung), stabile Internetverbindung mit ausreichend Upload, Datenschutz (Anbieter, Serverstandort, Verschlüsselung).</p>
 <p><b>Mobile Geräte</b> (Smartphone, Tablet) werden im Unternehmen mit <b>Mobile Device Management (MDM)</b> verwaltet: Apps verteilen, Sicherheitsrichtlinien setzen, verlorene Geräte sperren oder löschen.</p>
 <ul><li><b>BYOD</b> (Bring Your Own Device): Mitarbeitende nutzen private Geräte. Günstig, aber schwer abzusichern, private und dienstliche Daten müssen getrennt werden.</li>
-<li><b>Firmengeräte:</b> mehr Kontrolle, höhere Kosten</li></ul>`,
+<li><b>Firmengeräte:</b> mehr Kontrolle, höhere Kosten</li></ul>
+<p><b>Welches System passt wofür?</b></p>
+<table class="t"><thead><tr><th>System</th><th>Gut für</th><th>Achten auf</th></tr></thead><tbody>
+<tr><td>E-Mail</td><td>Angebote, Dokumente, alles, was belegt sein soll</td><td>nicht für Eiliges, ohne Verschlüsselung keine sensiblen Daten</td></tr>
+<tr><td>Chat</td><td>kurze, schnelle Absprachen im Team</td><td>wichtige Entscheidungen gehen leicht verloren</td></tr>
+<tr><td>Videokonferenz</td><td>Besprechungen und Vorführungen über Entfernung</td><td>Bandbreite, Aufzeichnung nur mit Zustimmung</td></tr>
+<tr><td>VoIP-Telefonie</td><td>direkter Kontakt mit Kunden</td><td>braucht Strom und Netz, Notruf bedenken</td></tr>
+<tr><td>Social Media</td><td>Werbung, Bewerber finden, Fragen von Kunden beantworten</td><td>öffentlich, Datenschutz, Regeln für Mitarbeitende (Social-Media-Guideline)</td></tr></tbody></table>
+<div class="bsp"><b>Beispiel:</b> Ein Kunde schreibt seine Kundennummer und ein Problem öffentlich unter einen Beitrag. Du antwortest freundlich, bittest ihn aber, per privater Nachricht oder Telefon weiterzumachen. So bleiben seine Daten nicht öffentlich stehen.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Firmen-Smartphone wird gestohlen. Womit kann die IT es aus der Ferne löschen?',
@@ -415,7 +461,13 @@ const fk03: FkContent = {
 <ul><li><b>Vorteile:</b> zentrale Verwaltung und Datensicherung, Rechtevergabe an einer Stelle, gut skalierbar</li>
 <li><b>Nachteile:</b> Fällt der Server aus, ist der Dienst weg (Single Point of Failure). Server kosten Anschaffung und Betreuung.</li></ul>
 <p>Im <b>Peer-to-Peer-Netz</b> sind alle Rechner gleichberechtigt und teilen Ressourcen direkt miteinander. Das ist für sehr kleine Netze einfach, wird aber ab wenigen Rechnern unübersichtlich und unsicher.</p>
-<div class="bsp"><b>Beispiel:</b> Wenn du eine Webseite aufrufst, ist dein Browser der Client, der Webserver des Anbieters der Server.</div>`,
+<div class="bsp"><b>Beispiel:</b> Wenn du eine Webseite aufrufst, ist dein Browser der Client, der Webserver des Anbieters der Server.</div>
+<table class="t"><thead><tr><th></th><th>Client-Server</th><th>Peer-to-Peer</th></tr></thead><tbody>
+<tr><td>Rollen</td><td>Server bietet an, Client fragt an</td><td>alle sind gleichberechtigt</td></tr>
+<tr><td>Benutzer und Rechte</td><td>zentral</td><td>an jedem Gerät einzeln</td></tr>
+<tr><td>Datensicherung</td><td>an einer Stelle</td><td>jeder für sich</td></tr>
+<tr><td>Kosten</td><td>höher (Server, Betreuung)</td><td>niedrig</td></tr>
+<tr><td>Passt zu</td><td>Firmen ab etwa 10 Arbeitsplätzen</td><td>2 bis 5 Geräte, z. B. zu Hause</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Was ist ein Nachteil des Client-Server-Modells?',
@@ -489,7 +541,16 @@ const fk03: FkContent = {
 <tr><td>SMTP</td><td>25 (587)</td><td>E-Mail senden</td></tr>
 <tr><td>IMAP / POP3</td><td>143 / 110</td><td>E-Mail abrufen</td></tr>
 <tr><td>FTP</td><td>20 / 21</td><td>Dateiübertragung (unverschlüsselt)</td></tr>
-<tr><td>RDP</td><td>3389</td><td>Remotedesktop (Windows)</td></tr></tbody></table>`,
+<tr><td>RDP</td><td>3389</td><td>Remotedesktop (Windows)</td></tr></tbody></table>
+<p><b>So arbeitet DNS:</b> Du gibst <code>www.beispiel.de</code> ein.</p>
+<ol><li>Der PC schaut im eigenen Zwischenspeicher (Cache) nach.</li><li>Kennt er die Adresse nicht, fragt er seinen DNS-Server.</li><li>Kennt auch dieser sie nicht, fragt er weitere DNS-Server im Internet.</li><li>Der PC bekommt die IP-Adresse und baut die Verbindung dorthin auf.</li></ol>
+<p><b>Ethernet, IP und TCP arbeiten zusammen:</b> Ethernet bringt die Daten zum nächsten Gerät im eigenen Netz (MAC-Adresse). IP bringt sie bis zum Zielnetz und Zielgerät (IP-Adresse). TCP bringt sie zum richtigen Programm (Port) und prüft, ob alles angekommen ist.</p>
+<table class="t"><thead><tr><th>unverschlüsselt</th><th>verschlüsselt</th></tr></thead><tbody>
+<tr><td>HTTP (80)</td><td>HTTPS (443)</td></tr>
+<tr><td>IMAP (143)</td><td>IMAPS (993)</td></tr>
+<tr><td>POP3 (110)</td><td>POP3S (995)</td></tr>
+<tr><td>FTP (21)</td><td>SFTP (22, über SSH)</td></tr>
+<tr><td>Telnet (23)</td><td>SSH (22)</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Für eine Videokonferenz ist geringe Verzögerung wichtiger als jedes einzelne Datenpaket. Welches Transportprotokoll passt?',
@@ -506,7 +567,7 @@ const fk03: FkContent = {
       id: 'l6',
       tk: 3,
       title: 'BIOS, UEFI, Partitionen und Dateisysteme',
-      min: 25,
+      min: 30,
       goal: 'Du kennst den Unterschied zwischen BIOS und UEFI, MBR und GPT und kannst ein passendes Dateisystem auswählen.',
       sum: [
         'UEFI ersetzt das BIOS: GPT-Boot über 2 TiB, Secure Boot, schneller Start.',
@@ -529,7 +590,10 @@ const fk03: FkContent = {
 <tr><td>Secure Boot</td><td>nein</td><td>ja: startet nur signierte Bootloader</td></tr>
 <tr><td>Startzeit</td><td>langsamer</td><td>schneller</td></tr></tbody></table>
 <p><b>Typische Einstellungen im UEFI:</b> Bootreihenfolge, Secure Boot, TPM (Sicherheitschip, z. B. für Windows 11 und BitLocker nötig), Virtualisierung (Intel VT-x, AMD-V) für virtuelle Maschinen, RAM-Profile (XMP/EXPO), Lüftersteuerung, Firmware-Passwort.</p>
-<p>Der <b>CSM</b> (Compatibility Support Module) lässt UEFI wie ein altes BIOS starten. Für Secure Boot muss er aus sein.</p>`,
+<p>Der <b>CSM</b> (Compatibility Support Module) lässt UEFI wie ein altes BIOS starten. Für Secure Boot muss er aus sein.</p>
+<p><b>Was passiert beim Einschalten?</b></p>
+<ol><li>Das Netzteil versorgt das Mainboard mit Strom.</li><li>Die Firmware (UEFI) startet und prüft die Hardware. Dieser Selbsttest heißt <b>POST</b> (Power-On Self-Test). Bei Fehlern piept der PC oder zeigt einen Code.</li><li>Die Firmware sucht nach der <b>Bootreihenfolge</b> ein startfähiges Laufwerk.</li><li>Der <b>Bootloader</b> wird geladen. Secure Boot prüft seine Signatur.</li><li>Der Bootloader startet das Betriebssystem.</li></ol>
+<div class="bsp"><b>Beispiel:</b> Ein PC soll Windows vom USB-Stick installieren, startet aber immer das alte System. Lösung: Im UEFI den USB-Stick in der Bootreihenfolge nach oben setzen.</div>`,
           check: {
             type: 'mc',
             q: 'Was bewirkt Secure Boot?',
@@ -588,7 +652,7 @@ const fk03: FkContent = {
       id: 'l3',
       tk: 3,
       title: 'Ethernet, Glasfaser und WLAN',
-      min: 25,
+      min: 32,
       goal: 'Du kannst Ethernet-, Glasfaser- und WLAN-Standards einordnen und für eine Situation das passende Medium begründen.',
       sum: [
         'Kupfer-Ethernet: max. 100 m pro Segment; 10 Gbit/s über 100 m braucht Cat 6A.',
@@ -611,7 +675,8 @@ const fk03: FkContent = {
 <tr><td>10GBASE-T</td><td>10 Gbit/s</td><td>Cat 6A (100 m)</td></tr></tbody></table>
 <p>Abschirmung: U/UTP (ungeschirmt) bis S/FTP (Geflecht plus Folie um jedes Paar). Bessere Schirmung schützt vor elektromagnetischen Störungen.</p>
 <p>Die <b>Netzwerkkarte</b> (NIC, Network Interface Card) verbindet den Rechner mit dem Netz. Kenngrößen: <b>Datenrate</b> (1, 2,5 oder 10 Gbit/s), <b>Anschluss</b> (RJ45 für Kupfer, SFP/SFP+ für Glasfaser), <b>Bauform</b> (onboard, PCIe-Karte, USB-Adapter), eindeutige <b>MAC-Adresse</b> und Funktionen wie Wake-on-LAN. Eine WLAN-Karte wird zusätzlich nach dem WLAN-Standard (z. B. Wi-Fi 6) bewertet.</p>
-<p><b>PoE</b> (Power over Ethernet) versorgt Geräte wie Access Points, IP-Telefone oder Kameras über das Netzwerkkabel mit Strom.</p>`,
+<p><b>PoE</b> (Power over Ethernet) versorgt Geräte wie Access Points, IP-Telefone oder Kameras über das Netzwerkkabel mit Strom.</p>
+<p><b>Begründen in der Prüfung:</b> Ein 90 m langes Kabel soll 10 Gbit/s schaffen. Cat 6 reicht nur bis etwa 55 m, also Cat 6A. Für 1 Gbit/s würde Cat 5e genügen. Bei Neubauten verlegt man trotzdem ein besseres Kabel, weil es viele Jahre in der Wand bleibt.</p>`,
           check: {
             type: 'mc',
             q: 'Wie lang darf ein Ethernet-Kupferkabel-Segment nach Standard höchstens sein?',
@@ -650,7 +715,15 @@ const fk03: FkContent = {
 <ul><li><b>2,4 GHz:</b> höhere Reichweite, durchdringt Wände besser, aber weniger Kanäle und mehr Störungen</li>
 <li><b>5 und 6 GHz:</b> höhere Datenraten, weniger Störungen, geringere Reichweite</li></ul>
 <p>Sicherheit: <b>WPA2</b> oder besser <b>WPA3</b>. Für Privat: Pre-Shared Key (PSK, ein gemeinsames Passwort). Für Firmen: <b>Enterprise</b> mit individueller Anmeldung über einen RADIUS-Server (802.1X).</p>
-<div class="fehler"><b>Typischer Fehler:</b> Die Bruttorate als echte Geschwindigkeit annehmen. Die Nettorate ist im WLAN oft nur ein Drittel bis die Hälfte, und alle Geräte teilen sich die Funkzelle.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Die Bruttorate als echte Geschwindigkeit annehmen. Die Nettorate ist im WLAN oft nur ein Drittel bis die Hälfte, und alle Geräte teilen sich die Funkzelle.</div>
+<p><b>WLAN richtig aufbauen:</b></p>
+<ul><li>Die <b>SSID</b> ist der Name des WLANs.</li>
+<li>Benachbarte Access Points brauchen verschiedene <b>Kanäle</b>, sonst stören sie sich. Bei 2,4 GHz überlappen sich nur die Kanäle <b>1, 6 und 11</b> nicht.</li>
+<li>Access Points zentral und hoch anbringen, nicht hinter Metall oder dicken Betonwänden.</li>
+<li>Gäste bekommen ein eigenes WLAN, getrennt vom Firmennetz.</li></ul>
+<table class="t"><thead><tr><th></th><th>LAN (Kabel)</th><th>WLAN</th></tr></thead><tbody>
+<tr><td>Vorteil</td><td>stabil, schnell, schwer abzuhören</td><td>beweglich, kein Kabel nötig</td></tr>
+<tr><td>Nachteil</td><td>Verlegung kostet, fester Platz</td><td>störanfällig, alle teilen sich die Bandbreite</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Warum hat 2,4-GHz-WLAN meist eine größere Reichweite als 5 GHz?',
@@ -672,7 +745,7 @@ const fk03: FkContent = {
       id: 'l7',
       tk: 3,
       title: 'Rechnen: Datenmengen und Übertragungszeiten',
-      min: 35,
+      min: 45,
       goal: 'Du kannst Datenmengen umrechnen, Bild- und Videogrößen berechnen und Übertragungszeiten sicher ausrechnen.',
       sum: [
         '1 Byte = 8 Bit. Datenraten sind dezimal und in Bit/s.',
@@ -717,7 +790,15 @@ const fk03: FkContent = {
 3. t = 16.000.000.000 ÷ 100.000.000 = <b>160 s = 2 min 40 s</b></div>
 <p>Probiere es selbst aus:</p>
 <div class="widget" data-w="transfer"></div>
-<div class="fehler"><b>Typischer Fehler:</b> Den Faktor 8 vergessen. Dann ist das Ergebnis achtmal zu klein.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Den Faktor 8 vergessen. Dann ist das Ergebnis achtmal zu klein.</div>
+<div class="bsp"><b>Beispiel mit GiB:</b> 2 <b>GiB</b> über 100 Mbit/s.<br>
+1. 2 × 1.024³ = 2.147.483.648 Byte × 8 = 17.179.869.184 Bit<br>
+2. 100 Mbit/s = 100.000.000 Bit/s<br>
+3. t = 17.179.869.184 ÷ 100.000.000 ≈ <b>171,8 s</b>. Das ist länger als bei 2 GB, denn GiB ist größer.</div>
+<div class="bsp"><b>Beispiel mit Overhead:</b> Von 100 Mbit/s sind nur 80 % für die Daten nutzbar, der Rest geht für Steuerdaten (Overhead) weg. Netto: 100 × 0,8 = 80 Mbit/s. Für 2 GB: 16.000.000.000 ÷ 80.000.000 = <b>200 s</b> statt 160 s.</div>
+<p><b>Formel umstellen:</b></p>
+<div class="formel">Datenmenge = Datenrate × Zeit &nbsp;&nbsp;&nbsp; Datenrate = Datenmenge ÷ Zeit</div>
+<div class="bsp"><b>Beispiel:</b> 45 GB sollen in 1 Stunde übertragen werden. 45.000.000.000 × 8 = 360.000.000.000 Bit. 1 h = 3.600 s. Nötige Datenrate: 360.000.000.000 ÷ 3.600 = 100.000.000 Bit/s = <b>100 Mbit/s</b>.</div>`,
           check: {
             type: 'num',
             q: 'Wie viele Sekunden dauert die Übertragung von 500 MB über 50 Mbit/s (ohne Overhead)?',
@@ -736,7 +817,10 @@ const fk03: FkContent = {
 <div class="bsp"><b>Beispiel Full-HD-Bild, 24 Bit:</b> 1920 × 1080 × 24 = 49.766.400 Bit ÷ 8 = 6.220.800 Byte ≈ <b>6,22 MB</b> (≈ 5,93 MiB)</div>
 <p><b>Video unkomprimiert:</b> Bildgröße × Bilder pro Sekunde (fps) × Dauer in Sekunden.</p>
 <div class="bsp"><b>Beispiel:</b> 10 s Full-HD-Video, 24 Bit, 25 fps: 6.220.800 Byte × 25 × 10 = 1.555.200.000 Byte ≈ <b>1,56 GB</b>. Deshalb werden Videos komprimiert (z. B. H.264, H.265).</div>
-<p><b>Gescannte Dokumente:</b> Die Auflösung wird in dpi (dots per inch) angegeben, 1 Zoll = 2,54 cm. Eine A4-Seite (21,0 × 29,7 cm) mit 300 dpi: 21,0 ÷ 2,54 × 300 ≈ 2.480 Pixel breit, 29,7 ÷ 2,54 × 300 ≈ 3.508 Pixel hoch.</p>`,
+<p><b>Gescannte Dokumente:</b> Die Auflösung wird in dpi (dots per inch) angegeben, 1 Zoll = 2,54 cm. Eine A4-Seite (21,0 × 29,7 cm) mit 300 dpi: 21,0 ÷ 2,54 × 300 ≈ 2.480 Pixel breit, 29,7 ÷ 2,54 × 300 ≈ 3.508 Pixel hoch.</p>
+<div class="bsp"><b>Weiter gerechnet, A4-Scan in Farbe (24 Bit):</b><br>2.480 × 3.508 Pixel = 8.699.840 Pixel<br>× 24 Bit = 208.796.160 Bit<br>÷ 8 = 26.099.520 Byte ≈ <b>26,1 MB</b> pro Seite<br>In Graustufen (8 Bit) ist es ein Drittel: ≈ 8,7 MB. In Schwarz-Weiß (1 Bit): ≈ 1,09 MB.</div>
+<div class="bsp"><b>Mit Kompression:</b> Eine Kompression auf 10 % der Größe macht aus 26,1 MB rund 2,6 MB. 200 solche Seiten brauchen dann etwa 522 MB statt 5,2 GB.</div>
+<div class="fehler"><b>Typischer Fehler:</b> cm direkt mit dpi multiplizieren. Erst durch 2,54 teilen, dann mit dpi multiplizieren.</div>`,
           check: {
             type: 'num',
             q: 'Wie viele Byte braucht ein unkomprimiertes Bild mit 800 × 600 Pixeln und 24 Bit Farbtiefe?',
@@ -753,7 +837,7 @@ const fk03: FkContent = {
       id: 'l8',
       tk: 3,
       title: 'Rechnen: Strom, Leistung, Wirkungsgrad, Energiekosten',
-      min: 35,
+      min: 42,
       goal: 'Du kannst Leistung, Energie und Stromkosten berechnen, Wirkungsgrade bestimmen und kennst die wichtigsten Umwelt- und Energiesiegel.',
       sum: [
         'P = U × I. Energie (kWh) = Leistung (kW) × Zeit (h). Kosten = kWh × Preis.',
@@ -775,7 +859,9 @@ const fk03: FkContent = {
 <div class="formel">P = U × I &nbsp;&nbsp;&nbsp; und umgestellt &nbsp;&nbsp;&nbsp; I = P ÷ U</div>
 <div class="bsp"><b>Beispiel:</b> Ein Gerät nimmt an 230 V eine Leistung von 460 W auf. I = 460 W ÷ 230 V = <b>2 A</b>.</div>
 <div class="formel">Energie W = P × t &nbsp;&nbsp;&nbsp; (Leistung mal Zeit)</div>
-<p>1 kWh = 1.000 Wh. Ein Gerät mit 100 W braucht in 10 Stunden 1.000 Wh = 1 kWh.</p>`,
+<p>1 kWh = 1.000 Wh. Ein Gerät mit 100 W braucht in 10 Stunden 1.000 Wh = 1 kWh.</p>
+<p><b>Zum Vorstellen:</b> Denke an einen Wasserschlauch. Die <b>Spannung</b> ist der Druck, die <b>Stromstärke</b> ist die Wassermenge, die pro Sekunde fließt, und die <b>Leistung</b> ist die Kraft, mit der das Wasser ein Rad dreht. Die <b>Energie</b> ist alles, was über die ganze Zeit zusammenkommt. Du bezahlst die Energie, nicht die Leistung.</p>
+<div class="bsp"><b>Praxisbeispiel Steckdosenleiste:</b> Sie ist mit 16 A bei 230 V abgesichert. P = 230 × 16 = <b>3.680 W</b> höchstens. Drei PCs mit je 400 W und ein Drucker mit 900 W brauchen 2.100 W. Das geht.</div>`,
           check: {
             type: 'num',
             q: 'Ein Server nimmt an 230 V einen Strom von 1,5 A auf. Wie groß ist die Leistung in Watt?',
@@ -831,7 +917,9 @@ P<sub>zu</sub> = 300 W ÷ 0,90 = <b>333,3 W</b> aus der Steckdose. Verlust: 333,
 <tr><td>Energy Star</td><td>Energieeffizienz-Programm aus den USA, auf vielen IT-Geräten zu finden</td></tr>
 <tr><td>EPEAT</td><td>Umweltbewertung von IT-Produkten (Bronze, Silber, Gold)</td></tr>
 <tr><td>80 PLUS</td><td>Wirkungsgrad von Netzteilen</td></tr></tbody></table>
-<div class="fehler"><b>Typischer Fehler:</b> Das <b>CE-Zeichen</b> als Qualitäts- oder Umweltsiegel nennen. Mit CE erklärt der Hersteller nur selbst, dass das Produkt die EU-Vorschriften erfüllt.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Das <b>CE-Zeichen</b> als Qualitäts- oder Umweltsiegel nennen. Mit CE erklärt der Hersteller nur selbst, dass das Produkt die EU-Vorschriften erfüllt.</div>
+<p><b>Smartphones und Tablets:</b> Seit dem 20. Juni 2025 brauchen auch neue Smartphones und Tablets in der EU das Energielabel. Es zeigt neben der Klasse A bis G auch die Akkulaufzeit, die Zahl der Ladezyklen, die Reparierbarkeit (A bis E) und die Robustheit.</p>
+<div class="bsp"><b>So nutzt du Siegel in einer Begründung:</b> „Monitor A hat die Energieeffizienzklasse C, Monitor B die Klasse F. Bei 20 Arbeitsplätzen spart A jedes Jahr Strom. Außerdem trägt A den Blauen Engel, Ersatzteile sind also lange lieferbar.“</div>`,
           check: {
             type: 'mc',
             q: 'Welches Siegel ist das deutsche Umweltzeichen?',
@@ -848,7 +936,7 @@ P<sub>zu</sub> = 300 W ÷ 0,90 = <b>333,3 W</b> aus der Steckdose. Verlust: 333,
       id: 'l9',
       tk: 4,
       title: 'Wirtschaftlichkeit: Kosten, Angebote, Nutzwertanalyse',
-      min: 40,
+      min: 52,
       goal: 'Du kannst Kostenarten unterscheiden, Kauf, Leasing und Pay-per-Use vergleichen, Angebote quantitativ und qualitativ bewerten und eine Nutzwertanalyse durchführen.',
       sum: [
         'Fixe Kosten bleiben gleich, variable steigen mit der Menge.',
@@ -871,7 +959,10 @@ P<sub>zu</sub> = 300 W ÷ 0,90 = <b>333,3 W</b> aus der Steckdose. Verlust: 333,
 <tr><td>Fixe Kosten</td><td>unabhängig von der Nutzungsmenge</td><td>Miete, Leasingrate, Grundgebühr</td></tr>
 <tr><td>Variable Kosten</td><td>steigen mit der Nutzungsmenge</td><td>Kosten pro gedruckter Seite</td></tr></tbody></table>
 <div class="formel">Gesamtkosten K = Fixkosten + variable Kosten pro Stück × Menge</div>
-<p><b>Abschreibung:</b> Die Anschaffungskosten werden über die Nutzungsdauer verteilt. Linear: jährlicher Betrag = Anschaffungskosten ÷ Nutzungsdauer. Hinweis: Steuerlich dürfen Computerhardware und Software in Deutschland seit 2021 auch in einem Jahr abgeschrieben werden. In Prüfungsaufgaben nimmst du die Nutzungsdauer, die in der Aufgabe steht.</p>`,
+<p><b>Abschreibung:</b> Die Anschaffungskosten werden über die Nutzungsdauer verteilt. Linear: jährlicher Betrag = Anschaffungskosten ÷ Nutzungsdauer. Hinweis: Steuerlich dürfen Computerhardware und Software in Deutschland seit 2021 auch in einem Jahr abgeschrieben werden. In Prüfungsaufgaben nimmst du die Nutzungsdauer, die in der Aufgabe steht.</p>
+<div class="bsp"><b>Beispiel Gesamtkosten:</b> Ein Kopierer kostet 80 € Miete im Monat (fix) und 0,02 € pro Seite (variabel). Bei 3.000 Seiten: 80 + 3.000 × 0,02 = 80 + 60 = <b>140 €</b>. Pro Seite sind das 140 ÷ 3.000 ≈ 0,047 €. Je mehr man druckt, desto billiger wird die einzelne Seite, weil sich die fixen Kosten verteilen.</div>
+<div class="bsp"><b>Beispiel Finanzierungskosten:</b> 6.000 € Kredit für ein Jahr, 5 % Zinsen pro Jahr, Rückzahlung am Ende. Zinsen: 6.000 × 0,05 = <b>300 €</b>. Die Geräte kosten also 6.300 €.</div>
+<div class="bsp"><b>Beispiel Lizenzkosten:</b> Einmalkauf 280 € pro PC oder Abo 7 € pro Monat. 280 ÷ 7 = 40 Monate. Bis 40 Monate ist das Abo nicht teurer, danach der Kauf günstiger. Beim Abo sind Updates aber meist enthalten.</div>`,
           check: {
             type: 'mc',
             q: 'Welche Kosten sind variabel?',
@@ -912,7 +1003,8 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
 <tr><td>Zahlung</td><td>einmalig, hoch</td><td>Raten mit Zinsen</td><td>monatliche Rate</td><td>nach tatsächlicher Nutzung</td></tr>
 <tr><td>Vorteile</td><td>insgesamt meist am günstigsten, frei verfügbar</td><td>Eigentum ohne sofort viel Geld</td><td>schont Liquidität, planbare Kosten, oft Service und regelmäßiger Austausch</td><td>sehr flexibel, keine Kosten bei Nichtnutzung</td></tr>
 <tr><td>Nachteile</td><td>bindet viel Kapital, Gerät veraltet</td><td>Zinskosten</td><td>insgesamt oft teurer, Vertragsbindung</td><td>bei hoher Nutzung teuer, schwer planbar</td></tr></tbody></table>
-<div class="bsp"><b>Beispiel:</b> Notebook kaufen für 1.200 € oder 36 Monate leasen für 39 € im Monat. Leasing gesamt: 36 × 39 = 1.404 €. Leasing ist 204 € teurer, dafür sind keine 1.200 € auf einmal nötig, und nach 3 Jahren gibt es ein neues Gerät.</div>`,
+<div class="bsp"><b>Beispiel:</b> Notebook kaufen für 1.200 € oder 36 Monate leasen für 39 € im Monat. Leasing gesamt: 36 × 39 = 1.404 €. Leasing ist 204 € teurer, dafür sind keine 1.200 € auf einmal nötig, und nach 3 Jahren gibt es ein neues Gerät.</div>
+<div class="bsp"><b>Alle vier im Vergleich:</b> Ein Server für 3 Jahre (36 Monate).<br>Kauf: <b>3.600 €</b><br>Kredit: 36 Raten zu 108 € = <b>3.888 €</b><br>Leasing: 36 Raten zu 115 € = <b>4.140 €</b>, Service ist enthalten<br>Pay-per-Use: 0,40 € pro Stunde. Bei 100 Stunden im Monat: 36 × 100 × 0,40 = <b>1.440 €</b>. Läuft der Server rund um die Uhr (etwa 730 Stunden im Monat), sind es 36 × 730 × 0,40 = <b>10.512 €</b>.<br><b>Schluss:</b> Bei wenig Nutzung gewinnt Pay-per-Use, bei Dauerbetrieb der Kauf.</div>`,
           check: {
             type: 'num',
             q: 'Ein Kopierer kostet 4.800 € im Kauf. Leasing: 48 Monate zu je 115 €. Wie viel Euro teurer ist Leasing insgesamt?',
@@ -934,7 +1026,10 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
 <tr><td>+ Bezugskosten (Versand, Verpackung)</td><td>+ 15,00 €</td></tr>
 <tr><td>= Bezugspreis (Einstandspreis)</td><td><b>897,00 €</b></td></tr></tbody></table>
 <div class="fehler"><b>Typischer Fehler:</b> Skonto vom Listenpreis berechnen. Skonto wird vom Zieleinkaufspreis, also <i>nach</i> Abzug des Rabatts, berechnet.</div>
-<p>Der <b>qualitative</b> Vergleich bewertet, was sich nicht direkt in Euro ausdrücken lässt: Lieferzeit, Garantie, Service und Support, Zuverlässigkeit des Lieferanten, Erfahrungen, Umweltaspekte. Mit dem <b>Preis-Leistungs-Verhältnis</b> setzt man Leistung und Preis ins Verhältnis.</p>`,
+<p>Der <b>qualitative</b> Vergleich bewertet, was sich nicht direkt in Euro ausdrücken lässt: Lieferzeit, Garantie, Service und Support, Zuverlässigkeit des Lieferanten, Erfahrungen, Umweltaspekte. Mit dem <b>Preis-Leistungs-Verhältnis</b> setzt man Leistung und Preis ins Verhältnis.</p>
+<p><b>Preis-Leistungs-Verhältnis berechnen:</b> Man teilt den Preis durch die Leistung. Der kleinere Wert ist besser.</p>
+<div class="formel">Preis pro Leistungseinheit = Preis ÷ Leistung</div>
+<div class="bsp"><b>Beispiel:</b> SSD A: 1 TB für 80 € → 80 € pro TB. SSD B: 2 TB für 130 € → 65 € pro TB. B hat das bessere Preis-Leistungs-Verhältnis. Braucht der Kunde aber nur 500 GB, ist A trotzdem die richtige Wahl.</div>`,
           check: {
             type: 'num',
             q: 'Listenpreis 2.000 €, 15 % Rabatt, 3 % Skonto, 25 € Versand. Wie hoch ist der Bezugspreis in Euro?',
@@ -956,7 +1051,8 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
 <tr><td><b>Nutzwert</b></td><td>100 %</td><td></td><td><b>7,05</b></td><td></td><td><b>7,55</b></td></tr></tbody></table>
 <p>Angebot B gewinnt, obwohl es teurer ist, weil Leistung und Service stark gewichtet sind.</p>
 <div class="fehler"><b>Typischer Fehler:</b> Gewichte, die nicht 100 % ergeben, oder Punkte einfach addieren, ohne zu gewichten.</div>
-<p><b>Wertschöpfung</b> ist der Mehrwert, den ein Unternehmen schafft: Wert der erzeugten Leistungen minus Vorleistungen (eingekaufte Waren und Dienste). IT-Systeme erhöhen die Wertschöpfung, wenn sie Abläufe schneller, günstiger oder besser machen.</p>`,
+<p><b>Wertschöpfung</b> ist der Mehrwert, den ein Unternehmen schafft: Wert der erzeugten Leistungen minus Vorleistungen (eingekaufte Waren und Dienste). IT-Systeme erhöhen die Wertschöpfung, wenn sie Abläufe schneller, günstiger oder besser machen.</p>
+<div class="bsp"><b>Beispiel Wertschöpfung:</b> Ein Systemhaus verkauft fertig eingerichtete PCs für 1.300 €. Es kauft Gerät und Lizenzen für 950 € ein. Wertschöpfung: 1.300 − 950 = <b>350 €</b> pro PC. Davon werden Löhne, Miete und Gewinn bezahlt. Richtet ein automatisches Image die PCs schneller ein, kosten die 350 € weniger Arbeitszeit, und es bleibt mehr Gewinn.</div>`,
           check: {
             type: 'num',
             q: 'Kriterien: Preis 50 %, Qualität 30 %, Lieferzeit 20 %. Angebot C bekommt 6, 9 und 5 Punkte. Wie hoch ist der Nutzwert?',
@@ -1647,6 +1743,175 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
       explain:
         'Cloud: 15 × 4 = 60 € pro Monat. NAS: 1.800 € + 15 € pro Monat. Gleich bei 1.800 ÷ (60 − 15) = 40 Monaten. Ab Monat 41 ist das NAS günstiger. Nicht vergessen: Wartung und Backup des NAS kosten zusätzlich Zeit.',
     },
+    {
+      id: 'qx1',
+      tk: 1,
+      lv: 2,
+      type: 'match',
+      q: 'Welcher Drucker passt am besten?',
+      pairs: [
+        ['Büro druckt täglich Hunderte Textseiten', 'Laserdrucker'],
+        ['Fotostudio druckt einzelne Farbfotos', 'Tintenstrahldrucker'],
+        ['Versand druckt Paketetiketten', 'Thermodrucker'],
+        ['Lieferschein mit Durchschlag', 'Nadeldrucker'],
+      ],
+      explain:
+        'Laser: schnell und günstig bei viel Text. Tinte: gute Fotos. Thermo: Etiketten und Bons. Nadeldrucker schlagen mechanisch auf das Papier und schaffen deshalb Durchschläge.',
+    },
+    {
+      id: 'qx2',
+      tk: 1,
+      lv: 3,
+      type: 'num',
+      q: 'Ein PC braucht: CPU 95 W, Grafikkarte 165 W, alle übrigen Teile 60 W. Das Netzteil soll 25 % Reserve haben. Wie viel Watt muss es mindestens leisten?',
+      answer: 400,
+      tol: 0.5,
+      unit: 'W',
+      explain: '95 + 165 + 60 = 320 W. 320 × 1,25 = 400 W.',
+    },
+    {
+      id: 'qx3',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Notebook hat einen USB-C-Anschluss. Was weißt du dadurch sicher?',
+      options: [
+        'Es überträgt 40 Gbit/s',
+        'Nur die Form des Steckers, alles andere steht im Datenblatt',
+        'Man kann immer einen Monitor anschließen',
+        'Es lädt immer mit 240 W',
+      ],
+      answer: 1,
+      explain: 'USB-C beschreibt nur die Bauform. Geschwindigkeit, Bildausgabe und Laden stehen im Datenblatt.',
+    },
+    {
+      id: 'qx4',
+      tk: 1,
+      lv: 3,
+      type: 'mc',
+      q: 'Eine Firma mietet einen virtuellen Server (IaaS). Wer muss die Sicherheitsupdates des Betriebssystems einspielen?',
+      options: [
+        'Der Cloud-Anbieter',
+        'Die Firma selbst',
+        'Niemand, in der Cloud sind Updates unnötig',
+        'Der Internetanbieter',
+      ],
+      answer: 1,
+      explain:
+        'Bei IaaS liefert der Anbieter nur die Infrastruktur. Betriebssystem, Updates, Anwendungen und Daten sind Sache des Kunden. Bei PaaS und SaaS macht der Anbieter die Updates des Betriebssystems.',
+    },
+    {
+      id: 'qx5',
+      tk: 2,
+      lv: 2,
+      type: 'match',
+      q: 'Ordne dem unverschlüsselten Protokoll die sichere Alternative zu.',
+      pairs: [
+        ['HTTP', 'HTTPS'],
+        ['Telnet', 'SSH'],
+        ['FTP', 'SFTP'],
+        ['IMAP', 'IMAPS'],
+      ],
+      explain: 'Unverschlüsselte Protokolle übertragen Passwörter lesbar. Deshalb nutzt man die sicheren Varianten.',
+    },
+    {
+      id: 'qx6',
+      tk: 2,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Kunde beschwert sich öffentlich auf der Social-Media-Seite deiner Firma und nennt dabei seine Vertragsnummer. Was ist richtig?',
+      options: [
+        'Den Vertrag öffentlich im Kommentar besprechen',
+        'Freundlich antworten und das Gespräch in eine private Nachricht oder ans Telefon verlegen',
+        'Den Kommentar ohne Antwort stehen lassen',
+        'Mit dem privaten Konto zurückschreiben',
+      ],
+      answer: 1,
+      explain: 'Freundlich und schnell reagieren, aber persönliche Daten nicht öffentlich besprechen.',
+    },
+    {
+      id: 'qx7',
+      tk: 3,
+      lv: 2,
+      type: 'order',
+      q: 'Was passiert beim Start eines PCs? Bringe die Schritte in die richtige Reihenfolge.',
+      items: [
+        'PC einschalten',
+        'Selbsttest der Hardware (POST)',
+        'Startlaufwerk nach Bootreihenfolge suchen',
+        'Bootloader laden',
+        'Betriebssystem starten',
+      ],
+      explain:
+        'Erst prüft die Firmware die Hardware (POST), dann sucht sie das Startlaufwerk, lädt den Bootloader, und dieser startet das Betriebssystem.',
+    },
+    {
+      id: 'qx8',
+      tk: 3,
+      lv: 2,
+      type: 'mc',
+      q: 'Drei Access Points stehen in einem Flur und nutzen 2,4 GHz. Welche Kanäle wählst du?',
+      options: ['1, 2 und 3', '1, 6 und 11', 'alle auf Kanal 6', '5, 6 und 7'],
+      answer: 1,
+      explain:
+        'Nur die Kanäle 1, 6 und 11 überlappen sich bei 2,4 GHz nicht. Gleiche oder benachbarte Kanäle stören sich.',
+    },
+    {
+      id: 'qx9',
+      tk: 3,
+      lv: 3,
+      type: 'num',
+      q: 'Eine Leitung hat 50 Mbit/s, davon sind 80 % für Nutzdaten verfügbar. Wie viele Sekunden dauert die Übertragung von 600 MB (dezimal)?',
+      answer: 120,
+      tol: 0.5,
+      unit: 's',
+      explain:
+        'Netto: 50 × 0,8 = 40 Mbit/s = 40.000.000 Bit/s. 600.000.000 Byte × 8 = 4.800.000.000 Bit. ÷ 40.000.000 = 120 s.',
+    },
+    {
+      id: 'qx10',
+      tk: 3,
+      lv: 3,
+      type: 'num',
+      q: 'Eine Datensicherung mit 90 GB (dezimal) muss in 2 Stunden übertragen sein. Welche Datenrate in Mbit/s ist mindestens nötig (ohne Overhead)?',
+      answer: 100,
+      tol: 0.1,
+      unit: 'Mbit/s',
+      explain:
+        '90.000.000.000 × 8 = 720.000.000.000 Bit. 2 h = 7.200 s. 720.000.000.000 ÷ 7.200 = 100.000.000 Bit/s = 100 Mbit/s.',
+    },
+    {
+      id: 'qx11',
+      tk: 4,
+      lv: 2,
+      type: 'num',
+      q: 'Eine Firma leiht 8.000 € für ein Jahr und zahlt 4,5 % Zinsen pro Jahr. Rückzahlung am Ende des Jahres. Wie hoch sind die Finanzierungskosten in Euro?',
+      answer: 360,
+      tol: 0.01,
+      unit: '€',
+      explain: '8.000 × 0,045 = 360 €.',
+    },
+    {
+      id: 'qx12',
+      tk: 4,
+      lv: 2,
+      type: 'mc',
+      q: 'Festplatte A: 4 TB für 100 €. Festplatte B: 8 TB für 168 €. Welche hat das bessere Preis-Leistungs-Verhältnis?',
+      options: ['A mit 25 € pro TB', 'B mit 21 € pro TB', 'Beide sind gleich', 'A, weil sie weniger kostet'],
+      answer: 1,
+      explain: 'A: 100 ÷ 4 = 25 € pro TB. B: 168 ÷ 8 = 21 € pro TB. Der kleinere Preis pro TB ist besser.',
+    },
+    {
+      id: 'qx13',
+      tk: 4,
+      lv: 2,
+      type: 'num',
+      q: 'Ein Systemhaus verkauft ein eingerichtetes Notebook für 1.150 €. Gerät und Lizenz wurden für 870 € eingekauft. Wie hoch ist die Wertschöpfung in Euro?',
+      answer: 280,
+      tol: 0,
+      unit: '€',
+      explain: 'Wertschöpfung = Wert der Leistung − Vorleistungen = 1.150 − 870 = 280 €.',
+    },
   ],
 
   // ------------------------------------------------------------ Karteikarten
@@ -1876,13 +2141,56 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
       f: 'Kenngrößen einer Netzwerkkarte?',
       b: 'Datenrate (1/2,5/10 Gbit/s), Anschluss (RJ45, SFP+), Bauform (onboard, PCIe, USB), MAC-Adresse, Wake-on-LAN.',
     },
+    {
+      id: 'cx1',
+      tk: 1,
+      f: 'Laser-, Tintenstrahl-, Thermo-, Nadeldrucker?',
+      b: 'Laser: viel Text, schnell. Tinte: Fotos, günstig im Kauf. Thermo: Etiketten, Bons. Nadel: Durchschläge.',
+    },
+    {
+      id: 'cx2',
+      tk: 1,
+      f: 'Was sagt USB-C aus?',
+      b: 'Nur die Form des Steckers. Datenrate, Bild und Ladeleistung stehen im Datenblatt.',
+    },
+    {
+      id: 'cx3',
+      tk: 1,
+      f: 'Vier Risikostufen im EU AI Act?',
+      b: 'Unannehmbar (verboten), hoch (strenge Pflichten), begrenzt (Transparenz), minimal (keine besonderen Pflichten).',
+    },
+    {
+      id: 'cx4',
+      tk: 2,
+      f: 'Wie findet DNS eine Adresse?',
+      b: 'Eigener Cache, dann der eingetragene DNS-Server, dann weitere DNS-Server im Internet. Ergebnis ist die IP-Adresse.',
+    },
+    {
+      id: 'cx5',
+      tk: 3,
+      f: 'POST?',
+      b: 'Power-On Self-Test: Selbsttest der Hardware direkt nach dem Einschalten, vor dem Laden des Betriebssystems.',
+    },
+    { id: 'cx6', tk: 3, f: 'Überlappungsfreie Kanäle bei 2,4 GHz?', b: '1, 6 und 11.' },
+    {
+      id: 'cx7',
+      tk: 3,
+      f: 'Datenrate mit Overhead?',
+      b: 'Nettodatenrate = Bruttodatenrate × nutzbarer Anteil. Beispiel: 100 Mbit/s × 0,8 = 80 Mbit/s.',
+    },
+    {
+      id: 'cx8',
+      tk: 4,
+      f: 'Preis-Leistungs-Verhältnis berechnen?',
+      b: 'Preis ÷ Leistung, zum Beispiel Euro pro Terabyte. Der kleinere Wert ist besser.',
+    },
   ],
 
   // Zu welcher Lektion gehört welche Karte und Aufgabe (für „nur Gelerntes üben“)
   map: {
     l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q9'],
-    l2: ['c5', 'c6', 'c7', 'c8', 'c22', 'q7', 'q8'],
-    l3: ['c23', 'c24', 'c25', 'c26', 'c27', 'c45', 'q23', 'q24', 'q25', 'q26'],
+    l2: ['c5', 'c6', 'c7', 'c8', 'c22', 'q7', 'q8', 'qx1', 'qx2', 'qx3', 'cx1', 'cx2'],
+    l3: ['c23', 'c24', 'c25', 'c26', 'c27', 'c45', 'q23', 'q24', 'q25', 'q26', 'qx8', 'cx6'],
     l4: [
       'c13',
       'c14',
@@ -1902,10 +2210,13 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
       'q15',
       'q16',
       'q17',
+      'qx5',
+      'qx6',
+      'cx4',
     ],
-    l5: ['c9', 'c10', 'c11', 'c12', 'q3', 'q4', 'q5', 'q6'],
-    l6: ['c28', 'c29', 'c30', 'c31', 'q19', 'q20', 'q21', 'q22'],
-    l7: ['c32', 'c33', 'c34', 'q27', 'q28', 'q29', 'q30', 'q31', 'q32', 'q33'],
+    l5: ['c9', 'c10', 'c11', 'c12', 'q3', 'q4', 'q5', 'q6', 'qx4', 'cx3'],
+    l6: ['c28', 'c29', 'c30', 'c31', 'q19', 'q20', 'q21', 'q22', 'qx7', 'cx5'],
+    l7: ['c32', 'c33', 'c34', 'q27', 'q28', 'q29', 'q30', 'q31', 'q32', 'q33', 'qx9', 'qx10', 'cx7'],
     l8: ['c35', 'c36', 'c37', 'c38', 'q34', 'q35', 'q36', 'q37', 'q38', 'q39', 'q40', 'q41', 'q42'],
     l9: [
       'c39',
@@ -1924,6 +2235,10 @@ Unter 12.000 Seiten ist B günstiger, darüber A.</div>
       'q50',
       'q51',
       'q52',
+      'qx11',
+      'qx12',
+      'qx13',
+      'cx8',
     ],
   },
 };

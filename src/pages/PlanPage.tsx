@@ -1,15 +1,18 @@
 // Lernplan: Einstellungen mit Live-Berechnung, Zeitplan je Fragenkomplex und Woche für Woche
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Bits } from '@/components/Bits';
 import { FkIcon } from '@/components/FkIcon';
 import { PlanSummary, SettingsFields } from '@/components/SettingsForm';
 import { FRAGENKOMPLEXE } from '@/content/catalog';
-import { formatShort, today } from '@/lib/dates';
+import { formatShort, today, WEEKDAYS } from '@/lib/dates';
 import { formatHours } from '@/lib/numbers';
 import { STUDY_FACTOR } from '@/lib/plan';
 import { saveSettings } from '@/state/actions';
 import { nextLesson, openMinutes, planFor, settingsError, settingsOf, type Settings } from '@/state/selectors';
 import { useData } from '@/state/store';
+import { REVIEW_OFF } from '@/state/types';
+import { weeklyReview } from '@/state/weekly';
 
 export function PlanPage() {
   const data = useData();
@@ -37,6 +40,7 @@ export function PlanPage() {
   const left = openMinutes(data);
   const next = nextLesson(data);
   const t = today();
+  const review = weeklyReview(data);
   return (
     <>
       <section className="band">
@@ -83,6 +87,18 @@ export function PlanPage() {
           </section>
           <section className="band">
             <h2>Woche für Woche</h2>
+            <p>
+              {review.day === REVIEW_OFF ? (
+                'Dein Wiederholungstag ist ausgeschaltet.'
+              ) : (
+                <>
+                  Jeden <b>{WEEKDAYS[review.day]}</b> wiederholst du alles, was du schon gelernt hast.
+                </>
+              )}{' '}
+              <Link className="linkbtn" to="/wiederholungstag">
+                Tag und Erinnerung einstellen
+              </Link>
+            </p>
             <ol className="weeks">
               {plan.weeks.map((w) => {
                 const cur = t >= w.from && t <= w.to;

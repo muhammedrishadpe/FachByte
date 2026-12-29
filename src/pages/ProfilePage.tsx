@@ -111,8 +111,8 @@ export function ProfilePage() {
         </p>
         <p>
           <b>Was:</b> Nur dein Lernstand: erledigte Lektionen, Antworten (richtig oder falsch), Wiederholungstermine,
-          Merkliste, XP, Lerntage, Prüfungsergebnisse, Erfolge, Prüfungsdatum und Sprache. Kein Name, keine
-          E-Mail-Adresse, keine Gerätedaten.
+          Merkliste, XP, Lerntage, Prüfungsergebnisse, Erfolge, Prüfungsdatum, Wiederholungstag und Sprache. Kein Name,
+          keine E-Mail-Adresse, keine Gerätedaten.
         </p>
         <p>
           <b>Nicht:</b> Keine Werbung, kein Tracking, keine Cookies, keine Analyse-Tools, keine Weitergabe. Alle

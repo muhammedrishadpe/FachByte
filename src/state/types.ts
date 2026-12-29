@@ -29,6 +29,16 @@ export interface StudySettings {
   mins?: number;
 }
 
+/** Wert für `ReviewSettings.day`, wenn der Wiederholungstag ausgeschaltet ist */
+export const REVIEW_OFF = -1;
+
+export interface ReviewSettings {
+  /** 0 = Sonntag bis 6 = Samstag oder REVIEW_OFF */
+  day?: number;
+  /** Uhrzeit der Erinnerung, z. B. "10:00" */
+  time?: string;
+}
+
 export interface LearnState {
   v: 1;
   xp: number;
@@ -45,6 +55,10 @@ export interface LearnState {
   exams: ExamResult[];
   badges: Record<string, IsoDate>;
   exam: StudySettings;
+  /** Wiederholungstag, leer = Voreinstellung */
+  review: ReviewSettings;
+  /** Tag der letzten Wiederholung am Wiederholungstag, Schlüssel "fk01:l3" */
+  revised: Record<string, IsoDate>;
   lang: string;
   stats: { calcOk: number; reviews: number; correct: number; wrong: number };
 }
@@ -61,6 +75,8 @@ export const blankState = (): LearnState => ({
   exams: [],
   badges: {},
   exam: {},
+  review: {},
+  revised: {},
   lang: '',
   stats: { calcOk: 0, reviews: 0, correct: 0, wrong: 0 },
 });
@@ -74,6 +90,8 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 // Nur Jahre 2000 bis 2199: Mit einem Datum wie 9999-12-31 würde der Lernplan endlos rechnen und die App hängen
 const isDay = (v: unknown): v is IsoDate => typeof v === 'string' && /^2[01]\d{2}-\d{2}-\d{2}$/.test(v);
 const isLaterKey = (k: string) => /^([lqc]:fk\d\d:\w{1,10}|calc:\w{1,30})$/.test(k);
+const isTime = (v: unknown): v is string => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+const isLessonKey = (k: string) => /^fk\d\d:\w{1,10}$/.test(k);
 const num = (v: unknown) => (isNum(v) && v >= 0 ? v : 0);
 
 /** Nur Einträge behalten, deren Schlüssel und Wert gültig sind */
@@ -117,6 +135,7 @@ export function sanitize(raw: unknown): LearnState {
   const base = blankState();
   if (!isObj(raw)) return base;
   const e = isObj(raw.exam) ? raw.exam : {};
+  const r = isObj(raw.review) ? raw.review : {};
   const stats = isObj(raw.stats) ? raw.stats : {};
   return {
     v: 1,
@@ -146,6 +165,11 @@ export function sanitize(raw: unknown): LearnState {
       ...(isNum(e.days) ? { days: e.days } : {}),
       ...(isNum(e.mins) ? { mins: e.mins } : {}),
     },
+    review: {
+      ...(isNum(r.day) && Number.isInteger(r.day) && r.day >= REVIEW_OFF && r.day <= 6 ? { day: r.day } : {}),
+      ...(isTime(r.time) ? { time: r.time } : {}),
+    },
+    revised: record(raw.revised, (v) => (isDay(v) ? v : null), isLessonKey),
     lang: typeof raw.lang === 'string' ? raw.lang.slice(0, 10) : '',
     stats: {
       calcOk: num(stats.calcOk),
