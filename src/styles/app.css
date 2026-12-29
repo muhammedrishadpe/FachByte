@@ -702,6 +702,26 @@
     display: block;
     overflow-x: auto;
   }
+  /* Breite Tabellen und Code: Schatten am Rand zeigt, dass man seitlich weiterwischen kann */
+  .lsec .body .t,
+  .lsec .body pre {
+    --cover: var(--panel);
+    background:
+      linear-gradient(var(--cover), var(--cover)) left / 24px 100% no-repeat local,
+      linear-gradient(var(--cover), var(--cover)) right / 24px 100% no-repeat local,
+      linear-gradient(to right, rgb(106 59 212 / 0.4), transparent) left / 14px 100% no-repeat scroll,
+      linear-gradient(to left, rgb(106 59 212 / 0.4), transparent) right / 14px 100% no-repeat scroll,
+      var(--cover);
+  }
+  .lsec .body pre {
+    --cover: var(--bg);
+  }
+  @media (max-width: 600px) {
+    .lsec .body .t th,
+    .lsec .body .t td {
+      padding: 7px 6px;
+    }
+  }
   .merke,
   .fehler,
   .tipp,
@@ -2773,6 +2793,8 @@
     font-family: var(--display);
   }
   h1 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
     font-size: clamp(34px, 4.6vw, 52px);
     line-height: 1.04;
     letter-spacing: -0.02em;
