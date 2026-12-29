@@ -87,7 +87,13 @@ export function HomePage() {
                 </button>
               </p>
               <p className="sub">
-                {plan.status === 'done' ? (
+                {settings.date <= t ? (
+                  settings.date === t ? (
+                    'Heute ist deine Prüfung. Viel Erfolg!'
+                  ) : (
+                    'Dieser Termin ist vorbei. Trage deinen neuen Prüfungstermin ein, dann plant die App neu.'
+                  )
+                ) : plan.status === 'done' ? (
                   'Alle Themen gelernt. Jetzt wiederholen und Prüfungen simulieren.'
                 ) : settings.start > t ? (
                   `Dein Lernstart ist am ${formatDate(settings.start)}. Bis dahin kannst du schon reinschauen.`

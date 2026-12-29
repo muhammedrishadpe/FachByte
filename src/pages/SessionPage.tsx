@@ -23,24 +23,42 @@ const RATINGS: { g: Grade; label: string }[] = [
   { g: 4, label: 'Leicht' },
 ];
 
+// immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
+const current = () => useSession.getState().session!;
+const finish = () => useSession.setState({ session: { ...current(), finished: true } });
+const advance = () => {
+  const s = current();
+  const next = s.index + 1;
+  if (s.mode === 'weekly')
+    useSession.setState({ session: { ...s, index: next, recap: lessonKeyOf(s.items[s.index]) } });
+  else if (next < s.items.length) useSession.setState({ session: { ...s, index: next } });
+  else finish();
+};
+const closeRecap = () => {
+  const s = current();
+  useSession.setState({ session: { ...s, recap: null, finished: s.index >= s.items.length } });
+};
+
 export function SessionPage() {
   const session = useSession((s) => s.session);
-  /** zuletzt beantwortete Aufgabe: Sie lässt sich nicht mehr überspringen */
-  const [answeredKey, setAnsweredKey] = useState('');
   const data = useData();
   const stage = useRef<HTMLDivElement>(null);
+  // Zurück auf der Seite: eine schon beantwortete Aufgabe nicht noch einmal stellen
+  useEffect(() => {
+    const s = useSession.getState().session;
+    if (s && !s.finished && !s.recap && s.answeredKey && s.items[s.index]?.key === s.answeredKey) advance();
+  }, []);
   if (!session) return <Navigate to="/ueben" replace />;
-  const { mode, title, items, index, answered, correct, xp, points, missed, lessons, recap, finished } = session;
+  const { mode, title, items, index, answered, correct, xp, points, missed, lessons, recap, finished, answeredKey } =
+    session;
   const max = totalPoints(items);
 
-  // immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
-  const current = () => useSession.getState().session!;
   const record = (item: StudyItem, ok: boolean, gained: number) => {
     const s = current();
-    setAnsweredKey(item.key);
     useSession.setState({
       session: {
         ...s,
+        answeredKey: item.key,
         answered: s.answered + 1,
         correct: s.correct + (ok ? 1 : 0),
         xp: s.xp + gained,
@@ -49,21 +67,6 @@ export function SessionPage() {
       },
     });
   };
-  const advance = () => {
-    const s = current();
-    const next = s.index + 1;
-    if (s.mode === 'weekly')
-      useSession.setState({ session: { ...s, index: next, recap: lessonKeyOf(s.items[s.index]) } });
-    else if (next < s.items.length) useSession.setState({ session: { ...s, index: next } });
-    else finish();
-  };
-  const closeRecap = () => {
-    const s = current();
-    useSession.setState({ session: { ...s, recap: null, finished: s.index >= s.items.length } });
-  };
-
-  const finish = () => useSession.setState({ session: { ...current(), finished: true } });
-
   /** Vorgemerkte Aufgabe ohne Antwort auslassen. Sie zählt in dieser Übung nicht mit. */
   const skip = () => {
     const s = current();
@@ -96,7 +99,6 @@ export function SessionPage() {
               type="button"
               className="btn"
               onClick={() => {
-                setAnsweredKey('');
                 startRetry(missed);
               }}
             >

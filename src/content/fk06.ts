@@ -2146,7 +2146,7 @@ Beweisen, dass ein Update vom Hersteller kommt → <b>asymmetrisch</b>: digitale
       ],
       answer: [0, 1, 2],
       explain:
-        'Falscher Absender, Druck und die Frage nach Zugangsdaten sind Warnzeichen. Eine persönliche Anrede allein beweist nichts.',
+        'Veränderter Absender, Zeitdruck und ein Link mit anderem Ziel sind Warnzeichen. Eine Betreffzeile hat jede E-Mail, sie sagt allein nichts aus.',
     },
     {
       id: 'qx2',

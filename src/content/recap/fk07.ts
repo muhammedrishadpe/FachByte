@@ -106,7 +106,7 @@ export const recap07: FkRecap = {
     [
       'Motivierend einführen: Nutzen für die Betroffenen zeigen, früh und ehrlich informieren, Kritik ernst nehmen, <b>Quick Wins</b>.',
       'Schritte zeigen: Ausgangslage, Ziel, Termine, Ansprechpartner. <b>Lewin:</b> Auftauen → Verändern → Stabilisieren.',
-      '<b>Veränderungskurve:</b> Schock, Ablehnung, rationale Einsicht, emotionale Akzeptanz, Ausprobieren, Erkenntnis, Integration. Bei Ablehnung sinkt zuerst die Leistung.',
+      '<b>Veränderungskurve:</b> Schock, Ablehnung, rationale Einsicht, emotionale Akzeptanz, Ausprobieren, Erkenntnis, Integration. Unterwegs sinkt die Leistung vorübergehend.',
     ],
     [
       'Einbeziehen: Wünsche abfragen, Pilotgruppen, Infos, Feedback.',
@@ -129,7 +129,7 @@ export const recap07: FkRecap = {
     ],
     [
       '<b>Schlechtleistung:</b> Qualität stimmt nicht. <b>Falschlieferung:</b> andere Ware. <b>Minderlieferung:</b> zu wenig. <b>Montagemangel</b> und <b>fehlerhafte Anleitung</b>.',
-      '<b>Offen:</b> sofort sichtbar. <b>Versteckt:</b> erst später erkennbar. <b>Arglistig verschwiegen:</b> Verkäufer wusste es, 3 Jahre ab Kenntnis.',
+      '<b>Offen:</b> sofort sichtbar. <b>Versteckt:</b> erst später erkennbar. <b>Arglistig verschwiegen:</b> Verkäufer wusste es, 3 Jahre ab Ende des Jahres der Entdeckung.',
     ],
   ],
   l10: [
