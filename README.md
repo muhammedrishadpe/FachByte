@@ -10,15 +10,16 @@ FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den G
 
 ## Funktionen
 
-| Bereich       | Inhalt                                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------ |
-| **Lernen**    | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                            |
-| **Üben**      | 401 Aufgaben und 294 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
-| **Merkliste** | Lektionen, Rechenarten und Aufgaben für später vormerken und noch einmal lernen                        |
-| **Rechnen**   | 20 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
-| **Prüfung**   | Mini-Prüfung je Fragenkomplex: 15 Aufgaben, 30 Minuten, Auswertung mit Note                            |
-| **Plan**      | Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit                                        |
-| **Profil**    | Fortschritt, Erfolge und Sicherungskopie als Datei                                                     |
+| Bereich              | Inhalt                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Lernen**           | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                            |
+| **Üben**             | 401 Aufgaben und 294 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
+| **Wiederholungstag** | Einmal pro Woche alle gelernten Lektionen auffrischen, mit Erinnerung im eigenen Kalender              |
+| **Merkliste**        | Lektionen, Rechenarten und Aufgaben für später vormerken und noch einmal lernen                        |
+| **Rechnen**          | 20 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
+| **Prüfung**          | Mini-Prüfung je Fragenkomplex: 15 Aufgaben, 30 Minuten, Auswertung mit Note                            |
+| **Plan**             | Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit                                        |
+| **Profil**           | Fortschritt, Erfolge und Sicherungskopie als Datei                                                     |
 
 Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser sie in andere Sprachen übersetzen.
 

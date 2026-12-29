@@ -203,6 +203,7 @@ log('\n1. Erster Start: Sprache, Prüfungsdatum, Lernplan');
         'exams',
         'badges',
         'exam',
+        'review',
         'lang',
         'stats',
       ].includes(k),
@@ -609,6 +610,66 @@ log('\n7c. Merkliste: vormerken, überspringen, wiederfinden, entfernen');
   await p.close();
 }
 
+// ======================================================================= 7d. Wiederholungstag
+log('\n7d. Wiederholungstag: alle gelernten Lektionen, Erinnerung im Kalender');
+{
+  const done = FKS[0].data.lessons.slice(0, 3);
+  const lessons = Object.fromEntries(done.map((l) => [`fk01:${l.id}`, { sec: 9, done: '2026-12-01' }]));
+  const p = await newPage({ state: { ...START, lessons, review: { day: new Date().getDay(), time: '18:30' } } });
+  await go(p, '/');
+  check((await text(p, '.task.main')).includes('Heute ist Wiederholungstag'), 'Startseite meldet den Wiederholungstag');
+  await p.click('.task.main');
+  await sleep(100);
+  check((await text(p, '.weekly-now')).includes('0 von 3 Lektionen'), 'alle abgeschlossenen Lektionen sind dabei');
+  // Kalenderdatei abfangen
+  await p.evaluate(() => {
+    const create = URL.createObjectURL;
+    URL.createObjectURL = (blob) => ((window.__file = blob.text()), create.call(URL, blob));
+    HTMLAnchorElement.prototype.click = function () {
+      window.__name = this.download;
+    };
+  });
+  await clickText(p, 'Erinnerung in den Kalender');
+  const [name, ics] = await p.evaluate(async () => [window.__name, await window.__file]);
+  check(
+    name.endsWith('.ics') && /DTSTART:\d{8}T183000/.test(ics) && ics.includes('UNTIL=20270223T235959'),
+    'Kalenderdatei: jede Woche zur gewählten Uhrzeit, bis zur Prüfung',
+  );
+  await clickText(p, 'Jetzt wiederholen');
+  // eine Aufgabe falsch, dann unterbrechen
+  if (await p.$('.card')) {
+    await clickText(p, 'Antwort zeigen', '.stage');
+    await clickText(p, 'Nochmal', '.stage');
+  } else await answer(p, '.stage', { wrong: true });
+  await clickText(p, 'Beenden');
+  check((await p.$$('.missed li')).length === 1, 'Auswertung nennt die Lektion, die noch nicht sitzt');
+  await clickText(p, 'Zum Wiederholungstag');
+  check(
+    (await text(p, '.weekly-now')).includes('1 von 3 Lektionen'),
+    'nach einer Pause geht es weiter, nichts doppelt',
+  );
+  await clickText(p, 'Weiter wiederholen');
+  for (let k = 0; k < 20 && !(await p.$('.score')); k++) {
+    if (await p.$('.card')) {
+      await clickText(p, 'Antwort zeigen', '.stage');
+      await clickText(p, 'Gut', '.stage');
+    } else {
+      await answer(p, '.stage');
+      await (await p.$$('.stage > .row .btn')).at(-1).click();
+      await sleep(50);
+    }
+  }
+  await clickText(p, 'Zum Wiederholungstag');
+  check((await text(p, '.weekly-now')).startsWith('Geschafft!'), 'alles wiederholt: nächster Termin wird angezeigt');
+  await go(p, '/');
+  check(!(await text(p, '.todo')).includes('Wiederholungstag'), 'Startseite: Hinweis verschwindet danach');
+  await go(p, '/wiederholungstag');
+  await p.select('[name=review-day]', '-1');
+  await sleep(100);
+  check((await text(p, '.weekly-now')).includes('ausgeschaltet'), 'Wiederholungstag lässt sich ausschalten');
+  await p.close();
+}
+
 // ======================================================================= 8. Übersetzung
 log('\n8. Sprachauswahl und Übersetzung (simulierte Browser-Übersetzung)');
 {
@@ -670,6 +731,7 @@ log('\n9. Handy-Ansicht, dunkles Design, Barrierefreiheit');
     '/lernen/fk07/l10',
     '/ueben',
     '/merkliste',
+    '/wiederholungstag',
     '/pruefung',
     '/plan',
     '/profil',

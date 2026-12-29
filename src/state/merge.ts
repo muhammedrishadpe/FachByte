@@ -46,6 +46,7 @@ export function mergeStates(mine: LearnState, other: LearnState): LearnState {
     exams: [...exams.values()].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0)).slice(-60),
     badges: mergeRec(mine.badges, other.badges, (x, y) => (x < y ? x : y)),
     exam: mine.exam.date ? mine.exam : other.exam,
+    review: { ...other.review, ...mine.review },
     lang: mine.lang || other.lang,
     stats: {
       calcOk: Math.max(mine.stats.calcOk, other.stats.calcOk),

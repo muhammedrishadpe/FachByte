@@ -6,11 +6,11 @@ import { Html } from '@/components/Html';
 import { LaterButton } from '@/components/LaterButton';
 import { QuestionCard } from '@/components/QuestionCard';
 import { ScorePanel } from '@/components/ScorePanel';
-import { getFk } from '@/content/catalog';
+import { getFk, readyFks } from '@/content/catalog';
 import { earnedPoints, totalPoints } from '@/lib/points';
 import type { Grade } from '@/lib/srs';
 import { answerQuestion, rateFlashcard } from '@/state/actions';
-import { isLater, type StudyItem } from '@/state/selectors';
+import { isLater, lessonOfItem, type StudyItem } from '@/state/selectors';
 import { useSession } from '@/state/session';
 import { useData } from '@/state/store';
 
@@ -23,13 +23,12 @@ const RATINGS: { g: Grade; label: string }[] = [
 
 export function SessionPage() {
   const session = useSession((s) => s.session);
-  const [finished, setFinished] = useState(false);
   /** zuletzt beantwortete Aufgabe: Sie lässt sich nicht mehr überspringen */
   const [answeredKey, setAnsweredKey] = useState('');
   const data = useData();
   const stage = useRef<HTMLDivElement>(null);
   if (!session) return <Navigate to="/ueben" replace />;
-  const { title, items, index, answered, correct, xp, points } = session;
+  const { mode, title, items, index, answered, correct, xp, points, missed, finished } = session;
   const max = totalPoints(items);
 
   // immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
@@ -44,21 +43,23 @@ export function SessionPage() {
         correct: s.correct + (ok ? 1 : 0),
         xp: s.xp + gained,
         points: s.points + earnedPoints(item, ok),
+        missed: ok ? s.missed : [...s.missed, item],
       },
     });
   };
   const advance = () => {
     const s = current();
     if (s.index + 1 < s.items.length) useSession.setState({ session: { ...s, index: s.index + 1 } });
-    else setFinished(true);
+    else finish();
   };
+
+  const finish = () => useSession.setState({ session: { ...current(), finished: true } });
 
   /** Vorgemerkte Aufgabe ohne Antwort auslassen. Sie zählt in dieser Übung nicht mit. */
   const skip = () => {
     const s = current();
     const rest = s.items.filter((_, i) => i !== s.index);
-    if (s.index >= rest.length) setFinished(true);
-    useSession.setState({ session: { ...s, items: rest } });
+    useSession.setState({ session: { ...s, items: rest, finished: s.index >= rest.length } });
     stage.current?.focus({ preventScroll: true });
   };
 
@@ -74,11 +75,12 @@ export function SessionPage() {
             {items[0]?.kind === 'c' ? 'gewusst' : 'richtig'} · {points} von {max} Punkten · +{xp} XP
           </div>
         </div>
+        {mode === 'weekly' && <MissedLessons items={missed} />}
         <div className="row">
-          <Link className="btn" to="/ueben" onClick={() => useSession.setState({ session: null })}>
-            Weiter üben
+          <Link className="btn" to={mode === 'weekly' ? '/wiederholungstag' : '/ueben'}>
+            {mode === 'weekly' ? 'Zum Wiederholungstag' : 'Weiter üben'}
           </Link>
-          <Link className="btn sec" to="/" onClick={() => useSession.setState({ session: null })}>
+          <Link className="btn sec" to="/">
             Zur Startseite
           </Link>
         </div>
@@ -93,7 +95,7 @@ export function SessionPage() {
         <span>
           {index + 1} von {items.length}
         </span>
-        <button type="button" className="btn sec sm" onClick={() => setFinished(true)}>
+        <button type="button" className="btn sec sm" onClick={finish}>
           Beenden
         </button>
       </div>
@@ -137,6 +139,30 @@ export function SessionPage() {
         />
       </div>
     </section>
+  );
+}
+
+/** Nach dem Wiederholungstag: Welche Lektionen sitzen noch nicht? */
+function MissedLessons({ items }: { items: StudyItem[] }) {
+  const lessons = readyFks().flatMap((fk) =>
+    fk.data.lessons
+      .filter((l) => items.some((i) => i.fk === fk.id && lessonOfItem(fk.id, i.id) === l.id))
+      .map((lesson) => ({ fk, lesson })),
+  );
+  if (!lessons.length) return null;
+  return (
+    <div className="missed">
+      <h2>Diese Lektionen noch einmal ansehen</h2>
+      <ul>
+        {lessons.map(({ fk, lesson }) => (
+          <li key={`${fk.id}:${lesson.id}`}>
+            <Link className="inline-link" to={`/lernen/${fk.id}/${lesson.id}`}>
+              {fk.nr} {lesson.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

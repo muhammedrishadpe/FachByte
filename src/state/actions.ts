@@ -5,7 +5,7 @@ import { XP, withAnswer } from '@/lib/progress';
 import { review, type Grade } from '@/lib/srs';
 import { lessonKey, type Settings } from './selectors';
 import { useStore } from './store';
-import type { ExamResult, LearnState } from './types';
+import type { ExamResult, LearnState, ReviewSettings } from './types';
 
 const update = (recipe: (s: LearnState) => void) => useStore.getState().update(recipe);
 
@@ -88,6 +88,12 @@ export function saveExamResult(result: ExamResult, answers: Record<string, boole
 export function saveSettings(c: Settings) {
   update((s) => {
     s.exam = { date: c.date ?? undefined, start: c.start, days: c.days, mins: c.mins };
+  });
+}
+
+export function saveReview(review: Required<ReviewSettings>) {
+  update((s) => {
+    s.review = review;
   });
 }
 

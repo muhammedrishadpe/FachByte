@@ -16,6 +16,7 @@ import { PlanPage } from './pages/PlanPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SessionPage } from './pages/SessionPage';
+import { WeeklyPage } from './pages/WeeklyPage';
 import { settingsOf } from './state/selectors';
 import { useStore } from './state/store';
 import { useUi } from './state/ui';
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="ueben" element={<PracticePage />} />
           <Route path="ueben/sitzung" element={<SessionPage />} />
           <Route path="merkliste" element={<LaterPage />} />
+          <Route path="wiederholungstag" element={<WeeklyPage />} />
           <Route path="pruefung" element={<ExamPage />} />
           <Route path="pruefung/:fk" element={<ExamRun />} />
           <Route path="rechnen" element={<CalcListPage />} />

@@ -30,10 +30,11 @@ export function PrivacyPage() {
         <h2>Dein Lernstand</h2>
         <p>
           Erledigte Lektionen, Antworten, Wiederholungstermine, Merkliste, XP, Lerntage, Prüfungsergebnisse, Erfolge,
-          Prüfungsdatum, Sprache und Farbschema (hell oder dunkel) werden im <b>Speicher deines Browsers</b>{' '}
-          (localStorage) abgelegt. Das ist nötig, damit die App funktioniert (§ 25 Abs. 2 Nr. 2 TDDDG), und wird
-          nirgendwohin gesendet. Kein Name, keine E-Mail-Adresse, keine Gerätedaten. Löschen kannst du alles jederzeit
-          unter <Link to="/profil#datenschutz">Profil → Alles zurücksetzen</Link> oder über die Browserdaten.
+          Prüfungsdatum, Wiederholungstag, Sprache und Farbschema (hell oder dunkel) werden im{' '}
+          <b>Speicher deines Browsers</b> (localStorage) abgelegt. Das ist nötig, damit die App funktioniert (§ 25 Abs.
+          2 Nr. 2 TDDDG), und wird nirgendwohin gesendet. Kein Name, keine E-Mail-Adresse, keine Gerätedaten. Löschen
+          kannst du alles jederzeit unter <Link to="/profil#datenschutz">Profil → Alles zurücksetzen</Link> oder über
+          die Browserdaten.
         </p>
         <p>
           Nutzt du die App innerhalb von Claude (claude.ai), wird der Lernstand stattdessen im privaten Speicherbereich
@@ -44,6 +45,13 @@ export function PrivacyPage() {
         <p>
           Speicherst du deinen Lernstand als Datei, legt dein Browser sie auf deinem Gerät ab. Die App sendet sie
           nirgendwohin. Du entscheidest selbst, wo du sie aufbewahrst.
+        </p>
+
+        <h2>Erinnerung im Kalender</h2>
+        <p>
+          Auf Wunsch erstellt die App eine Kalenderdatei für deinen Wiederholungstag. Sie entsteht auf deinem Gerät und
+          enthält nur Wochentag, Uhrzeit, das Ende vor deiner Prüfung und den Link zur App. Fügst du sie einem
+          Online-Kalender hinzu, gilt die Datenschutzerklärung dieses Kalenders.
         </p>
 
         <h2>Übersetzung</h2>
