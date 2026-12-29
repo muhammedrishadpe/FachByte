@@ -9,8 +9,13 @@ export const recap02: FkRecap = {
       'Angebot sinkt bei gleicher Nachfrage: Preis steigt. Nachfrage sinkt bei gleichem Angebot: Preis sinkt.',
     ],
     [
-      '<b>Monopol:</b> ein Anbieter, keine Auswahl. <b>Oligopol:</b> wenige Anbieter, z. B. Mobilfunk. <b>Polypol:</b> viele Anbieter, starker Wettbewerb.',
-      '<b>Nachfragemonopol</b> (Monopson): nur ein Käufer.',
+      'Marktform = <b>wie viele</b> Anbieter und Nachfrager es gibt.',
+      'Bei vielen Nachfragern: <b>Monopol</b> = ein Anbieter, keine Auswahl. <b>Oligopol</b> = wenige Anbieter, z. B. Mobilfunknetze. <b>Polypol</b> = viele Anbieter, starker Wettbewerb.',
+    ],
+    [
+      'Die Seite mit <b>weniger</b> Teilnehmern hat meist mehr Macht über den Preis und gibt den Namen: Angebots- oder Nachfrage-.',
+      'Viele Anbieter: <b>Nachfragemonopol</b> = ein Käufer, <b>Nachfrageoligopol</b> = wenige Käufer.',
+      '<b>Zweiseitiges Monopol:</b> ein Anbieter, ein Käufer. <b>Zweiseitiges Oligopol:</b> auf beiden Seiten wenige.',
     ],
     [
       '<b>Käufermarkt:</b> Angebot größer als Nachfrage, Käufer im Vorteil, Rabatte. Hier überzeugen Beratung und Service.',
