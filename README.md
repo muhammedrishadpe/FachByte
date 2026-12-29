@@ -14,7 +14,7 @@ FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den G
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Lernen**           | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                            |
 | **Üben**             | 403 Aufgaben und 295 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
-| **Wiederholungstag** | Einmal pro Woche alle gelernten Lektionen auffrischen, mit Erinnerung im eigenen Kalender              |
+| **Wiederholungstag** | Einmal pro Woche alle Themen der gelernten Lektionen schnell durchgehen, mit Kalender-Erinnerung       |
 | **Merkliste**        | Lektionen, Rechenarten und Aufgaben für später vormerken und noch einmal lernen                        |
 | **Rechnen**          | 20 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
 | **Prüfung**          | Mini-Prüfung je Fragenkomplex: 15 Aufgaben, 30 Minuten, Auswertung mit Note                            |
@@ -83,7 +83,7 @@ Aufbau, Datenmodell, Sicherheitskonzept und Entwurfsentscheidungen beschreibt di
 
 ### Inhalte ändern
 
-Jeder Fragenkomplex ist eine Datei in `src/content/` (`fk01.ts` bis `fk07.ts`), eingetragen in `catalog.ts`.
+Jeder Fragenkomplex ist eine Datei in `src/content/` (`fk01.ts` bis `fk07.ts`), eingetragen in `catalog.ts`. Der Schnelldurchgang für den Wiederholungstag steht in `src/content/recap/`: je Abschnitt einer Lektion ein paar Stichpunkte.
 `npm test` prüft, ob die Lösungen gültig sind und jede Aufgabe zu einer Lektion gehört.
 
 ### Veröffentlichung
@@ -101,11 +101,11 @@ Die Inhalte können Fehler enthalten. Verbindlich sind immer die Angaben deiner 
 
 ## Lizenz
 
-| Teil                                                                    | Lizenz                              | In Kurzform                                                                                                                                                                                     |
-| ----------------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code                                                                    | [MIT](LICENSE)                      | Nutzen, ändern und weitergeben erlaubt, der Lizenzhinweis bleibt erhalten                                                                                                                       |
-| Lerninhalte (`src/content/fk01.ts` bis `fk07.ts`) und Bilder in `docs/` | [CC BY-SA 4.0](LICENSE-INHALTE.txt) | Nutzen, ändern und weitergeben erlaubt, mit Namensnennung, Link und unter derselben Lizenz                                                                                                      |
-| Schriften und Bibliotheken                                              | eigene Lizenzen                     | [Gabarito](public/licenses/gabarito-OFL.txt), [Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt), [Bibliotheken](public/licenses/third-party.txt) |
+| Teil                                                                                 | Lizenz                              | In Kurzform                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------ | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Code                                                                                 | [MIT](LICENSE)                      | Nutzen, ändern und weitergeben erlaubt, der Lizenzhinweis bleibt erhalten                                                                                                                       |
+| Lerninhalte (`src/content/fk01.ts` bis `fk07.ts` und `recap/`) und Bilder in `docs/` | [CC BY-SA 4.0](LICENSE-INHALTE.txt) | Nutzen, ändern und weitergeben erlaubt, mit Namensnennung, Link und unter derselben Lizenz                                                                                                      |
+| Schriften und Bibliotheken                                                           | eigene Lizenzen                     | [Gabarito](public/licenses/gabarito-OFL.txt), [Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt), [Bibliotheken](public/licenses/third-party.txt) |
 
 Namensnennung für die Lerninhalte: „FachByte von muhammedrishadpe, CC BY-SA 4.0“ mit Link zu diesem Repository. Änderungen bitte kennzeichnen.
 

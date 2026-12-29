@@ -2,7 +2,7 @@
 import { create } from 'zustand';
 import { getFk } from '@/content/catalog';
 import { pickWeighted, shuffle } from '@/lib/random';
-import { allItems, dueItems, isLearned, laterList, scoreOf, type StudyItem } from './selectors';
+import { allItems, dueItems, isLearned, laterList, lessonKeysOf, scoreOf, type StudyItem } from './selectors';
 import { useStore } from './store';
 import { weeklyItems } from './weekly';
 
@@ -21,7 +21,9 @@ export interface PracticeSession {
   points: number;
   /** falsch beantwortet oder nicht gewusst */
   missed: StudyItem[];
-  /** Wiederholungstag: Lektion, deren Zusammenfassung gerade gezeigt wird (z. B. "fk01:l3") */
+  /** Wiederholungstag: alle Lektionen dieser Übung */
+  lessons: string[];
+  /** Wiederholungstag: Lektion, die gerade im Schnelldurchgang ist (z. B. "fk01:l3") */
   recap: string | null;
   /** Auswertung wird gezeigt */
   finished: boolean;
@@ -101,6 +103,7 @@ const newSession = (mode: PracticeMode, items: StudyItem[]): PracticeSession => 
   xp: 0,
   points: 0,
   missed: [],
+  lessons: mode === 'weekly' ? lessonKeysOf(items) : [],
   recap: null,
   finished: false,
 });

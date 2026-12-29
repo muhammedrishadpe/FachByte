@@ -657,14 +657,19 @@ log('\n7d. Wiederholungstag: alle gelernten Lektionen, Erinnerung im Kalender');
       await sleep(50);
     }
   };
-  // erste Lektion ganz, in der zweiten nur eine Aufgabe (falsch), dann unterbrechen
+  // erste Lektion ganz, in der zweiten nur die Aufgabe (falsch), dann unterbrechen
   check((await text(p, '.sbar')).includes('Lektion 1 von 3'), 'Lektion für Lektion');
-  for (let k = 0; k < 5 && !(await p.$('.recap')); k++) await step(false);
+  await step(false);
   const recap = await text(p, '.recap');
   check(
-    recap.includes(done[0].title) && recap.includes('Das Wichtigste in Kürze'),
-    'nach den Aufgaben kommt die Zusammenfassung derselben Lektion',
+    [done[0].title, ...done[0].sections.map((s) => s.h)].every((t) => recap.includes(t)) && !(await p.$('.points')),
+    'nach der Aufgabe kommen alle Themen derselben Lektion, noch verdeckt',
   );
+  for (let k = 1; k <= done[0].sections.length; k++) {
+    await clickText(p, 'Aufdecken', '.topics');
+    if ((await p.$$('.topics .points')).length !== k) check(false, `Thema ${k} wird aufgedeckt`);
+  }
+  check(true, 'jedes Thema lässt sich einzeln aufdecken');
   await clickText(p, 'Nächste Lektion');
   await step(true);
   await clickText(p, 'Beenden');
@@ -676,8 +681,11 @@ log('\n7d. Wiederholungstag: alle gelernten Lektionen, Erinnerung im Kalender');
   check((await text(p, '.weekly-now')).includes('1 von 3 Lektionen'), 'nur die ganz wiederholte Lektion zählt');
   await clickText(p, 'Weiter wiederholen');
   for (let k = 0; k < 20 && !(await p.$('.score')); k++) {
-    if (await p.$('.recap')) await clickText(p, '', '.recap');
-    else await step(false);
+    if (await p.$('.recap')) {
+      await clickText(p, 'Alle Themen aufdecken', '.recap');
+      await p.click('.recap > .row .btn');
+      await sleep(50);
+    } else await step(false);
   }
   await clickText(p, 'Zum Wiederholungstag');
   check((await text(p, '.weekly-now')).startsWith('Geschafft!'), 'alles wiederholt: nächster Termin wird angezeigt');

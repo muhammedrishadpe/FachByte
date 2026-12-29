@@ -55,10 +55,14 @@ const fk02: FkContent = {
           h: 'Marktformen: Monopol, Oligopol, Polypol',
           body: `<p>Auf jedem Markt gibt es zwei Seiten: die <b>Anbieter</b> (sie verkaufen) und die <b>Nachfrager</b> (sie kaufen). Die <b>Marktform</b> sagt, <b>wie viele</b> es auf jeder Seite gibt: einen, wenige oder viele.</p>
 <p>Zuerst die drei wichtigsten Marktformen. Bei allen dreien gibt es <b>viele Nachfrager</b>. Nur die Zahl der Anbieter ändert sich:</p>
-<table class="t"><thead><tr><th>Marktform</th><th>Anbieter</th><th>Nachfrager</th><th>Folge für den Kunden</th></tr></thead><tbody>
-<tr><td><b>Monopol</b></td><td>einer</td><td>viele</td><td>keine Auswahl, der Anbieter bestimmt den Preis weitgehend selbst</td></tr>
-<tr><td><b>Oligopol</b></td><td>wenige große</td><td>viele</td><td>wenig Auswahl, die Anbieter beobachten sich gegenseitig genau</td></tr>
-<tr><td><b>Polypol</b></td><td>viele kleine</td><td>viele</td><td>große Auswahl, starker Wettbewerb, Preise eher niedrig</td></tr></tbody></table>
+<table class="t"><thead><tr><th>Marktform</th><th>Anbieter</th><th>Nachfrager</th></tr></thead><tbody>
+<tr><td><b>Monopol</b></td><td>einer</td><td>viele</td></tr>
+<tr><td><b>Oligopol</b></td><td>wenige große</td><td>viele</td></tr>
+<tr><td><b>Polypol</b></td><td>viele kleine</td><td>viele</td></tr></tbody></table>
+<p>Das bedeutet für den Kunden:</p>
+<ul><li><b>Monopol:</b> keine Auswahl, der Anbieter bestimmt den Preis weitgehend selbst.</li>
+<li><b>Oligopol:</b> wenig Auswahl, die Anbieter beobachten sich gegenseitig genau.</li>
+<li><b>Polypol:</b> große Auswahl, starker Wettbewerb, Preise eher niedrig.</li></ul>
 <div class="bsp"><b>Beispiele:</b>
 <ul><li><b>Monopol:</b> Ein Ersatzteil liefert nur der Hersteller. Alle Besitzer des Geräts müssen es dort kaufen.</li>
 <li><b>Oligopol:</b> In Deutschland gibt es nur wenige Betreiber von Mobilfunknetzen, aber Millionen Kunden.</li>
@@ -82,12 +86,12 @@ const fk02: FkContent = {
 <p>So findest du den Namen in zwei Schritten:</p>
 <ol><li><b>Auf welcher Seite sind weniger?</b> Bei den Anbietern beginnt der Name mit <i>Angebots-</i>, bei den Nachfragern mit <i>Nachfrage-</i>.</li>
 <li><b>Wie viele sind es dort?</b> Bei einem endet der Name auf <i>-monopol</i>, bei wenigen auf <i>-oligopol</i>.</li></ol>
-<table class="t"><thead><tr><th>Anbieter</th><th>Nachfrager</th><th>Marktform</th><th>Wer hat mehr Macht?</th></tr></thead><tbody>
-<tr><td>einer</td><td>viele</td><td><b>Angebotsmonopol</b> (kurz: Monopol)</td><td>der Anbieter</td></tr>
-<tr><td>wenige</td><td>viele</td><td><b>Angebotsoligopol</b> (kurz: Oligopol)</td><td>die Anbieter</td></tr>
-<tr><td>viele</td><td>viele</td><td><b>Polypol</b></td><td>niemand allein</td></tr>
-<tr><td>viele</td><td>wenige</td><td><b>Nachfrageoligopol</b></td><td>die Nachfrager</td></tr>
-<tr><td>viele</td><td>einer</td><td><b>Nachfragemonopol</b></td><td>der Nachfrager</td></tr></tbody></table>
+<table class="t"><thead><tr><th>Anbieter</th><th>Nachfrager</th><th>Marktform</th></tr></thead><tbody>
+<tr><td>einer</td><td>viele</td><td><b>Angebots&shy;monopol</b> (kurz: Monopol)</td></tr>
+<tr><td>wenige</td><td>viele</td><td><b>Angebots&shy;oligopol</b> (kurz: Oligopol)</td></tr>
+<tr><td>viele</td><td>viele</td><td><b>Polypol</b></td></tr>
+<tr><td>viele</td><td>wenige</td><td><b>Nachfrage&shy;oligopol</b></td></tr>
+<tr><td>viele</td><td>einer</td><td><b>Nachfrage&shy;monopol</b></td></tr></tbody></table>
 <div class="bsp"><b>Beispiele:</b>
 <ul><li><b>Nachfrageoligopol:</b> Viele kleine Hersteller von Lebensmitteln verkaufen an wenige große Supermarktketten. Die Ketten können niedrige Einkaufspreise durchsetzen.</li>
 <li><b>Nachfragemonopol:</b> Viele Baufirmen wollen Autobahnen bauen. Es gibt aber nur einen Auftraggeber, den Bund.</li></ul></div>
@@ -95,7 +99,7 @@ const fk02: FkContent = {
 <ul><li><b>Zweiseitiges Monopol:</b> ein Anbieter, ein Nachfrager. Beispiel: Nur eine Firma baut ein Spezialteil, und nur ein Kunde braucht es.</li>
 <li><b>Zweiseitiges Oligopol:</b> wenige Anbieter, wenige Nachfrager. Beispiel: Wenige Werften bauen große Kreuzfahrtschiffe, und wenige Reedereien kaufen sie.</li></ul>
 <p>Trifft einer auf wenige, spricht man von einem <b>beschränkten Monopol</b>. Bei einem Anbieter und wenigen Nachfragern ist es ein <i>beschränktes Angebotsmonopol</i>, bei wenigen Anbietern und einem Nachfrager ein <i>beschränktes Nachfragemonopol</i>.</p>
-<div class="tipp"><b>Prüfungstipp:</b> Der Prüfungskatalog nennt als Beispiele Monopol, Oligopol und Polypol. Lerne diese drei zuerst sicher. Bei den anderen reicht es, wenn du den Namen mit den zwei Schritten herleiten kannst.</div>`,
+<div class="tipp"><b>Prüfungstipp:</b> Der Prüfungskatalog nennt als Beispiele Monopol, Oligopol und Polypol. Lerne diese drei zuerst sicher. Die anderen Namen kannst du mit den zwei Schritten herleiten.</div>`,
           check: {
             type: 'match',
             q: 'Zähle beide Seiten und ordne die Marktform zu.',
