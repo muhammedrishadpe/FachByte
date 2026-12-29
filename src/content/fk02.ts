@@ -38,9 +38,12 @@ const fk02: FkContent = {
           h: 'Markt, Angebot und Nachfrage',
           body: `<p>Ein <b>Markt</b> ist jeder Ort, an dem <b>Angebot</b> (Verkäufer) und <b>Nachfrage</b> (Käufer) zusammentreffen. Das kann ein Laden sein, ein Onlineshop oder eine Ausschreibung.</p>
 <p>Auf dem Markt bildet sich der <b>Preis</b>:</p>
-<ul><li>Steigt die Nachfrage bei gleichem Angebot, <b>steigt</b> der Preis.</li>
-<li>Steigt das Angebot bei gleicher Nachfrage, <b>sinkt</b> der Preis.</li>
-<li>Der <b>Gleichgewichtspreis</b> ist der Preis, bei dem angebotene und nachgefragte Menge gleich sind.</li></ul>
+<table class="t"><thead><tr><th>Was ändert sich?</th><th>Preis</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Nachfrage <b>steigt</b></td><td>steigt</td><td>Schulbeginn, viele wollen Notebooks</td></tr>
+<tr><td>Nachfrage <b>sinkt</b></td><td>sinkt</td><td>Kaum jemand will noch DVD-Brenner</td></tr>
+<tr><td>Angebot <b>steigt</b></td><td>sinkt</td><td>Viele neue Hersteller verkaufen SSDs</td></tr>
+<tr><td>Angebot <b>sinkt</b></td><td>steigt</td><td>Eine Chipfabrik fällt aus</td></tr></tbody></table>
+<p>Dabei bleibt die jeweils andere Seite gleich. Der <b>Gleichgewichtspreis</b> ist der Preis, bei dem angebotene und nachgefragte Menge gleich sind.</p>
 <div class="bsp"><b>Beispiel:</b> Kurz vor Schulbeginn wollen viele Familien Notebooks kaufen. Die Nachfrage steigt, Händler senken ihre Rabatte, der Preis steigt.</div>`,
           check: {
             type: 'mc',
@@ -95,7 +98,7 @@ const fk02: FkContent = {
       id: 'l2',
       tk: 1,
       title: 'Zielgruppen und Angebote bewerten',
-      min: 35,
+      min: 42,
       goal: 'Du kannst eine Zielgruppe beschreiben und abgrenzen, den Bezugspreis eines Angebots berechnen und Angebote auch nach qualitativen Kriterien vergleichen.',
       sum: [
         'Eine Zielgruppe ist die Gruppe von Kunden, die man mit einem Produkt erreichen will. Man beschreibt sie mit Merkmalen und grenzt sie von anderen ab.',
@@ -119,7 +122,13 @@ const fk02: FkContent = {
 <tr><td>psychografisch</td><td>Interessen, Werte, Lebensstil</td><td>Unternehmenskultur, Haltung zu Neuem</td></tr>
 <tr><td>Verhalten</td><td>Kaufhäufigkeit, Preisbewusstsein</td><td>Einkaufsweg, Budget, Entscheidungswege</td></tr></tbody></table>
 <p><b>Abgrenzen</b> heißt: festlegen, wer <i>nicht</i> zur Zielgruppe gehört. So setzt man Zeit und Werbebudget gezielt ein.</p>
-<div class="bsp"><b>Beispiel:</b> Zielgruppe für einen Wartungsvertrag: Arztpraxen und Kanzleien in der Region mit 5 bis 30 Arbeitsplätzen ohne eigene IT-Abteilung. Nicht dazu gehören Großunternehmen mit eigener IT und Privatkunden.</div>`,
+<div class="bsp"><b>Beispiel:</b> Zielgruppe für einen Wartungsvertrag: Arztpraxen und Kanzleien in der Region mit 5 bis 30 Arbeitsplätzen ohne eigene IT-Abteilung. Nicht dazu gehören Großunternehmen mit eigener IT und Privatkunden.</div>
+<p><b>Marktbeobachtung:</b> Zur Zielgruppe gehört auch der Blick auf die Wettbewerber. Was bieten sie an, zu welchem Preis, mit welchen Bedingungen?</p>
+<table class="t"><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Marktanalyse</td><td>einmalige Untersuchung zu einem Zeitpunkt</td><td>Welche Systemhäuser gibt es heute in der Region?</td></tr>
+<tr><td>Marktbeobachtung</td><td>laufende Untersuchung über längere Zeit</td><td>jeden Monat Preise der Wettbewerber notieren</td></tr>
+<tr><td>Marktprognose</td><td>Vorhersage aus Analyse und Beobachtung</td><td>Nachfrage nach Cloud-Diensten steigt</td></tr></tbody></table>
+<div class="bsp"><b>Wettbewerber vergleichen (Wartung pro Arbeitsplatz und Monat):</b><br>Wir: 39 €, Reaktion in 4 Stunden, Kündigung monatlich.<br>Wettbewerber A: 29 €, Reaktion am nächsten Tag, 24 Monate Laufzeit.<br><b>Schluss:</b> A ist billiger, aber langsamer und bindet länger. Für Praxen ohne eigene IT werben wir mit schneller Hilfe und kurzer Laufzeit.</div>`,
           check: {
             type: 'mc',
             q: 'Welches Merkmal beschreibt eine B2B-Zielgruppe demografisch?',
@@ -170,7 +179,8 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <li><b>Kompatibilität</b> mit der vorhandenen IT</li>
 <li><b>Umwelt und Nachhaltigkeit:</b> Energieverbrauch, Rücknahme, Siegel</li></ul>
 <p>Um quantitative und qualitative Kriterien gemeinsam zu bewerten, nutzt man die <b>Nutzwertanalyse</b> (Lektion 8).</p>
-<div class="merke"><b>Merke:</b> Das billigste Angebot ist nicht automatisch das wirtschaftlichste. Ausfallzeiten, lange Lieferzeiten oder schlechter Support kosten auch Geld.</div>`,
+<div class="merke"><b>Merke:</b> Das billigste Angebot ist nicht automatisch das wirtschaftlichste. Ausfallzeiten, lange Lieferzeiten oder schlechter Support kosten auch Geld.</div>
+<div class="bsp"><b>Beispiel:</b> Angebot A kostet 1.794 €, Lieferzeit 6 Wochen, Support nur per E-Mail. Angebot B kostet 1.850 €, sofort lieferbar, Vor-Ort-Service. Die neuen Mitarbeitenden fangen in 2 Wochen an. <b>Empfehlung:</b> B. Es kostet 56 € mehr, aber nur B ist rechtzeitig da.</div>`,
           check: {
             type: 'multi',
             q: 'Welche Kriterien sind qualitativ? (mehrere richtig)',
@@ -181,7 +191,8 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
               'Höhe des Skontos',
             ],
             answer: [0, 2],
-            explain: 'Listenpreis und Skonto sind Zahlen in Euro oder Prozent, also quantitativ.',
+            explain:
+              'Die Reaktionszeit beschreibt den Service, die Zuverlässigkeit den Lieferanten. Beides steht nicht direkt in Euro im Angebot. Listenpreis und Skonto sind Zahlen in Euro oder Prozent, also quantitativ.',
           },
         },
       ],
@@ -191,7 +202,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       id: 'l3',
       tk: 2,
       title: 'Bedarfsanalyse: Daten erheben, auswerten, Arbeitsplätze planen',
-      min: 35,
+      min: 45,
       goal: 'Du kannst eine Bedarfsanalyse mit eigener Befragung und vorhandenen Daten durchführen, Ergebnisse auswerten und die wichtigsten Anforderungen an Büroarbeitsplätze nennen.',
       sum: [
         'Primärerhebung: eigene, neue Daten (Befragung, Beobachtung, Interview).',
@@ -236,9 +247,16 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <tr><td>geschlossene Frage</td><td>„Arbeiten Sie im Homeoffice? Ja / Nein“</td><td>leicht auszuwerten</td></tr>
 <tr><td>Auswahlfrage</td><td>„Wie viele Monitore brauchen Sie? 1 / 2 / 3“</td><td>leicht auszuwerten</td></tr>
 <tr><td>Skalenfrage</td><td>„Wie zufrieden sind Sie mit Ihrem PC? 1 bis 5“</td><td>Meinungen in Zahlen</td></tr></tbody></table>
-<p><b>Regeln für gute Fragen:</b> kurz und verständlich, nur eine Sache pro Frage, neutral formuliert. Eine <b>Suggestivfrage</b> legt die Antwort schon nahe und verfälscht das Ergebnis.</p>
+<p><b>Regeln für gute Fragen:</b> kurz und verständlich, nur eine Sache pro Frage, neutral formuliert. „Sind PC und Drucker schnell genug?“ sind zwei Fragen in einer. Eine <b>Suggestivfrage</b> legt die Antwort schon nahe und verfälscht das Ergebnis.</p>
 <p><b>Datenschutz:</b> Zweck der Befragung nennen, nur nötige Daten erheben, wenn möglich anonym befragen.</p>
-<div class="bsp"><b>Suggestivfrage:</b> „Sie finden doch sicher auch, dass Ihr alter PC viel zu langsam ist?“<br><b>Neutral:</b> „Wie bewerten Sie die Geschwindigkeit Ihres PCs? 1 (sehr langsam) bis 5 (sehr schnell)“</div>`,
+<div class="bsp"><b>Suggestivfrage:</b> „Sie finden doch sicher auch, dass Ihr alter PC viel zu langsam ist?“<br><b>Neutral:</b> „Wie bewerten Sie die Geschwindigkeit Ihres PCs? 1 (sehr langsam) bis 5 (sehr schnell)“</div>
+<p><b>Welche Methode passt?</b></p>
+<table class="t"><thead><tr><th>Methode</th><th>Vorteil</th><th>Nachteil</th></tr></thead><tbody>
+<tr><td>Online-Fragebogen</td><td>günstig, schnell, viele Personen</td><td>oft wenige Antworten, keine Rückfragen</td></tr>
+<tr><td>persönliches Interview</td><td>Rückfragen möglich, viele Details</td><td>braucht viel Zeit, schwer zu vergleichen</td></tr>
+<tr><td>Telefon</td><td>schnell, Rückfragen möglich</td><td>stört bei der Arbeit, nichts zu zeigen</td></tr>
+<tr><td>Beobachtung</td><td>zeigt, was wirklich passiert</td><td>aufwendig, Menschen fühlen sich kontrolliert</td></tr></tbody></table>
+<p><b>Wen befragen?</b> Bei einer <b>Vollerhebung</b> fragt man alle, zum Beispiel alle 30 Mitarbeitenden. Bei einer <b>Stichprobe</b> (Teilerhebung) fragt man nur einen Teil, zum Beispiel 200 von 5.000 Kunden. Die Stichprobe muss alle Gruppen gut abbilden, sonst stimmt das Ergebnis nicht.</p>`,
           check: {
             type: 'mc',
             q: 'Welche Frage ist eine Suggestivfrage?',
@@ -258,7 +276,10 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <div class="formel">Anteil in % = Anzahl der Nennungen ÷ Anzahl der Befragten × 100</div>
 <div class="bsp"><b>Beispiel:</b> 40 Mitarbeitende wurden befragt, 28 wünschen einen zweiten Monitor.<br>28 ÷ 40 × 100 = <b>70 %</b></div>
 <p>Bei Skalenfragen bildet man den <b>Durchschnitt</b> (Mittelwert): alle Werte addieren und durch die Anzahl teilen.</p>
-<p>Die Ergebnisse stellt man übersichtlich dar, zum Beispiel als Tabelle oder Balkendiagramm, und leitet daraus den <b>Bedarf</b> ab: Was wird wie oft gebraucht?</p>`,
+<p>Die Ergebnisse stellt man übersichtlich dar, zum Beispiel als Tabelle oder Balkendiagramm, und leitet daraus den <b>Bedarf</b> ab: Was wird wie oft gebraucht?</p>
+<div class="bsp"><b>Beispiel Durchschnitt:</b> Fünf Personen bewerten ihren PC mit 2, 3, 2, 4 und 1.<br>(2 + 3 + 2 + 4 + 1) ÷ 5 = 12 ÷ 5 = <b>2,4</b> von 5. Die Geräte werden eher schlecht bewertet.</div>
+<div class="bsp"><b>Vom Ergebnis zum Bedarf:</b> 28 von 40 Personen brauchen einen zweiten Monitor. Im Lager stehen noch 9 passende. Zu kaufen: 28 − 9 = <b>19 Monitore</b>.</div>
+<p><b>Vorhandene Daten auswerten:</b> Das geht genauso. Aus einer Inventarliste liest du zum Beispiel ab, wie viele PCs älter als 5 Jahre sind oder weniger als 8 GB RAM haben. Diese Geräte tauschst du zuerst aus.</p>`,
           check: {
             type: 'num',
             q: '25 Mitarbeitende wurden befragt. 15 arbeiten regelmäßig im Homeoffice. Wie viel Prozent sind das?',
@@ -296,7 +317,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       id: 'l4',
       tk: 3,
       title: 'Kommunikationsmodelle: Sender-Empfänger und 4 Ohren',
-      min: 30,
+      min: 34,
       goal: 'Du kannst das Sender-Empfänger-Modell und das 4-Ohren-Modell erklären, auf Kundengespräche anwenden und Missverständnisse vermeiden.',
       sum: [
         'Sender-Empfänger-Modell: Der Sender codiert eine Nachricht, der Empfänger decodiert sie. Störungen können die Nachricht verfälschen.',
@@ -363,7 +384,9 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <li><b>Nachfragen:</b> bei Unklarheit offen fragen, statt zu raten.</li>
 <li><b>Ich-Botschaften</b> statt Du-Vorwürfe: „Ich brauche noch die Fehlermeldung“ statt „Sie haben mir die Fehlermeldung nicht geschickt“.</li>
 <li><b>Fachbegriffe erklären</b> oder vermeiden, wenn der Kunde Laie ist.</li>
-<li><b>Gefühle ansprechen</b>, bevor man die Sache löst: „Ich verstehe, dass das ärgerlich ist.“</li></ul>`,
+<li><b>Gefühle ansprechen</b>, bevor man die Sache löst: „Ich verstehe, dass das ärgerlich ist.“</li></ul>
+<div class="bsp"><b>So klingt das im Gespräch:</b><br>Kunde: „Nichts geht mehr, und keiner hilft mir!“<br>Du: „Das ist ärgerlich, das verstehe ich.“ (Gefühl ansprechen)<br>Du: „Was genau passiert, wenn Sie sich anmelden?“ (offen nachfragen)<br>Kunde: „Da steht, mein Konto ist gesperrt.“<br>Du: „Sie kommen also nicht hinein, weil das Konto gesperrt ist. Richtig?“ (paraphrasieren)<br>Du: „Ich entsperre es jetzt. In zwei Minuten können Sie es noch einmal versuchen.“ (klarer nächster Schritt)</div>
+<p>Auch <b>Körpersprache und Stimme</b> gehören zur Nachricht (nonverbale und paraverbale Kommunikation). Passen sie nicht zu den Worten, glaubt man eher der Stimme und dem Gesicht.</p>`,
           check: {
             type: 'mc',
             q: 'Welche Antwort ist ein Beispiel für Paraphrasieren?',
@@ -385,7 +408,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       id: 'l5',
       tk: 3,
       title: 'Kunden beraten: Bedarf ermitteln und Angebote unterbreiten',
-      min: 35,
+      min: 40,
       goal: 'Du kannst ein Beratungsgespräch situationsgerecht führen, mit passenden Fragetechniken den Bedarf ermitteln und ein vollständiges Angebot unterbreiten.',
       sum: [
         'Situationsgerecht heißt: Sprache, Kanal und Ton an Kunde und Lage anpassen.',
@@ -431,7 +454,9 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <tr><td><b>Alternativfrage</b></td><td>„Möchten Sie lieber 14 oder 15,6 Zoll?“</td><td>Entscheidung erleichtern</td></tr>
 <tr><td><b>Kontrollfrage</b></td><td>„Habe ich Sie richtig verstanden, dass …?“</td><td>Verständnis sichern</td></tr></tbody></table>
 <p>Bei der Lösung nennt man den <b>Nutzen</b>, nicht nur das Merkmal: <i>Merkmal</i> „SSD mit 1 TB“ → <i>Nutzen</i> „Ihre Fotos und Projekte haben Platz, und der PC startet in Sekunden“.</p>
-<div class="fehler"><b>Typischer Fehler:</b> Gleich ein Produkt empfehlen, ohne den Bedarf zu kennen. Erst fragen, dann beraten.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Gleich ein Produkt empfehlen, ohne den Bedarf zu kennen. Erst fragen, dann beraten.</div>
+<p><b>Einwände behandeln:</b> Ein Einwand ist kein Nein, sondern oft eine offene Frage. Gehe in drei Schritten vor: Verständnis zeigen, Grund erfragen, mit Nutzen antworten.</p>
+<div class="bsp"><b>Kunde:</b> „Das ist mir zu teuer.“<br><b>Du:</b> „Verstehe, der Preis ist wichtig. Womit vergleichen Sie?“<br><b>Kunde:</b> „Im Internet kostet es 80 € weniger.“<br><b>Du:</b> „Bei uns sind Einrichtung, Datenübernahme und ein Ansprechpartner vor Ort dabei. Im Internet kommt das noch dazu.“</div>`,
           check: {
             type: 'mc',
             q: 'Welche Frage eignet sich am besten, um den Bedarf zu Beginn zu ermitteln?',
@@ -475,7 +500,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       id: 'l6',
       tk: 4,
       title: 'Technische und kaufmännische Texte auf Deutsch und Englisch',
-      min: 30,
+      min: 36,
       goal: 'Du kannst Datenblätter und kaufmännische Belege lesen, die wichtigsten englischen Fachbegriffe übersetzen und englische Texte für den Kunden auswerten.',
       sum: [
         'Technische Texte: Datenblatt (data sheet), Handbuch (manual), Spezifikation.',
@@ -527,7 +552,17 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <tr><td>4</td><td>Auftragsbestätigung</td><td>order confirmation</td><td>Lieferant → Kunde</td></tr>
 <tr><td>5</td><td>Lieferschein</td><td>delivery note</td><td>liegt der Lieferung bei</td></tr>
 <tr><td>6</td><td>Rechnung</td><td>invoice</td><td>Lieferant → Kunde</td></tr></tbody></table>
-<div class="tipp"><b>Prüfungstipp:</b> Lieferschein und Rechnung nicht verwechseln: Der Lieferschein zeigt, <i>was</i> geliefert wurde, meist ohne Preise. Die Rechnung fordert das Geld.</div>`,
+<div class="tipp"><b>Prüfungstipp:</b> Lieferschein und Rechnung nicht verwechseln: Der Lieferschein zeigt, <i>was</i> geliefert wurde, meist ohne Preise. Die Rechnung fordert das Geld.</div>
+<p><b>Weitere englische Begriffe für Angebote und Rechnungen:</b></p>
+<table class="t"><thead><tr><th>Englisch</th><th>Deutsch</th></tr></thead><tbody>
+<tr><td>net price / gross price</td><td>Nettopreis / Bruttopreis</td></tr>
+<tr><td>VAT (value added tax)</td><td>Umsatzsteuer</td></tr>
+<tr><td>discount / cash discount</td><td>Rabatt / Skonto</td></tr>
+<tr><td>terms of payment</td><td>Zahlungsbedingungen</td></tr>
+<tr><td>terms of delivery</td><td>Lieferbedingungen</td></tr>
+<tr><td>shipping costs</td><td>Versandkosten</td></tr>
+<tr><td>due date</td><td>Fälligkeitsdatum</td></tr>
+<tr><td>valid until</td><td>gültig bis</td></tr></tbody></table>`,
           check: {
             type: 'order',
             q: 'Bringe die Belege in die richtige Reihenfolge.',
@@ -543,7 +578,9 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <li>Frage klären: Was will der Kunde wissen?</li>
 <li>Gezielt die passenden Sätze lesen. Unbekannte Wörter aus dem Zusammenhang erschließen.</li>
 <li>Ergebnis für den Kunden auf Deutsch in einfachen Worten zusammenfassen.</li></ol>
-<div class="bsp"><b>Auszug aus einem Datenblatt:</b><br><i>„The UPS delivers 900 W output power. Runtime: up to 12 minutes at half load, 4 minutes at full load. Batteries are hot-swappable. Warranty: 3 years on the device, 2 years on batteries.“</i><br><br><b>Für den Kunden:</b> Die USV liefert bis 900 Watt. Bei halber Last überbrückt sie bis zu 12 Minuten, bei voller Last 4 Minuten. Die Akkus kann man im laufenden Betrieb wechseln. Garantie: 3 Jahre auf das Gerät, 2 Jahre auf die Akkus.</div>`,
+<div class="bsp"><b>Auszug aus einem Datenblatt:</b><br><i>„The UPS delivers 900 W output power. Runtime: up to 12 minutes at half load, 4 minutes at full load. Batteries are hot-swappable. Warranty: 3 years on the device, 2 years on batteries.“</i><br><br><b>Für den Kunden:</b> Die USV liefert bis 900 Watt. Bei halber Last überbrückt sie bis zu 12 Minuten, bei voller Last 4 Minuten. Die Akkus kann man im laufenden Betrieb wechseln. Garantie: 3 Jahre auf das Gerät, 2 Jahre auf die Akkus.</div>
+<div class="bsp"><b>Auszug aus einem Angebot:</b><br><i>„Unit price: 210.00 EUR net, plus 19 % VAT. 5 % discount on orders of 10 units or more. Terms of payment: 30 days net. This offer is valid until 30 June.“</i><br><br><b>Für den Kunden:</b> Ein Stück kostet 210 € ohne Umsatzsteuer, dazu kommen 19 %. Ab 10 Stück gibt es 5 % Rabatt. Die Rechnung muss innerhalb von 30 Tagen ohne Abzug bezahlt werden. Das Angebot gilt bis 30. Juni.</div>
+<div class="fehler"><b>Vorsicht, ähnliche Wörter:</b> <i>actual</i> heißt tatsächlich (nicht aktuell), <i>to become</i> heißt werden (nicht bekommen), <i>eventually</i> heißt schließlich (nicht eventuell). Im Englischen trennt der Punkt die Nachkommastellen: 1,500.00 EUR sind 1.500 €.</div>`,
           check: {
             type: 'mc',
             q: 'Laut dem Datenblatt-Auszug: Wie lange überbrückt die USV bei voller Last?',
@@ -559,7 +596,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       id: 'l7',
       tk: 4,
       title: 'Präsentieren und Medienkompetenz',
-      min: 25,
+      min: 30,
       goal: 'Du kannst eine Präsentation zielgruppengerecht aufbauen, passende Medien wählen und Quellen, Urheberrecht und Datenschutz beachten.',
       sum: [
         'Eine Präsentation hat Einleitung, Hauptteil und Schluss und eine klare Kernaussage.',
@@ -581,7 +618,13 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <tr><td>Schluss</td><td>Zusammenfassung, Kernaussage, Empfehlung, Fragen</td></tr></tbody></table>
 <p><b>Regeln für Folien:</b> eine Aussage pro Folie, wenige Stichpunkte statt ganzer Sätze, große Schrift, starker Kontrast, Diagramme statt Zahlenkolonnen, einheitliches Design.</p>
 <p><b>Beim Vortrag:</b> frei sprechen, Blickkontakt halten, nicht die Folien vorlesen, Zeit einhalten.</p>
-<div class="fehler"><b>Typischer Fehler:</b> Folien voller Text, die der Vortragende dann vorliest. Das Publikum liest schneller, als man spricht, und hört nicht mehr zu.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Folien voller Text, die der Vortragende dann vorliest. Das Publikum liest schneller, als man spricht, und hört nicht mehr zu.</div>
+<p><b>Welches Diagramm passt zu welchen Zahlen?</b></p>
+<table class="t"><thead><tr><th>Diagramm</th><th>Zeigt</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Balken oder Säulen</td><td>Vergleich von Werten</td><td>Kosten von drei Angeboten</td></tr>
+<tr><td>Linie</td><td>Entwicklung über die Zeit</td><td>Tickets pro Monat</td></tr>
+<tr><td>Kreis</td><td>Anteile an einem Ganzen (zusammen 100 %, wenige Teile)</td><td>Anteil der Betriebssysteme</td></tr>
+<tr><td>Tabelle</td><td>genaue Einzelwerte</td><td>technische Daten</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Was gehört in den Schluss einer Präsentation?',
@@ -643,7 +686,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       id: 'l8',
       tk: 5,
       title: 'Marketing: Nutzwertanalyse und Vertriebsformen',
-      min: 35,
+      min: 45,
       goal: 'Du kannst eine Nutzwertanalyse durchführen und berechnen, direkten und indirekten Vertrieb unterscheiden und Marketingmaßnahmen einordnen.',
       sum: [
         'Nutzwertanalyse: Kriterien festlegen, gewichten (Summe 100 %), Punkte vergeben, Gewichtung × Punkte rechnen, Teilnutzen addieren.',
@@ -674,7 +717,9 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <tr><td>Ergonomie</td><td>10 %</td><td>7</td><td>0,7</td><td>6</td><td>0,6</td></tr>
 <tr><td><b>Nutzwert</b></td><td>100 %</td><td></td><td><b>6,7</b></td><td></td><td><b>7,3</b></td></tr></tbody></table>
 <p>Monitor B hat den höheren Nutzwert, obwohl A günstiger ist.</p>
-<div class="fehler"><b>Typischer Fehler:</b> Die Gewichtungen ergeben nicht 100 %, oder man addiert die Punkte ohne Gewichtung.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Die Gewichtungen ergeben nicht 100 %, oder man addiert die Punkte ohne Gewichtung.</div>
+<div class="merke"><b>Merke:</b> Mehr Punkte heißt immer: besser für uns. Ein <i>niedriger</i> Preis bekommt deshalb <i>viele</i> Punkte. Bei gleichem Nutzwert entscheidet das wichtigste Kriterium oder ein Test.</div>
+<p><b>Vorteil:</b> Die Entscheidung ist für alle nachvollziehbar. <b>Nachteil:</b> Gewichtung und Punkte sind Einschätzungen, also subjektiv. Deshalb legt man die Gewichtung fest, <i>bevor</i> man die Punkte vergibt, am besten im Team.</p>`,
           check: {
             type: 'num',
             q: 'Drucker C: Preis (Gewichtung 50 %) 6 Punkte, Druckkosten (30 %) 8 Punkte, Service (20 %) 5 Punkte. Wie hoch ist der Nutzwert?',
@@ -693,7 +738,13 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
 <tr><td>Nachteile</td><td>hohe Kosten für eigenen Vertrieb, geringere Reichweite</td><td>weniger Kontrolle, Händler will Gewinnspanne</td></tr></tbody></table>
 <p><b>Reisender und Handelsvertreter</b> (beide gehören zum direkten Vertrieb, weil die Ware nicht über einen Händler läuft):</p>
 <ul><li><b>Reisender:</b> angestellt beim Hersteller, bekommt Gehalt und meist Provision.</li>
-<li><b>Handelsvertreter:</b> selbstständiger Kaufmann, vermittelt Verträge im <b>fremden Namen</b> und auf <b>fremde Rechnung</b>, bekommt Provision.</li></ul>`,
+<li><b>Handelsvertreter:</b> selbstständiger Kaufmann, vermittelt Verträge im <b>fremden Namen</b> und auf <b>fremde Rechnung</b>, bekommt Provision.</li></ul>
+<table class="t"><thead><tr><th>Wer verkauft?</th><th>In wessen Namen?</th><th>Auf wessen Rechnung?</th><th>Verdienst</th></tr></thead><tbody>
+<tr><td>Reisender (angestellt)</td><td>fremder Name</td><td>fremde Rechnung</td><td>Gehalt, meist plus Provision</td></tr>
+<tr><td>Handelsvertreter (selbstständig)</td><td>fremder Name</td><td>fremde Rechnung</td><td>Provision</td></tr>
+<tr><td>Kommissionär (selbstständig)</td><td>eigener Name</td><td>fremde Rechnung</td><td>Provision</td></tr>
+<tr><td>Händler (selbstständig)</td><td>eigener Name</td><td>eigene Rechnung</td><td>Spanne zwischen Einkauf und Verkauf</td></tr></tbody></table>
+<div class="bsp"><b>Reisender oder Handelsvertreter?</b> Der Reisende kostet 3.000 € Gehalt im Monat plus 2 % vom Umsatz. Der Handelsvertreter bekommt 8 % vom Umsatz.<br>Gleich teuer bei: 3.000 ÷ (0,08 − 0,02) = 3.000 ÷ 0,06 = <b>50.000 € Umsatz</b> im Monat.<br>Darunter ist der Handelsvertreter günstiger, darüber der Reisende.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Hardware-Hersteller verkauft seine Server ausschließlich über Systemhäuser. Welche Vertriebsform ist das?',
@@ -1271,7 +1322,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       tk: 5,
       lv: 3,
       type: 'num',
-      q: 'In einer Nutzwertanalyse sind drei Kriterien mit 45 % und 30 % gewichtet. Wie viel Prozent muss das dritte Kriterium haben?',
+      q: 'Eine Nutzwertanalyse hat drei Kriterien. Das erste ist mit 45 % gewichtet, das zweite mit 30 %. Mit wie viel Prozent muss das dritte gewichtet sein?',
       answer: 25,
       tol: 0,
       unit: '%',
@@ -1366,6 +1417,116 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       options: ['Produktpolitik', 'Preispolitik', 'Distributionspolitik', 'Kommunikationspolitik'],
       answer: 3,
       explain: 'Messen, Werbung, Website und Newsletter informieren Kunden: Kommunikationspolitik.',
+    },
+    {
+      id: 'qx1',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Systemhaus notiert jeden Monat die Preise und Vertragsbedingungen seiner drei wichtigsten Wettbewerber. Was macht es damit?',
+      options: ['Marktbeobachtung', 'eine einmalige Marktanalyse', 'eine Nutzwertanalyse', 'Zielgruppenabgrenzung'],
+      answer: 0,
+      explain:
+        'Marktbeobachtung läuft über längere Zeit. Eine Marktanalyse ist eine einmalige Untersuchung zu einem Zeitpunkt.',
+    },
+    {
+      id: 'qx2',
+      tk: 1,
+      lv: 3,
+      type: 'mc',
+      q: 'Angebot A: Bezugspreis 4.200 €, Lieferzeit 8 Wochen. Angebot B: Bezugspreis 4.350 €, Lieferzeit 5 Tage. Die Geräte werden in 2 Wochen gebraucht. Welche Empfehlung ist am besten begründet?',
+      options: [
+        'A, weil es 150 € billiger ist',
+        'B, weil nur B rechtzeitig geliefert wird. Das ist 150 € Aufpreis wert.',
+        'A, weil Lieferzeiten bei einem Vergleich nicht zählen',
+        'B, weil teurer immer besser ist',
+      ],
+      answer: 1,
+      explain:
+        'Der Preis ist nur ein Kriterium. A kommt sechs Wochen zu spät, deshalb hilft der niedrigere Preis dem Kunden nicht.',
+    },
+    {
+      id: 'qx3',
+      tk: 2,
+      lv: 2,
+      type: 'match',
+      q: 'Ordne der Situation die passende Erhebungsmethode zu.',
+      pairs: [
+        ['400 Personen sollen schnell und günstig gefragt werden', 'Online-Fragebogen'],
+        ['Die Abteilungsleiterin soll ihre Wünsche genau erklären', 'persönliches Interview'],
+        ['Man will sehen, wie am Empfang wirklich gearbeitet wird', 'Beobachtung'],
+      ],
+      explain:
+        'Viele Personen erreicht man günstig online. Für Details braucht man ein Gespräch mit Rückfragen. Wie wirklich gearbeitet wird, zeigt die Beobachtung.',
+    },
+    {
+      id: 'qx4',
+      tk: 2,
+      lv: 3,
+      type: 'num',
+      q: 'Eine Befragung ergibt: 60 % der 45 Mitarbeitenden brauchen ein Headset. 8 passende Headsets liegen im Lager. Wie viele müssen gekauft werden?',
+      answer: 19,
+      tol: 0,
+      unit: 'Stück',
+      explain: '60 % von 45 = 0,6 × 45 = 27 Headsets. 27 − 8 = 19 müssen gekauft werden.',
+    },
+    {
+      id: 'qx5',
+      tk: 3,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Kunde sagt: „Das Notebook ist mir zu teuer.“ Was ist die beste Reaktion?',
+      options: [
+        '„Dann kaufen Sie eben ein schlechteres.“',
+        '„Verstehe. Womit vergleichen Sie, und was ist Ihnen besonders wichtig?“',
+        '„Gut, dann bekommen Sie 30 % Rabatt.“',
+        '„Der Preis ist völlig normal.“',
+      ],
+      answer: 1,
+      explain:
+        'Zuerst Verständnis zeigen und den Grund erfragen, dann mit dem Nutzen antworten. Sofort Rabatt zu geben kostet Geld, ohne den Grund zu kennen.',
+    },
+    {
+      id: 'qx6',
+      tk: 4,
+      lv: 2,
+      type: 'mc',
+      q: '„Unit price: 1,250.00 EUR net, plus 19 % VAT, 3 % cash discount within 10 days.“ Was bedeutet das?',
+      options: [
+        '1.250 € inklusive Umsatzsteuer, 3 % Rabatt ab 10 Stück',
+        '1.250 € ohne Umsatzsteuer, 3 % Skonto bei Zahlung innerhalb von 10 Tagen',
+        '1,25 € ohne Umsatzsteuer, 3 % Skonto nach 10 Tagen',
+        '1.250 € ohne Umsatzsteuer, Lieferung in 10 Tagen',
+      ],
+      answer: 1,
+      explain:
+        'net = netto, VAT = Umsatzsteuer, cash discount = Skonto. Im Englischen trennt das Komma die Tausender und der Punkt die Nachkommastellen.',
+    },
+    {
+      id: 'qx7',
+      tk: 4,
+      lv: 1,
+      type: 'match',
+      q: 'Welches Diagramm passt am besten?',
+      pairs: [
+        ['Preise von vier Angeboten vergleichen', 'Balkendiagramm'],
+        ['Zahl der Tickets von Januar bis Dezember', 'Liniendiagramm'],
+        ['Anteile dreier Betriebssysteme an allen PCs', 'Kreisdiagramm'],
+      ],
+      explain:
+        'Balken vergleichen Werte, eine Linie zeigt die Entwicklung über die Zeit, ein Kreis zeigt Anteile an 100 %.',
+    },
+    {
+      id: 'qx8',
+      tk: 5,
+      lv: 3,
+      type: 'num',
+      q: 'Ein Reisender kostet 2.800 € im Monat plus 3 % vom Umsatz. Ein Handelsvertreter bekommt 10 % vom Umsatz. Bei welchem Monatsumsatz in Euro kosten beide gleich viel?',
+      answer: 40000,
+      tol: 0,
+      unit: '€',
+      explain:
+        '2.800 ÷ (0,10 − 0,03) = 2.800 ÷ 0,07 = 40.000 €. Probe: 2.800 + 1.200 = 4.000 € und 10 % von 40.000 = 4.000 €.',
     },
   ],
 
@@ -1552,17 +1713,42 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       f: 'Marketing-Mix (4 P)?',
       b: 'Produktpolitik, Preispolitik, Distributionspolitik, Kommunikationspolitik.',
     },
+    {
+      id: 'cx1',
+      tk: 1,
+      f: 'Marktanalyse und Marktbeobachtung?',
+      b: 'Analyse: einmalig, zu einem Zeitpunkt. Beobachtung: laufend, über längere Zeit. Aus beiden entsteht die Marktprognose.',
+    },
+    {
+      id: 'cx2',
+      tk: 2,
+      f: 'Vollerhebung und Stichprobe?',
+      b: 'Vollerhebung: alle werden befragt. Stichprobe: nur ein Teil, der alle Gruppen gut abbilden muss.',
+    },
+    {
+      id: 'cx3',
+      tk: 3,
+      f: 'Einwand eines Kunden behandeln?',
+      b: 'Verständnis zeigen, Grund erfragen, mit dem Nutzen antworten.',
+    },
+    { id: 'cx4', tk: 4, f: 'net, gross, VAT, cash discount?', b: 'netto, brutto, Umsatzsteuer, Skonto.' },
+    {
+      id: 'cx5',
+      tk: 5,
+      f: 'Kommissionär und Händler?',
+      b: 'Kommissionär: eigener Name, fremde Rechnung. Händler: eigener Name, eigene Rechnung.',
+    },
   ],
 
   map: {
     l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3', 'q4'],
-    l2: ['c5', 'c6', 'c7', 'c8', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'],
-    l3: ['c9', 'c10', 'c11', 'c12', 'c13', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18'],
+    l2: ['c5', 'c6', 'c7', 'c8', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'qx1', 'qx2', 'cx1'],
+    l3: ['c9', 'c10', 'c11', 'c12', 'c13', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'qx3', 'qx4', 'cx2'],
     l4: ['c14', 'c15', 'c16', 'q19', 'q20', 'q21'],
-    l5: ['c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28'],
-    l6: ['c23', 'c24', 'c25', 'c26', 'q29', 'q30', 'q31', 'q32'],
-    l7: ['c27', 'c28', 'q33', 'q34', 'q35', 'q36'],
-    l8: ['c29', 'c30', 'c31', 'c32', 'q37', 'q38', 'q39', 'q40', 'q41', 'q42', 'q43', 'q44', 'q45'],
+    l5: ['c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'qx5', 'cx3'],
+    l6: ['c23', 'c24', 'c25', 'c26', 'q29', 'q30', 'q31', 'q32', 'qx6', 'cx4'],
+    l7: ['c27', 'c28', 'q33', 'q34', 'q35', 'q36', 'qx7'],
+    l8: ['c29', 'c30', 'c31', 'c32', 'q37', 'q38', 'q39', 'q40', 'q41', 'q42', 'q43', 'q44', 'q45', 'qx8', 'cx5'],
   },
 };
 
