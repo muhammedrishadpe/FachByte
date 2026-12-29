@@ -20,11 +20,12 @@ const fk02: FkContent = {
       id: 'l1',
       tk: 1,
       title: 'Markt, Marktformen, Käufer- und Verkäufermarkt',
-      min: 25,
-      goal: 'Du kannst Monopol, Oligopol und Polypol unterscheiden, Käufer- und Verkäufermarkt erklären und sagen, was das für Preise und Beratung bedeutet.',
+      min: 30,
+      goal: 'Du kannst Monopol, Oligopol und Polypol nach Anbietern und Nachfragern unterscheiden, Käufer- und Verkäufermarkt erklären und sagen, was das für Preise und Beratung bedeutet.',
       sum: [
         'Ein Markt ist der Ort, an dem Angebot und Nachfrage zusammentreffen. Dort bildet sich der Preis.',
-        'Marktformen nach der Zahl der Anbieter: Monopol (einer), Oligopol (wenige), Polypol (viele).',
+        'Die Marktform zählt Anbieter und Nachfrager. Bei vielen Nachfragern gilt: Monopol (ein Anbieter), Oligopol (wenige), Polypol (viele).',
+        'Sind die Nachfrager in der Minderheit, heißt es Nachfragemonopol (einer) oder Nachfrageoligopol (wenige). Die Seite mit weniger Teilnehmern hat meist mehr Macht.',
         'Je mehr Anbieter, desto stärker der Wettbewerb und desto mehr Auswahl hat der Kunde.',
         'Käufermarkt: Angebot größer als Nachfrage, der Käufer ist im Vorteil.',
         'Verkäufermarkt: Nachfrage größer als Angebot, der Verkäufer ist im Vorteil.',
@@ -52,22 +53,60 @@ const fk02: FkContent = {
         },
         {
           h: 'Marktformen: Monopol, Oligopol, Polypol',
-          body: `<p>Marktformen unterscheidet man nach der <b>Zahl der Marktteilnehmer</b>. In der Prüfung geht es meist um die Anbieterseite:</p>
-<table class="t"><thead><tr><th>Marktform</th><th>Anbieter</th><th>Folge für den Kunden</th><th>Beispiel</th></tr></thead><tbody>
-<tr><td><b>Monopol</b></td><td>ein Anbieter</td><td>keine Auswahl, der Anbieter bestimmt den Preis weitgehend selbst</td><td>Ersatzteil, das nur der Hersteller liefert</td></tr>
-<tr><td><b>Oligopol</b></td><td>wenige große Anbieter</td><td>wenig Auswahl, Anbieter beobachten sich gegenseitig genau</td><td>Mobilfunknetze in Deutschland</td></tr>
-<tr><td><b>Polypol</b></td><td>viele kleine Anbieter</td><td>große Auswahl, starker Wettbewerb, Preise eher niedrig</td><td>Händler für PC-Zubehör</td></tr></tbody></table>
-<p>Dasselbe gibt es auf der Nachfrageseite: Gibt es nur einen Käufer, spricht man von einem <b>Nachfragemonopol</b> (Monopson), zum Beispiel wenn nur eine Behörde ein bestimmtes Spezialsystem kauft.</p>
+          body: `<p>Auf jedem Markt gibt es zwei Seiten: die <b>Anbieter</b> (sie verkaufen) und die <b>Nachfrager</b> (sie kaufen). Die <b>Marktform</b> sagt, <b>wie viele</b> es auf jeder Seite gibt: einen, wenige oder viele.</p>
+<p>Zuerst die drei wichtigsten Marktformen. Bei allen dreien gibt es <b>viele Nachfrager</b>. Nur die Zahl der Anbieter ändert sich:</p>
+<table class="t"><thead><tr><th>Marktform</th><th>Anbieter</th><th>Nachfrager</th><th>Folge für den Kunden</th></tr></thead><tbody>
+<tr><td><b>Monopol</b></td><td>einer</td><td>viele</td><td>keine Auswahl, der Anbieter bestimmt den Preis weitgehend selbst</td></tr>
+<tr><td><b>Oligopol</b></td><td>wenige große</td><td>viele</td><td>wenig Auswahl, die Anbieter beobachten sich gegenseitig genau</td></tr>
+<tr><td><b>Polypol</b></td><td>viele kleine</td><td>viele</td><td>große Auswahl, starker Wettbewerb, Preise eher niedrig</td></tr></tbody></table>
+<div class="bsp"><b>Beispiele:</b>
+<ul><li><b>Monopol:</b> Ein Ersatzteil liefert nur der Hersteller. Alle Besitzer des Geräts müssen es dort kaufen.</li>
+<li><b>Oligopol:</b> In Deutschland gibt es nur wenige Betreiber von Mobilfunknetzen, aber Millionen Kunden.</li>
+<li><b>Polypol:</b> Viele Händler verkaufen PC-Zubehör an viele Kunden.</li></ul></div>
 <div class="tipp"><b>Prüfungstipp:</b> Merke die Vorsilben: <i>mono</i> = eins, <i>oligo</i> = wenige, <i>poly</i> = viele.</div>`,
           check: {
             type: 'match',
-            q: 'Ordne die Marktform zu.',
+            q: 'Auf allen drei Märkten gibt es viele Nachfrager. Ordne die Marktform zu.',
             pairs: [
               ['ein Anbieter', 'Monopol'],
               ['wenige Anbieter', 'Oligopol'],
               ['viele Anbieter', 'Polypol'],
             ],
             explain: 'mono = eins, oligo = wenige, poly = viele.',
+          },
+        },
+        {
+          h: 'Marktformen: Auch die Käufer zählen',
+          body: `<p>Es geht auch umgekehrt: Manchmal gibt es viele Anbieter, aber nur einen oder wenige Nachfrager. Dann haben die <b>Käufer</b> die Macht.</p>
+<div class="merke"><b>Merke:</b> Die Seite mit <b>weniger</b> Teilnehmern hat meist mehr Macht über den Preis. Die andere Seite kann kaum ausweichen.</div>
+<p>So findest du den Namen in zwei Schritten:</p>
+<ol><li><b>Auf welcher Seite sind weniger?</b> Bei den Anbietern beginnt der Name mit <i>Angebots-</i>, bei den Nachfragern mit <i>Nachfrage-</i>.</li>
+<li><b>Wie viele sind es dort?</b> Bei einem endet der Name auf <i>-monopol</i>, bei wenigen auf <i>-oligopol</i>.</li></ol>
+<table class="t"><thead><tr><th>Anbieter</th><th>Nachfrager</th><th>Marktform</th><th>Wer hat mehr Macht?</th></tr></thead><tbody>
+<tr><td>einer</td><td>viele</td><td><b>Angebotsmonopol</b> (kurz: Monopol)</td><td>der Anbieter</td></tr>
+<tr><td>wenige</td><td>viele</td><td><b>Angebotsoligopol</b> (kurz: Oligopol)</td><td>die Anbieter</td></tr>
+<tr><td>viele</td><td>viele</td><td><b>Polypol</b></td><td>niemand allein</td></tr>
+<tr><td>viele</td><td>wenige</td><td><b>Nachfrageoligopol</b></td><td>die Nachfrager</td></tr>
+<tr><td>viele</td><td>einer</td><td><b>Nachfragemonopol</b></td><td>der Nachfrager</td></tr></tbody></table>
+<div class="bsp"><b>Beispiele:</b>
+<ul><li><b>Nachfrageoligopol:</b> Viele kleine Hersteller von Lebensmitteln verkaufen an wenige große Supermarktketten. Die Ketten können niedrige Einkaufspreise durchsetzen.</li>
+<li><b>Nachfragemonopol:</b> Viele Baufirmen wollen Autobahnen bauen. Es gibt aber nur einen Auftraggeber, den Bund.</li></ul></div>
+<p>Sind es auf <b>beiden</b> Seiten nur einer oder nur wenige, heißt die Marktform <b>zweiseitig</b> (Fachwort: bilateral). Beide Seiten brauchen sich dann gegenseitig und müssen verhandeln:</p>
+<ul><li><b>Zweiseitiges Monopol:</b> ein Anbieter, ein Nachfrager. Beispiel: Nur eine Firma baut ein Spezialteil, und nur ein Kunde braucht es.</li>
+<li><b>Zweiseitiges Oligopol:</b> wenige Anbieter, wenige Nachfrager. Beispiel: Wenige Werften bauen große Kreuzfahrtschiffe, und wenige Reedereien kaufen sie.</li></ul>
+<p>Trifft einer auf wenige, spricht man von einem <b>beschränkten Monopol</b>. Bei einem Anbieter und wenigen Nachfragern ist es ein <i>beschränktes Angebotsmonopol</i>, bei wenigen Anbietern und einem Nachfrager ein <i>beschränktes Nachfragemonopol</i>.</p>
+<div class="tipp"><b>Prüfungstipp:</b> Der Prüfungskatalog nennt als Beispiele Monopol, Oligopol und Polypol. Lerne diese drei zuerst sicher. Bei den anderen reicht es, wenn du den Namen mit den zwei Schritten herleiten kannst.</div>`,
+          check: {
+            type: 'match',
+            q: 'Zähle beide Seiten und ordne die Marktform zu.',
+            pairs: [
+              ['wenige Anbieter, viele Nachfrager', 'Angebotsoligopol'],
+              ['viele Anbieter, wenige Nachfrager', 'Nachfrageoligopol'],
+              ['viele Anbieter, ein Nachfrager', 'Nachfragemonopol'],
+              ['ein Anbieter, ein Nachfrager', 'Zweiseitiges Monopol'],
+            ],
+            explain:
+              'Suche zuerst die Seite mit weniger Teilnehmern: Sie gibt den Namen (Angebots- oder Nachfrage-). Einer heißt Monopol, wenige heißt Oligopol. Gibt es auf beiden Seiten nur einen, ist es ein zweiseitiges Monopol.',
           },
         },
         {
@@ -79,7 +118,7 @@ const fk02: FkContent = {
 <tr><td>Typisch</td><td>viel Werbung, Beratung und Service als Verkaufsargument</td><td>lange Lieferzeiten, Wartelisten</td></tr>
 <tr><td>IT-Beispiel</td><td>Standard-Notebooks, USB-Sticks</td><td>Grafikkarten während der Chipkrise 2020 bis 2021</td></tr></tbody></table>
 <p>Für die Beratung heißt das: Im Käufermarkt muss man den Kunden mit <b>Qualität, Beratung und Service</b> überzeugen. Im Verkäufermarkt muss man ehrlich über <b>Lieferzeiten</b> informieren und Alternativen anbieten.</p>
-<div class="fehler"><b>Typischer Fehler:</b> Käufermarkt mit „viele Käufer“ verwechseln. Entscheidend ist das Verhältnis: <i>mehr Angebot als Nachfrage</i>.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Käufermarkt mit „viele Käufer“ verwechseln. Bei der <b>Marktform</b> zählst du die <i>Teilnehmer</i>. Bei <b>Käufer- und Verkäufermarkt</b> vergleichst du die <i>Mengen</i>: Käufermarkt heißt mehr Angebot als Nachfrage.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Händler hat volle Lager mit Tastaturen, Kunden kaufen wenig, alle Händler werben mit Rabatten. Welche Marktsituation liegt vor?',
@@ -739,13 +778,13 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       type: 'mc',
       q: 'Was ist ein Oligopol?',
       options: [
-        'Ein Markt mit genau einem Anbieter',
-        'Ein Markt mit wenigen großen Anbietern',
-        'Ein Markt mit sehr vielen kleinen Anbietern',
+        'Ein Markt mit genau einem Anbieter und vielen Nachfragern',
+        'Ein Markt mit wenigen großen Anbietern und vielen Nachfragern',
+        'Ein Markt mit sehr vielen kleinen Anbietern und vielen Nachfragern',
         'Ein Markt ohne Nachfrage',
       ],
       answer: 1,
-      explain: 'Oligopol: wenige Anbieter. Monopol: einer. Polypol: viele.',
+      explain: 'Bei vielen Nachfragern gilt: wenige Anbieter = Oligopol, einer = Monopol, viele = Polypol.',
     },
     {
       id: 'q2',
@@ -789,6 +828,33 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       ],
       answer: [0, 1, 3],
       explain: 'Im Polypol gibt es viele Anbieter und starken Wettbewerb. Der Kunde hat große Auswahl.',
+    },
+    {
+      id: 'q46',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Viele kleine Zulieferer verkaufen Bauteile an drei große Computerhersteller. Welche Marktform ist das?',
+      options: ['Angebotsoligopol', 'Nachfrageoligopol', 'Polypol', 'Nachfragemonopol'],
+      answer: 1,
+      explain:
+        'Viele Anbieter, wenige Nachfrager. Weniger Teilnehmer gibt es bei den Nachfragern, und es sind wenige: Nachfrageoligopol.',
+    },
+    {
+      id: 'q47',
+      tk: 1,
+      lv: 2,
+      type: 'multi',
+      q: 'Viele Softwarefirmen bieten ein Programm an, das nur eine einzige Behörde braucht. Was stimmt? (mehrere richtig)',
+      options: [
+        'Es ist ein Nachfragemonopol',
+        'Es ist ein Angebotsmonopol',
+        'Die Behörde hat beim Preis viel Macht',
+        'Die Softwarefirmen können den Preis allein bestimmen',
+      ],
+      answer: [0, 2],
+      explain:
+        'Es gibt nur einen Nachfrager, aber viele Anbieter: Nachfragemonopol. Die Behörde kann zwischen vielen Firmen wählen und hat deshalb mehr Macht.',
     },
     {
       id: 'q5',
@@ -1376,7 +1442,18 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
       f: 'Markt?',
       b: 'Ort, an dem Angebot und Nachfrage zusammentreffen. Dort bildet sich der Preis.',
     },
-    { id: 'c2', tk: 1, f: 'Monopol, Oligopol, Polypol?', b: 'Ein Anbieter, wenige Anbieter, viele Anbieter.' },
+    {
+      id: 'c2',
+      tk: 1,
+      f: 'Monopol, Oligopol, Polypol?',
+      b: 'Ein Anbieter, wenige Anbieter, viele Anbieter. Auf der anderen Seite stehen immer viele Nachfrager.',
+    },
+    {
+      id: 'c33',
+      tk: 1,
+      f: 'Nachfragemonopol, Nachfrageoligopol?',
+      b: 'Ein Nachfrager oder wenige Nachfrager, aber viele Anbieter. Die Käufer haben mehr Macht über den Preis.',
+    },
     {
       id: 'c3',
       tk: 1,
@@ -1555,7 +1632,7 @@ Listenpreis 2.000,00 € − 200,00 € Rabatt = 1.800,00 € Zieleinkaufspreis<
   ],
 
   map: {
-    l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3', 'q4'],
+    l1: ['c1', 'c2', 'c33', 'c3', 'c4', 'q1', 'q2', 'q3', 'q4', 'q46', 'q47'],
     l2: ['c5', 'c6', 'c7', 'c8', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'],
     l3: ['c9', 'c10', 'c11', 'c12', 'c13', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18'],
     l4: ['c14', 'c15', 'c16', 'q19', 'q20', 'q21'],
