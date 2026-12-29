@@ -6,6 +6,7 @@ export const recap04: FkRecap = {
     [
       '<b>Bedarfsanalyse:</b> Ist-Analyse (Was ist da?) → Soll-Konzept (Was soll möglich sein?) → Anforderungen ableiten.',
       '<b>Funktional:</b> Was soll das System tun? <b>Nicht-funktional:</b> Wie gut? Leistung, Verfügbarkeit, Sicherheit, Bedienbarkeit.',
+      'Gute Anforderungen sind <b>messbar</b>: „Akku mindestens 8 Stunden“ statt „langer Akku“.',
     ],
     [
       '<b>Lastenheft:</b> vom Auftraggeber, zuerst. WAS und WOFÜR: Ist, Ziele, Anforderungen, Budget, Termine.',
@@ -16,12 +17,15 @@ export const recap04: FkRecap = {
     [
       'Ablauf: vorbereiten und Daten sichern → Firmware → partitionieren und formatieren → Betriebssystem → Treiber und Updates → Netzwerk → Software → testen und abnehmen → dokumentieren.',
       'Viele Geräte: <b>Image</b> oder Softwareverteilung. Schnellformatierung löscht Daten nicht sicher.',
+      '<b>NTFS</b> (Windows), <b>ext4</b> (Linux), <b>exFAT</b> (USB-Stick, große Dateien), <b>FAT32</b> (höchstens 4 GiB pro Datei).',
     ],
     [
       'Vier Angaben: IP-Adresse, Subnetzmaske, Standardgateway, DNS-Server. IPv4 hat 32 Bit.',
       'Nutzbare Hosts = 2<sup>(32 − Präfix)</sup> − 2 (minus Netz- und Broadcastadresse).',
       '/24: 254 (…255.0), /25: 126 (…128), /26: 62 (…192), /27: 30 (…224), /28: 14 (…240).',
       'Privat: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. Loopback: 127.0.0.1. APIPA 169.254.x.x: kein DHCP-Server erreicht.',
+      'Netz finden: Schrittweite = 256 − letzte Zahl der Maske. Beispiel .77/26: Schritt 64, Netz .64, Broadcast .127.',
+      'Das Gateway muss im eigenen Netz liegen.',
     ],
     [
       'IPv6: 128 Bit, acht Blöcke hexadezimal. Kürzen: führende Nullen weg, Nullblöcke <b>einmal</b> durch ::.',
@@ -48,6 +52,7 @@ export const recap04: FkRecap = {
     [
       '<b>Stationär:</b> PC, Terminal. <b>Mobil:</b> Notebook, Tablet, Smartphone.',
       '<b>LAN:</b> schnell, stabil, sicherer, braucht Kabel: für feste Plätze und Server. <b>WLAN:</b> flexibel, geteilt, störanfällig, braucht WPA2 oder WPA3.',
+      'Mobile Geräte schützen: verschlüsseln, Bildschirmsperre, VPN, Fernlöschung (<b>MDM</b>).',
     ],
     [
       'Sehbehinderung: großer Monitor, Vergrößerung, Großschrift-Tastatur. Blindheit: Screenreader, Braillezeile.',
@@ -86,6 +91,7 @@ export const recap04: FkRecap = {
       '<b>EULA:</b> Vertrag mit dem Endnutzer. <b>OEM:</b> an neue Hardware gebunden. <b>Retail:</b> einzeln, übertragbar. <b>Volumen:</b> viele Lizenzen.',
       '<b>GPL:</b> frei, aber weitergegebene Änderungen wieder unter GPL (Copyleft). <b>MIT, Apache, BSD:</b> auch in proprietärer Software, Hinweis bleibt.',
       '<b>Freeware:</b> kostenlos, nicht offen. <b>Shareware:</b> erst testen, dann kaufen. Zählung pro Gerät, Benutzer, gleichzeitigem Benutzer oder Kern.',
+      '<b>Unterlizenzierung:</b> mehr Installationen als Lizenzen, ein Verstoß. <b>Überlizenzierung:</b> bezahlt, aber nicht genutzt.',
     ],
     [
       '<b>Kauf:</b> einmal zahlen, lange nutzen. <b>Abo:</b> fester Betrag pro Zeitraum mit Updates. <b>Pay-per-Use:</b> nach Nutzung, gut bei schwankendem Bedarf.',
@@ -101,11 +107,13 @@ export const recap04: FkRecap = {
     [
       'Syntax: <b>Befehl</b> (was) + <b>Parameter</b> (wie) + <b>Argument</b> (womit), z. B. <code>ls -l /home</code>.',
       'Hilfe: Windows <code>/?</code>, Linux <code>--help</code> oder <code>man</code>. Linux unterscheidet Groß- und Kleinschreibung.',
+      '<b>Absoluter Pfad:</b> ab ganz oben. <b>Relativer Pfad:</b> ab dem aktuellen Ordner. <code>..</code> = ein Ordner höher.',
     ],
     [
       'Windows / Linux: <code>dir</code> / <code>ls</code>, <code>cd</code>, <code>mkdir</code>, <code>copy</code> / <code>cp</code>, <code>move</code>, <code>ren</code> / <code>mv</code>, <code>del</code> / <code>rm</code>.',
       '<code>chmod</code>: r = 4, w = 2, x = 1, Reihenfolge Besitzer, Gruppe, andere. 640 = rw-, r--, ---.',
       '<code>alias</code> legt eine Abkürzung an. <code>rm</code> und <code>del</code> löschen ohne Papierkorb.',
+      '<code>-rwxr-x---</code> lesen: Besitzer 7, Gruppe 5, andere 0 = <code>chmod 750</code>.',
     ],
   ],
   l7: [
@@ -113,6 +121,7 @@ export const recap04: FkRecap = {
       '<b>Statisch</b> für Server, Drucker, Router. <b>DHCP</b> für Clients (UDP 67/68).',
       '<b>DORA:</b> Discover, Offer, Request, Acknowledge. Die Adresse gilt für die Leasedauer.',
       '<b>Reservierung:</b> immer dieselbe Adresse anhand der MAC-Adresse.',
+      'Feste Adressen außerhalb des DHCP-Bereichs wählen, sonst droht ein IP-Konflikt.',
     ],
     [
       '<b>Personal (PSK):</b> ein Passwort für alle, für Zuhause. <b>Enterprise (802.1X):</b> eigenes Konto über RADIUS, für Unternehmen.',
@@ -145,11 +154,13 @@ export const recap04: FkRecap = {
       '<b>Variable:</b> Wert änderbar. <b>Konstante:</b> Wert bleibt.',
       '<b>Integer</b> ganze Zahl, <b>Float/Double</b> Kommazahl, <b>Boolean</b> wahr/falsch, <b>Char</b> ein Zeichen, <b>String</b> Text. Postleitzahl als String.',
       '<b>Array:</b> feste Größe, Index ab 0. <b>Liste:</b> wächst. <b>Dictionary:</b> Schlüssel → Wert. <b>Record/Struct:</b> verschiedene Typen zusammen.',
+      '<code>DIV</code> = ganzzahlige Division, <code>MOD</code> = Rest. 7 DIV 2 = 3, 7 MOD 2 = 1. UND: beide wahr. ODER: mindestens eins wahr.',
     ],
     [
       '<b>Sequenz:</b> von oben nach unten. <b>Verzweigung:</b> if/else, bei vielen Fällen switch/case.',
       '<b>for:</b> Anzahl bekannt. <b>while:</b> kopfgesteuert, 0-mal bis beliebig oft. <b>do-while:</b> fußgesteuert, mindestens einmal.',
       '<b>Endlosschleife:</b> Die Bedingung wird nie falsch.',
+      'Bei mehreren Grenzen die <b>größte zuerst</b> prüfen, sonst wird der spätere Zweig nie erreicht.',
     ],
     [
       '<b>Prozedur:</b> führt aus, ohne Rückgabewert. <b>Funktion:</b> gibt einen Wert zurück.',
@@ -176,6 +187,7 @@ export const recap04: FkRecap = {
       '<b>Pseudocode:</b> Ablauf ohne feste Programmiersprache. Wichtig: eindeutige Schlüsselwörter und Einrückung.',
       '← Zuweisung, EINGABE, AUSGABE, WENN … DANN … SONST, FÜR … BIS, SOLANGE (kopfgesteuert), WIEDERHOLE … BIS (fußgesteuert).',
       'Grafisch: Programmablaufplan (PAP), Struktogramm (Nassi-Shneiderman).',
+      '„falls, wenn, ab“ → Verzweigung. „für jeden, solange, bis“ → Schleife. Startwerte vor die Schleife, Ausgabe dahinter.',
     ],
     [
       '<b>Schreibtischtest:</b> Code von Hand ausführen, für jede Variable eine Spalte, für jeden Durchlauf eine Zeile.',
@@ -196,10 +208,12 @@ export const recap04: FkRecap = {
       '<b>Klassendiagramm:</b> Rechteck mit Name, Attributen, Methoden und Sichtbarkeit.',
       'Assoziation: Linie. <b>Aggregation:</b> leere Raute, Teil lebt allein weiter. <b>Komposition:</b> gefüllte Raute, Teil lebt nicht ohne Ganzes. <b>Vererbung:</b> leeres Dreieck zur Oberklasse („ist ein“).',
       'Multiplizitäten: 1, 0..1, * oder 0..* (beliebig viele), 1..* (mindestens eins).',
+      'Die Multiplizität steht bei der Klasse, deren Objekte man zählt: Rechnung 1 — 1..* Position.',
     ],
     [
       '<b>Aktivitätsdiagramm:</b> Ablauf Schritt für Schritt.',
       'Start = gefüllter Kreis, Aktion = abgerundetes Rechteck, Verzweigung = Raute mit [Bedingung], parallel = dicker Balken, Ende = Kreis mit Punkt, <b>Swimlanes</b> = wer es macht.',
+      '<b>Raute:</b> nur ein Weg. <b>Balken:</b> alle Wege gleichzeitig.',
     ],
   ],
   l13: [
@@ -221,6 +235,7 @@ export const recap04: FkRecap = {
       '<b>Tabelle</b> = Relation, <b>Zeile</b> = Datensatz, <b>Spalte</b> = Attribut. Verwaltet vom DBMS, abgefragt mit SQL.',
       '<b>Primärschlüssel:</b> eindeutig, nie leer. <b>Fremdschlüssel:</b> verweist auf den Primärschlüssel einer anderen Tabelle.',
       'Mehrere Tabellen vermeiden <b>Redundanz</b> (doppelte Daten) und <b>Anomalien</b> (Widersprüche).',
+      '<b>Referenzielle Integrität:</b> Jeder Fremdschlüssel zeigt auf einen vorhandenen Datensatz.',
     ],
     [
       '<b>ER-Modell:</b> Entitätstyp = Rechteck, Attribut = Ellipse (Schlüssel unterstrichen), Beziehung = Raute mit Verb, Kardinalität an den Linien.',

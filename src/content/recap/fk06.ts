@@ -15,6 +15,7 @@ export const recap06: FkRecap = {
       '<b>Virus:</b> hängt an Dateien. <b>Wurm:</b> verbreitet sich selbst übers Netz. <b>Trojaner:</b> tarnt sich als nützlich. <b>Ransomware:</b> verschlüsselt und erpresst. <b>Spyware, Keylogger:</b> spionieren.',
       '<b>Phishing:</b> gefälschte Mails oder Seiten. <b>Social Engineering:</b> manipuliert Menschen. <b>DoS/DDoS:</b> überlastet Dienste.',
       'Dazu höhere Gewalt, technisches Versagen, Fehlbedienung. Schulungen gehören immer dazu.',
+      '<b>Phishing erkennen:</b> veränderte Adresse, Zeitdruck, Frage nach Zugangsdaten, falsches Linkziel, unerwarteter Anhang. Nicht klicken, melden.',
     ],
   ],
   l2: [
@@ -36,6 +37,7 @@ export const recap06: FkRecap = {
       'BSI-Standards: <b>200-1</b> ISMS, <b>200-2</b> Vorgehen, <b>200-3</b> Risikoanalyse, <b>200-4</b> Notfallmanagement.',
       '<b>Kompendium:</b> Bausteine mit Gefährdungen und Anforderungen in Schichten: ISMS, ORP (Organisation), CON (Konzepte), OPS (Betrieb), DER (Reaktion), APP (Anwendungen), SYS (Systeme), NET (Netze), INF (Räume), IND (Industrie).',
       'Stufen: Basis (zuerst), Standard, erhöhter Schutzbedarf. Beispiel: SYS.2.1 Allgemeiner Client.',
+      'Nachfolger seit 2026: <b>Grundschutz++</b> (BSI-Standard 300-1). Das Kompendium wird im Übergang weiter genutzt.',
     ],
   ],
   l3: [
@@ -50,12 +52,14 @@ export const recap06: FkRecap = {
     [
       '<b>Grundsätze (Art. 5):</b> Rechtmäßigkeit und Transparenz, Zweckbindung, Datenminimierung, Richtigkeit, Speicherbegrenzung, Integrität und Vertraulichkeit, Rechenschaftspflicht.',
       '<b>Verbot mit Erlaubnisvorbehalt:</b> nur mit Rechtsgrundlage (Art. 6): Einwilligung, Vertrag, rechtliche Pflicht, lebenswichtige Interessen, öffentliche Aufgabe, berechtigtes Interesse.',
+      '<b>AVV</b> (Art. 28): Pflicht, wenn ein Dienstleister Daten im Auftrag verarbeitet. Dazu ein Verzeichnis von Verarbeitungstätigkeiten (Art. 30).',
     ],
   ],
   l4: [
     [
       '<b>Rechte:</b> Information, Auskunft (mit Kopie), Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch.',
       'Antwort in der Regel innerhalb <b>eines Monats</b>. Gesetzliche Aufbewahrung geht vor Löschung.',
+      'Löschwunsch: Rechnungen bleiben 8 Jahre gesperrt gespeichert, Werbedaten werden gelöscht.',
     ],
     [
       '<b>Einwilligung:</b> freiwillig, informiert, für einen bestimmten Zweck, aktiv gegeben, jederzeit für die Zukunft widerrufbar, nachweisbar. Unter 16 bei Online-Diensten: Eltern.',
@@ -78,6 +82,7 @@ export const recap06: FkRecap = {
     [
       'Zuerst Anwendungen, daraus IT-Systeme, Räume und Verbindungen, je Grundwert und mit Begründung.',
       '<b>Maximumprinzip:</b> höchster Bedarf wird vererbt. <b>Kumulationseffekt:</b> viele normale ergeben hoch. <b>Verteilungseffekt:</b> Redundanz senkt den Bedarf an Verfügbarkeit.',
+      'Der Verteilungseffekt gilt nur für die <b>Verfügbarkeit</b>, nicht für die Vertraulichkeit.',
     ],
   ],
   l6: [
@@ -103,6 +108,7 @@ export const recap06: FkRecap = {
   l7: [
     [
       '<b>Awareness:</b> kurze regelmäßige Schulungen, Phishing-Simulationen ohne Strafe, klare Meldewege, Vorbild der Leitung, Unterschrift auf Richtlinien.',
+      '<b>Vorfall:</b> Netz trennen → nicht ausschalten → IT anrufen → aufschreiben → nicht zahlen.',
     ],
     [
       '<b>Security by Design:</b> Sicherheit von Anfang an einplanen. <b>Security by Default:</b> sichere Voreinstellungen.',
@@ -124,6 +130,7 @@ export const recap06: FkRecap = {
       '<b>3-2-1:</b> 3 Kopien, 2 Medien, 1 außer Haus, dazu eine offline gegen Ransomware.',
       '<b>Generationenprinzip:</b> Sohn täglich, Vater wöchentlich, Großvater monatlich.',
       'Konzept: was, wann, wie oft, wohin, wie lange, wer, wie zurück. <b>Test-Wiederherstellung</b> machen.',
+      '<b>RPO:</b> höchstens erlaubter Datenverlust. <b>RTO:</b> höchstens erlaubte Dauer der Wiederherstellung.',
     ],
     [
       '<b>NAS:</b> Netzwerkspeicher. <b>USV:</b> überbrückt Stromausfälle und fährt Server sauber herunter. Dazu redundante Netzteile, Cluster, Ersatzgeräte.',
@@ -135,6 +142,7 @@ export const recap06: FkRecap = {
     [
       '<b>Zutritt:</b> in den Raum. <b>Zugang:</b> zum IT-System. <b>Zugriff:</b> auf die Daten.',
       '<b>Minimale Rechte</b> (need to know), über Rollen und Gruppen. Bei Wechsel oder Ausscheiden sofort anpassen, regelmäßig prüfen.',
+      'Jede Person bekommt ein eigenes Konto, sonst weiß man nicht, wer was getan hat.',
     ],
     [
       '<b>Authentifizierung:</b> Wer bist du? <b>Autorisierung:</b> Was darfst du?',
@@ -161,6 +169,7 @@ export const recap06: FkRecap = {
     [
       '<b>Hybrid:</b> Daten symmetrisch mit zufälligem Sitzungsschlüssel, dieser asymmetrisch übertragen. Schnell und sicherer Austausch.',
       'Beispiele: HTTPS (TLS), S/MIME, PGP, VPN.',
+      'BitLocker schützt nur gespeicherte Daten, nicht den Versand per E-Mail.',
     ],
   ],
   l11: [
@@ -172,6 +181,7 @@ export const recap06: FkRecap = {
       '<b>Zertifikat</b> (X.509): bestätigt, wem ein öffentlicher Schlüssel gehört. Inhaber, Schlüssel, Aussteller (CA), Gültigkeit, Signatur der CA.',
       '<b>PKI:</b> CAs, Zertifikate, Sperrlisten. Vertrauenskette: Root-CA → Zwischen-CA → Website. Browser-Warnung nie wegklicken.',
       'Nutzung: HTTPS, S/MIME, Code-Signatur, VPN, Smartcard.',
+      'Das Schloss heißt: verschlüsselt und passende Domain. Es heißt nicht: seriös.',
     ],
     [
       '<b>Signieren:</b> Hash bilden und mit dem <b>eigenen privaten</b> Schlüssel verschlüsseln. <b>Prüfen:</b> mit dem öffentlichen Schlüssel des Absenders, Hashwerte vergleichen.',

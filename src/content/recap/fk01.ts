@@ -22,6 +22,7 @@ export const recap01: FkRecap = {
       '<b>Ereignisse:</b> Sprint Planning, Daily Scrum (15 Minuten), Sprint Review (Ergebnis), Retrospektive (Zusammenarbeit).',
       '<b>Artefakte:</b> Product Backlog, Sprint Backlog, Inkrement.',
       'Vorteil: flexibel, früh Ergebnisse. Nachteil: Kosten und Endtermin schwer vorherzusagen, der Kunde muss ständig mitarbeiten.',
+      '<b>User Story:</b> „Als … möchte ich …, damit …“. <b>Definition of Done:</b> gemeinsame Liste, wann etwas wirklich fertig ist.',
     ],
   ],
   l2: [
@@ -56,6 +57,7 @@ export const recap01: FkRecap = {
     [
       'Termin in Gefahr: Ressourcen erhöhen, Vorgänge parallelisieren oder überlappen, Umfang reduzieren, Personal aus Vorgängen mit Puffer umsetzen, Termin mit dem Kunden verschieben.',
       'Kürzen hilft nur auf dem <b>kritischen Weg</b>. Danach prüfen, ob ein anderer Weg kritisch wird.',
+      '<b>Vorwärtsterminierung:</b> vom Start zum frühesten Ende. <b>Rückwärtsterminierung:</b> vom Endtermin zum spätesten Start.',
     ],
   ],
   l4: [
@@ -89,6 +91,7 @@ export const recap01: FkRecap = {
       '<b>Risikoanalyse:</b> identifizieren, bewerten, Maßnahmen festlegen, überwachen. In der Risikomatrix sind Risiken oben rechts am dringendsten.',
       'Risikowert = Eintrittswahrscheinlichkeit × Schadenshöhe',
       'Strategien: <b>vermeiden, vermindern, übertragen</b> (z. B. Versicherung), <b>akzeptieren</b>.',
+      'Eine Maßnahme lohnt sich, wenn sie weniger kostet als der erwartete Schaden, den sie verhindert.',
     ],
   ],
   l6: [

@@ -11,10 +11,12 @@ export const recap05: FkRecap = {
     [
       '<b>QM</b> ist das Ganze: Qualitätsplanung (Ziele), Qualitätslenkung (umsetzen), Qualitätssicherung (nachweisen), Qualitätsverbesserung (besser werden).',
       '<b>QS</b> ist nur der Teil, der die Erfüllung nachweist: Tests, Reviews, Vier-Augen-Prinzip, Dokumentation.',
+      '<b>Konstruktiv:</b> Fehler verhindern (Schulung, Checkliste). <b>Analytisch:</b> Fehler finden (Test, Audit).',
     ],
     [
       '<b>Zehnerregel:</b> Fehler werden pro Phase etwa zehnmal teurer (1 € → 10 € → 100 €).',
       'Ziele des QM: zufriedene Kunden, Fehler vermeiden, Kosten senken, gleichbleibende Ergebnisse, Nachweis.',
+      'Qualitätskosten: Verhütung, Prüfung, interne Fehler (vor Übergabe), externe Fehler (beim Kunden).',
     ],
   ],
   l2: [
@@ -25,6 +27,7 @@ export const recap05: FkRecap = {
     [
       '<b>ISO 9001:</b> Anforderungen an ein QM-System, zertifizierbar, folgt dem PDCA-Zyklus, mit risikobasiertem Denken.',
       '<b>7 Grundsätze:</b> Kundenorientierung, Führung, Engagement von Personen, prozessorientierter Ansatz, Verbesserung, faktengestützte Entscheidungen, Beziehungsmanagement.',
+      'Aktuelle Fassung: <b>ISO 9001:2026</b>. Alte Zertifikate (2015) bis 30.09.2029 umstellen.',
     ],
     [
       '<b>Prozess:</b> macht aus einer Eingabe ein Ergebnis, mit Prozesseigner, Ressourcen, Kennzahlen.',
@@ -78,6 +81,8 @@ export const recap05: FkRecap = {
     [
       '<b>Fehlersammelliste:</b> Fehler zählen. <b>Pareto (80/20):</b> wenige Ursachen machen die meisten Fehler, diese zuerst beheben.',
       '<b>Ishikawa</b> (Fischgräte): Ursachen nach 6 M: Mensch, Maschine, Methode, Material, Milieu, Messung.',
+      '<b>5-Why:</b> so oft „Warum?“ fragen, bis die eigentliche Ursache gefunden ist.',
+      'Pareto rechnen: Anteile bilden, sortieren, Schritt für Schritt addieren.',
     ],
   ],
   l6: [

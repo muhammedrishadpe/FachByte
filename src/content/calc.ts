@@ -361,12 +361,19 @@ export const CALC: CalcKind[] = [
         6: `(${n} − 2) × ${size}`,
         10: `${n} ÷ 2 × ${size}`,
       }[level];
+      const why = {
+        0: 'Alle Festplatten zählen, es gibt keine Sicherheit',
+        1: 'Alle Festplatten haben den gleichen Inhalt, also zählt nur eine',
+        5: 'Der Platz von einer Festplatte geht für die Parität verloren',
+        6: 'Der Platz von zwei Festplatten geht für die doppelte Parität verloren',
+        10: 'Jede Festplatte ist gespiegelt, also zählt nur die Hälfte',
+      }[level];
       return {
         q: `Ein Server hat <b>${n} Festplatten zu je ${size} TB</b> im <b>RAID ${level}</b>. Wie viele TB sind nutzbar?`,
         answer: net,
         tol: 0,
         unit: 'TB',
-        steps: [`Regel RAID ${level}: siehe Tabelle`, `${rule} TB = <b>${net} TB</b>`],
+        steps: [`RAID ${level}: ${why}.`, `${rule} TB = <b>${net} TB</b>`],
       };
     },
   },
