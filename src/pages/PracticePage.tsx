@@ -29,7 +29,7 @@ export function PracticePage() {
     {
       mode: 'cards',
       title: 'Karteikarten',
-      text: 'Begriffe und Formeln abfragen',
+      text: 'Für jeden Tag: einzelne Begriffe und Formeln',
       count: learned.filter((i) => i.kind === 'c').length,
     },
     {
@@ -64,7 +64,7 @@ export function PracticePage() {
         <Link className="tile" to="/wiederholungstag">
           <PracticeIcon mode="weekly" />
           <b>Wiederholungstag</b>
-          <span>Einmal pro Woche alles Gelernte auffrischen</span>
+          <span>Einmal pro Woche: alle gelernten Lektionen mit Zusammenfassung</span>
           <span className="n">
             {open.length
               ? `${open.length} ${open.length === 1 ? 'Lektion' : 'Lektionen'} offen`

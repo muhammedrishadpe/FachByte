@@ -1,11 +1,12 @@
 // Wiederholungstag: einmal pro Woche alle abgeschlossenen Lektionen auffrischen.
-// Was schon wiederholt ist, ergibt sich aus den gespeicherten Antworten. So kann man jederzeit unterbrechen.
+// Als wiederholt zählt nur, was in dieser Übung dran war, nicht das normale Lernen und Üben.
+// Der Stand wird je Lektion gespeichert. So kann man jederzeit unterbrechen.
 import { readyFks, type Fragenkomplex } from '@/content/catalog';
 import type { Lesson } from '@/content/types';
 import { addDays, parseIso, today, type IsoDate } from '@/lib/dates';
 import { shuffle } from '@/lib/random';
 import { isDue } from '@/lib/srs';
-import { itemsOf, lessonProgress, scoreOf, type StudyItem } from './selectors';
+import { itemsOf, lessonKey, lessonKeysOf, lessonProgress, scoreOf, type StudyItem } from './selectors';
 import { REVIEW_OFF, type LearnState } from './types';
 
 const DEFAULT_DAY = 0; // Sonntag
@@ -14,11 +15,12 @@ const DEFAULT_TIME = '10:00';
 const MIN_ITEMS = 20;
 const MAX_PER_LESSON = 3;
 const MINUTES_PER_ITEM = 1.5;
+const MINUTES_PER_SUMMARY = 0.5;
 
 export interface WeeklyLesson {
   fk: Fragenkomplex;
   lesson: Lesson;
-  /** seit dem letzten Wiederholungstag mindestens eine Aufgabe oder Karte bearbeitet */
+  /** in dieser Runde am Wiederholungstag (oder beim Nachholen) dran gewesen */
   revised: boolean;
   /** vor dem letzten Wiederholungstag abgeschlossen, gehört also zu dieser Runde */
   inRound: boolean;
@@ -59,7 +61,7 @@ export function weeklyReview(s: LearnState, now: IsoDate = today()): WeeklyRevie
     fk.data.lessons.flatMap((lesson) => {
       const done = lessonProgress(s, fk.id, lesson.id).done;
       if (!done) return [];
-      const revised = !off && itemsOfLesson(fk, lesson).some((i) => lastSeen(s, i) >= since);
+      const revised = !off && (s.revised[lessonKey(fk.id, lesson.id)] ?? '') >= since;
       return [{ fk, lesson, revised, inRound: !off && done < since }];
     }),
   );
@@ -77,8 +79,9 @@ export function weeklyReview(s: LearnState, now: IsoDate = today()): WeeklyRevie
 }
 
 /**
- * Aufgaben für den Wiederholungstag. Jede offene Lektion ist dabei: zuerst, was noch nicht sitzt,
- * dann, was am längsten nicht dran war. Die Lektionen sind gemischt, denn Abwechslung festigt das Wissen.
+ * Aufgaben für den Wiederholungstag, Lektion für Lektion in Katalog-Reihenfolge.
+ * Je Lektion zuerst, was noch nicht sitzt, dann, was am längsten nicht dran war.
+ * Erst abrufen, dann nachlesen: Die Zusammenfassung zeigt die Übung nach den Aufgaben jeder Lektion.
  * Ist die Runde schon geschafft, kommen alle abgeschlossenen Lektionen noch einmal.
  */
 export function weeklyItems(s: LearnState, now: IsoDate = today()): StudyItem[] {
@@ -91,14 +94,15 @@ export function weeklyItems(s: LearnState, now: IsoDate = today()): StudyItem[] 
     const card = s.srs[i.key];
     return !!card && card.reps > 0 && isDue(card, now);
   };
-  const picks = shuffle(lessons).map(({ fk, lesson }) =>
+  return lessons.flatMap(({ fk, lesson }) =>
     shuffle(itemsOfLesson(fk, lesson))
       .sort((a, b) => Number(shaky(b)) - Number(shaky(a)) || lastSeen(s, a).localeCompare(lastSeen(s, b)))
       .slice(0, perLesson),
   );
-  // reihum: erst je Lektion eine Aufgabe, dann die zweite. So ist nach der ersten Runde alles einmal dran gewesen.
-  const items = Array.from({ length: perLesson }, (_, n) => picks.flatMap((p) => p.slice(n, n + 1))).flat();
-  return [...new Map(items.map((i) => [i.key, i])).values()];
 }
 
-export const weeklyMinutes = (count: number) => Math.max(5, Math.ceil((count * MINUTES_PER_ITEM) / 5) * 5);
+/** Geschätzte Dauer: Aufgaben plus kurze Zusammenfassung je Lektion, auf 5 Minuten gerundet */
+export function weeklyMinutes(items: StudyItem[]): number {
+  const minutes = items.length * MINUTES_PER_ITEM + lessonKeysOf(items).length * MINUTES_PER_SUMMARY;
+  return Math.max(5, Math.ceil(minutes / 5) * 5);
+}

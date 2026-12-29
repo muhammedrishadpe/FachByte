@@ -97,6 +97,13 @@ export function saveReview(review: Required<ReviewSettings>) {
   });
 }
 
+/** Am Wiederholungstag bearbeitet: Die Lektion gilt für diese Woche als wiederholt */
+export function markRevised(key: string) {
+  update((s) => {
+    s.revised[key] = today();
+  });
+}
+
 export function saveLanguage(lang: string) {
   update((s) => {
     s.lang = lang;

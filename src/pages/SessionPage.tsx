@@ -9,9 +9,9 @@ import { ScorePanel } from '@/components/ScorePanel';
 import { getFk, readyFks } from '@/content/catalog';
 import { earnedPoints, totalPoints } from '@/lib/points';
 import type { Grade } from '@/lib/srs';
-import { answerQuestion, rateFlashcard } from '@/state/actions';
-import { isLater, lessonOfItem, type StudyItem } from '@/state/selectors';
-import { useSession } from '@/state/session';
+import { answerQuestion, markRevised, rateFlashcard } from '@/state/actions';
+import { isLater, lessonKeyOf, lessonKeysOf, lessonOfItem, type StudyItem } from '@/state/selectors';
+import { startRetry, useSession } from '@/state/session';
 import { useData } from '@/state/store';
 
 const RATINGS: { g: Grade; label: string }[] = [
@@ -28,7 +28,7 @@ export function SessionPage() {
   const data = useData();
   const stage = useRef<HTMLDivElement>(null);
   if (!session) return <Navigate to="/ueben" replace />;
-  const { mode, title, items, index, answered, correct, xp, points, missed, finished } = session;
+  const { mode, title, items, index, answered, correct, xp, points, missed, recap, finished } = session;
   const max = totalPoints(items);
 
   // immer den aktuellen Stand lesen, damit schnelle Klicks nichts verlieren
@@ -36,6 +36,7 @@ export function SessionPage() {
   const record = (item: StudyItem, ok: boolean, gained: number) => {
     const s = current();
     setAnsweredKey(item.key);
+    if (s.mode === 'weekly' && endsLesson(s.items, s.index)) markRevised(lessonKeyOf(item));
     useSession.setState({
       session: {
         ...s,
@@ -49,8 +50,15 @@ export function SessionPage() {
   };
   const advance = () => {
     const s = current();
-    if (s.index + 1 < s.items.length) useSession.setState({ session: { ...s, index: s.index + 1 } });
+    const next = s.index + 1;
+    if (s.mode === 'weekly' && endsLesson(s.items, s.index))
+      useSession.setState({ session: { ...s, index: next, recap: lessonKeyOf(s.items[s.index]) } });
+    else if (next < s.items.length) useSession.setState({ session: { ...s, index: next } });
     else finish();
+  };
+  const closeRecap = () => {
+    const s = current();
+    useSession.setState({ session: { ...s, recap: null, finished: s.index >= s.items.length } });
   };
 
   const finish = () => useSession.setState({ session: { ...current(), finished: true } });
@@ -59,14 +67,22 @@ export function SessionPage() {
   const skip = () => {
     const s = current();
     const rest = s.items.filter((_, i) => i !== s.index);
-    useSession.setState({ session: { ...s, items: rest, finished: s.index >= rest.length } });
+    // war das die letzte Aufgabe einer Lektion, die schon begonnen ist, kommt trotzdem die Zusammenfassung
+    const before = s.items[s.index - 1];
+    const key = lessonKeyOf(s.items[s.index]);
+    const done = s.mode === 'weekly' && before && lessonKeyOf(before) === key && endsLesson(s.items, s.index);
+    if (done) markRevised(key);
+    useSession.setState({
+      session: { ...s, items: rest, recap: done ? key : null, finished: !done && s.index >= rest.length },
+    });
     stage.current?.focus({ preventScroll: true });
   };
 
   if (finished)
     return (
       <section className="band sess">
-        <h1>{title}: fertig</h1>
+        {/* Am Wiederholungstag kann man jederzeit pausieren, „fertig“ wäre dann falsch */}
+        <h1>{mode === 'weekly' || mode === 'retry' ? 'Auswertung' : `${title}: fertig`}</h1>
         <div className="score">
           <div className="big">
             {correct} / {answered}
@@ -77,7 +93,22 @@ export function SessionPage() {
         </div>
         {mode === 'weekly' && <MissedLessons items={missed} />}
         <div className="row">
-          <Link className="btn" to={mode === 'weekly' ? '/wiederholungstag' : '/ueben'}>
+          {mode === 'weekly' && missed.length > 0 && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setAnsweredKey('');
+                startRetry(missed);
+              }}
+            >
+              {missed.length === 1 ? 'Den Fehler noch einmal üben' : `${missed.length} Fehler noch einmal üben`}
+            </button>
+          )}
+          <Link
+            className={`btn ${mode === 'weekly' && missed.length ? 'sec' : ''}`}
+            to={mode === 'weekly' ? '/wiederholungstag' : '/ueben'}
+          >
             {mode === 'weekly' ? 'Zum Wiederholungstag' : 'Weiter üben'}
           </Link>
           <Link className="btn sec" to="/">
@@ -88,13 +119,13 @@ export function SessionPage() {
     );
 
   const item = items[index];
+  const lessons = mode === 'weekly' ? lessonKeysOf(items) : [];
+  const lessonNr = lessons.indexOf(recap ?? (item ? lessonKeyOf(item) : '')) + 1;
   return (
     <section className="band sess">
       <div className="sbar">
         <b>{title}</b>
-        <span>
-          {index + 1} von {items.length}
-        </span>
+        <span>{lessons.length ? `Lektion ${lessonNr} von ${lessons.length}` : `${index + 1} von ${items.length}`}</span>
         <button type="button" className="btn sec sm" onClick={finish}>
           Beenden
         </button>
@@ -102,32 +133,44 @@ export function SessionPage() {
       <Bar value={index / items.length} label="Fortschritt der Übung" />
       <div className="sess-grid">
         <div className="stage" ref={stage} tabIndex={-1}>
-          <div className="stage-head">
-            <Meta item={item} />
-            <LaterButton id={item.key} />
-            {isLater(data, item.key) && answeredKey !== item.key && (
-              <button type="button" className="later-btn" onClick={skip}>
-                Überspringen
-              </button>
-            )}
-          </div>
-          {item.kind === 'c' ? (
-            <Flashcard
-              key={item.key}
-              item={item}
-              onRate={(g) => {
-                record(item, g > 1, rateFlashcard(item.key, g));
-                advance();
-              }}
-            />
+          {recap ? (
+            <Recap key={recap} lessonKey={recap} last={index >= items.length} onNext={closeRecap} />
           ) : (
-            <QuestionStep
-              key={item.key}
-              item={item}
-              last={index + 1 === items.length}
-              onAnswer={(ok, gained) => record(item, ok, gained)}
-              onNext={advance}
-            />
+            <>
+              <div className="stage-head">
+                <Meta item={item} />
+                <LaterButton id={item.key} />
+                {isLater(data, item.key) && answeredKey !== item.key && (
+                  <button type="button" className="later-btn" onClick={skip}>
+                    Überspringen
+                  </button>
+                )}
+              </div>
+              {item.kind === 'c' ? (
+                <Flashcard
+                  key={item.key}
+                  item={item}
+                  onRate={(g) => {
+                    record(item, g > 1, rateFlashcard(item.key, g));
+                    advance();
+                  }}
+                />
+              ) : (
+                <QuestionStep
+                  key={item.key}
+                  item={item}
+                  nextLabel={
+                    mode === 'weekly' && endsLesson(items, index)
+                      ? 'Zur Zusammenfassung'
+                      : index + 1 === items.length
+                        ? 'Auswertung'
+                        : 'Nächste'
+                  }
+                  onAnswer={(ok, gained) => record(item, ok, gained)}
+                  onNext={advance}
+                />
+              )}
+            </>
           )}
         </div>
         <ScorePanel
@@ -139,6 +182,43 @@ export function SessionPage() {
         />
       </div>
     </section>
+  );
+}
+
+/** Letzte Aufgabe einer Lektion? Am Wiederholungstag stehen die Aufgaben einer Lektion hintereinander. */
+const endsLesson = (items: StudyItem[], i: number) =>
+  !items[i + 1] || lessonKeyOf(items[i + 1]) !== lessonKeyOf(items[i]);
+
+/** Nach den Aufgaben einer Lektion: das Wichtigste in Kürze zum Vergleichen */
+function Recap({ lessonKey, last, onNext }: { lessonKey: string; last: boolean; onNext(): void }) {
+  const [fkId, lessonId] = lessonKey.split(':');
+  const fk = getFk(fkId)!;
+  const lesson = fk.data!.lessons.find((l) => l.id === lessonId)!;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+  return (
+    <div className="recap">
+      <p className="meta">
+        {fk.nr} {fk.title}
+      </p>
+      <h2 ref={heading} tabIndex={-1}>
+        {lesson.title}
+      </h2>
+      <div className="sum">
+        <h3>Das Wichtigste in Kürze</h3>
+        <ul>
+          {lesson.sum?.map((x, i) => (
+            <Html key={i} as="li" html={x} />
+          ))}
+        </ul>
+      </div>
+      <p className="muted">Vergleiche: Was wusstest du schon, was hat gefehlt?</p>
+      <div className="row">
+        <button type="button" className="btn" onClick={onNext}>
+          {last ? 'Auswertung' : 'Nächste Lektion'}
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -177,12 +257,12 @@ function Meta({ item }: { item: StudyItem }) {
 
 function QuestionStep({
   item,
-  last,
+  nextLabel,
   onAnswer,
   onNext,
 }: {
   item: Extract<StudyItem, { kind: 'q' }>;
-  last: boolean;
+  nextLabel: string;
   onAnswer(ok: boolean, xp: number): void;
   onNext(): void;
 }) {
@@ -204,7 +284,7 @@ function QuestionStep({
       {done && (
         <div className="row">
           <button ref={nextBtn} type="button" className="btn" onClick={onNext}>
-            {last ? 'Auswertung' : 'Nächste'}
+            {nextLabel}
           </button>
         </div>
       )}

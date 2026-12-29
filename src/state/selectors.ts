@@ -48,6 +48,10 @@ export function lessonOfItem(fkId: string, itemId: string): string | null {
   return Object.keys(map).find((l) => map[l].includes(itemId)) ?? null;
 }
 
+/** Schlüssel der Lektion einer Aufgabe, z. B. "fk01:l3" */
+export const lessonKeyOf = (item: StudyItem) => lessonKey(item.fk, lessonOfItem(item.fk, item.id) ?? '');
+export const lessonKeysOf = (items: StudyItem[]) => [...new Set(items.map(lessonKeyOf))];
+
 /** Geübt wird nur, was in einer abgeschlossenen Lektion gelernt wurde */
 export function isLearned(s: LearnState, item: StudyItem): boolean {
   const lesson = lessonOfItem(item.fk, item.id);

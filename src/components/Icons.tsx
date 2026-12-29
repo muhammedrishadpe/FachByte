@@ -47,6 +47,7 @@ const practice: Record<PracticeMode, React.ReactNode> = {
   weak: <path d="M4 20V15M9.5 20V11M15 20V8M20.5 20V4" />,
   lesson: paths.lernen,
   later: bookmark,
+  retry: paths.ueben,
   weekly: (
     <>
       {paths.plan}

@@ -20,7 +20,7 @@ export function WeeklyPage() {
   const startPractice = useStartPractice();
   const week = weeklyReview(data);
   const { learned, round, open } = week;
-  const minutes = weeklyMinutes(weeklyItems(data).length);
+  const minutes = weeklyMinutes(weeklyItems(data));
 
   return (
     <>
@@ -30,8 +30,22 @@ export function WeeklyPage() {
         </Link>
         <h1>Wiederholungstag</h1>
         <p className="lead">
-          Einmal pro Woche frischst du alles auf, was du gelernt hast. Aus jeder Lektion kommt etwas dran, Unsicheres
-          zuerst.
+          Einmal pro Woche gehst du alle Lektionen durch, die du abgeschlossen hast, eine nach der anderen.
+        </p>
+        <ol className="weekly-steps">
+          <li>
+            <b>Erinnern:</b> Du beantwortest Aufgaben oder Karten aus der Lektion, ohne vorher nachzulesen.
+          </li>
+          <li>
+            <b>Vergleichen:</b> Danach siehst du das Wichtigste der Lektion in Kürze.
+          </li>
+          <li>
+            <b>Festigen:</b> Was falsch war, übst du am Ende noch einmal.
+          </li>
+        </ol>
+        <p className="muted">
+          So bleibt mehr hängen als beim bloßen Durchlesen. Die Karteikarten unter „Üben“ sind für jeden Tag: kurze
+          Fragen zu einzelnen Begriffen und Formeln.
         </p>
         {!learned.length ? (
           <p className="muted">Schließe zuerst eine Lektion ab. Danach startet hier deine Wiederholung.</p>
@@ -66,8 +80,10 @@ export function WeeklyPage() {
       <Reminder week={week} exam={settingsOf(data).date} />
       {learned.length > 0 && (
         <section className="band">
-          <h2>Deine gelernten Lektionen</h2>
-          <p className="muted">Tippe auf eine Lektion, um das Wichtigste kurz nachzulesen.</p>
+          <h2>Zusammenfassungen zum Nachlesen</h2>
+          <p className="muted">
+            Alle Lektionen, die du abgeschlossen hast. Am meisten bringt das Nachlesen nach der Wiederholung.
+          </p>
           <ul className="weekly-list">
             {learned.map(({ fk, lesson, revised, inRound }) => (
               <li key={`${fk.id}:${lesson.id}`}>

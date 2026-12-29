@@ -184,6 +184,7 @@ Der Lernstand ist ein JSON-Objekt vom Typ `LearnState` ([`src/state/types.ts`](.
 | `answers`                                | Die letzten sechs Ergebnisse je Aufgabe                       |
 | `srs`                                    | Wiederholungsplan je Aufgabe und Karteikarte                  |
 | `review`                                 | Wochentag und Uhrzeit des Wiederholungstags                   |
+| `revised`                                | Letzte Wiederholung je Lektion am Wiederholungstag            |
 | `later`                                  | Merkliste                                                     |
 | `exams`                                  | Ergebnisse der letzten 60 Mini-Prüfungen                      |
 | `exam`                                   | Prüfungsdatum, Lernstart, Lerntage pro Woche, Minuten pro Tag |
