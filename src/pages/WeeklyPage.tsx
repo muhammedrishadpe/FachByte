@@ -1,7 +1,8 @@
 // Wiederholungstag: einmal pro Woche alles Gelernte auffrischen, mit Erinnerung im eigenen Kalender
 import { Link } from 'react-router';
 import { Bar } from '@/components/Bar';
-import { Html } from '@/components/Html';
+import { RecapPoints } from '@/components/RecapPoints';
+import { recapOf } from '@/content/recap';
 import { weeklyIcs } from '@/lib/calendar';
 import { formatLong, isIsoDate, today, WEEKDAYS } from '@/lib/dates';
 import { saveReview } from '@/state/actions';
@@ -34,10 +35,11 @@ export function WeeklyPage() {
         </p>
         <ol className="weekly-steps">
           <li>
-            <b>Erinnern:</b> Du beantwortest Aufgaben oder Karten aus der Lektion, ohne vorher nachzulesen.
+            <b>Erinnern:</b> Du beantwortest eine Aufgabe oder Karte aus der Lektion, ohne vorher nachzulesen.
           </li>
           <li>
-            <b>Vergleichen:</b> Danach siehst du das Wichtigste der Lektion in Kürze.
+            <b>Schnell durchgehen:</b> Du deckst alle Themen der Lektion nacheinander auf und vergleichst, was du noch
+            wusstest.
           </li>
           <li>
             <b>Festigen:</b> Was falsch war, übst du am Ende noch einmal.
@@ -80,7 +82,7 @@ export function WeeklyPage() {
       <Reminder week={week} exam={settingsOf(data).date} />
       {learned.length > 0 && (
         <section className="band">
-          <h2>Zusammenfassungen zum Nachlesen</h2>
+          <h2>Alle Themen zum Nachlesen</h2>
           <p className="muted">
             Alle Lektionen, die du abgeschlossen hast. Am meisten bringt das Nachlesen nach der Wiederholung.
           </p>
@@ -96,13 +98,12 @@ export function WeeklyPage() {
                     )}
                   </summary>
                   <div className="wl-body">
-                    {lesson.sum && (
-                      <ul>
-                        {lesson.sum.map((x, i) => (
-                          <Html as="li" key={i} html={x} />
-                        ))}
-                      </ul>
-                    )}
+                    {lesson.sections.map((s, i) => (
+                      <div key={s.h}>
+                        <h3>{s.h}</h3>
+                        <RecapPoints points={recapOf(`${fk.id}:${lesson.id}`)[i]} />
+                      </div>
+                    ))}
                     <Link className="inline-link" to={`/lernen/${fk.id}/${lesson.id}`}>
                       Ganze Lektion ansehen
                     </Link>
