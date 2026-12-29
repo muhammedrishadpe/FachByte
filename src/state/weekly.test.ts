@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FRAGENKOMPLEXE } from '@/content/catalog';
 import { weeklyIcs } from '@/lib/calendar';
-import { lessonKey, lessonOfItem } from './selectors';
+import { lessonKey, lessonKeysOf, lessonOfItem } from './selectors';
 import { blankState, sanitize, type LearnState } from './types';
 import { weeklyItems, weeklyReview } from './weekly';
 
@@ -19,6 +19,8 @@ describe('Wiederholungstag', () => {
     const s = learned(all);
     expect([...lessonsOf(s, SUNDAY)].sort()).toEqual([...all].sort());
     expect(weeklyItems(s, SUNDAY)).toHaveLength(all.length);
+    // Lektion für Lektion in Katalog-Reihenfolge
+    expect(lessonKeysOf(weeklyItems(s, SUNDAY))).toEqual(all);
     // bei wenigen Lektionen mehr Aufgaben je Lektion
     expect(weeklyItems(learned(all.slice(0, 3)), SUNDAY)).toHaveLength(9);
   });
@@ -36,7 +38,11 @@ describe('Wiederholungstag', () => {
   it('wiederholte Lektionen sind für diese Woche erledigt, für die nächste nicht', () => {
     const s = learned(all.slice(0, 2));
     const item = weeklyItems(s, SUNDAY)[0];
-    s.answers[item.key] = { h: [0], t: SUNDAY };
+    // normales Üben zählt nicht als Wiederholung
+    s.answers[item.key] = { h: [1], t: SUNDAY };
+    s.srs[item.key] = { s: 4, d: 5, reps: 1, lapses: 0, last: SUNDAY, due: '2027-01-07' };
+    expect(weeklyReview(s, SUNDAY).open).toHaveLength(2);
+    s.revised[lessonKey(item.fk, lessonOfItem(item.fk, item.id)!)] = SUNDAY;
     expect(weeklyReview(s, SUNDAY).open).toHaveLength(1);
     expect(weeklyReview(s, '2027-01-10').open).toHaveLength(2);
   });
@@ -50,6 +56,9 @@ describe('Wiederholungstag', () => {
   it('ausgeschaltet ist nichts fällig, ungültige Einstellungen werden verworfen', () => {
     expect(weeklyReview({ ...learned(all), review: { day: -1 } }, SUNDAY).open).toEqual([]);
     expect(sanitize({ review: { day: 9, time: '25:00\r\nX' } }).review).toEqual({});
+    expect(sanitize({ revised: { 'fk01:l1': SUNDAY, '<b>': SUNDAY, 'fk01:l2': 'x' } }).revised).toEqual({
+      'fk01:l1': SUNDAY,
+    });
     expect(sanitize({ review: { day: 6, time: '09:30' } }).review).toEqual({ day: 6, time: '09:30' });
   });
 });

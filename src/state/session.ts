@@ -6,7 +6,7 @@ import { allItems, dueItems, isLearned, laterList, scoreOf, type StudyItem } fro
 import { useStore } from './store';
 import { weeklyItems } from './weekly';
 
-export type PracticeMode = 'due' | 'mix' | 'cards' | 'calc' | 'weak' | 'lesson' | 'later' | 'weekly';
+export type PracticeMode = 'due' | 'mix' | 'cards' | 'calc' | 'weak' | 'lesson' | 'later' | 'weekly' | 'retry';
 
 export interface PracticeSession {
   mode: PracticeMode;
@@ -21,6 +21,8 @@ export interface PracticeSession {
   points: number;
   /** falsch beantwortet oder nicht gewusst */
   missed: StudyItem[];
+  /** Wiederholungstag: Lektion, deren Zusammenfassung gerade gezeigt wird (z. B. "fk01:l3") */
+  recap: string | null;
   /** Auswertung wird gezeigt */
   finished: boolean;
 }
@@ -34,6 +36,7 @@ export const PRACTICE_TITLES: Record<PracticeMode, string> = {
   lesson: 'Aufgaben zur Lektion',
   later: 'Merkliste',
   weekly: 'Wiederholungstag',
+  retry: 'Fehler noch einmal',
 };
 
 /** Schwache und noch nie geübte Aufgaben kommen häufiger dran */
@@ -85,21 +88,25 @@ export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): 
     default:
       items = pickWeighted(questions, 10, weight).sort((a, b) => lv(a) - lv(b));
   }
-  return items.length
-    ? {
-        mode,
-        title: PRACTICE_TITLES[mode],
-        items,
-        index: 0,
-        answered: 0,
-        correct: 0,
-        xp: 0,
-        points: 0,
-        missed: [],
-        finished: false,
-      }
-    : null;
+  return items.length ? newSession(mode, items) : null;
 }
+
+const newSession = (mode: PracticeMode, items: StudyItem[]): PracticeSession => ({
+  mode,
+  title: PRACTICE_TITLES[mode],
+  items,
+  index: 0,
+  answered: 0,
+  correct: 0,
+  xp: 0,
+  points: 0,
+  missed: [],
+  recap: null,
+  finished: false,
+});
+
+/** Was falsch war, gleich noch einmal üben: So lange abrufen, bis es einmal klappt, hält länger. */
+export const startRetry = (missed: StudyItem[]) => useSession.setState({ session: newSession('retry', missed) });
 
 const lv = (i: StudyItem) => (i.kind === 'q' ? i.lv : 0);
 
