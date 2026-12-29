@@ -6,6 +6,7 @@ export const recap02: FkRecap = {
     [
       '<b>Markt:</b> Ort, an dem Angebot und Nachfrage zusammentreffen. Dort bildet sich der Preis.',
       'Mehr Nachfrage: Preis steigt. Mehr Angebot: Preis sinkt. <b>Gleichgewichtspreis:</b> angebotene Menge = nachgefragte Menge.',
+      'Angebot sinkt bei gleicher Nachfrage: Preis steigt. Nachfrage sinkt bei gleichem Angebot: Preis sinkt.',
     ],
     [
       'Marktform = <b>wie viele</b> Anbieter und Nachfrager es gibt.',
@@ -41,6 +42,7 @@ export const recap02: FkRecap = {
     [
       '<b>Primärerhebung:</b> neue eigene Daten (Befragung, Interview, Beobachtung). Passgenau, aber aufwendig.',
       '<b>Sekundärerhebung:</b> vorhandene Daten (Inventarliste, Ticketstatistik, Studien). Schnell und günstig, aber evtl. veraltet.',
+      '<b>Vollerhebung:</b> alle befragen. <b>Stichprobe:</b> einen Teil, der die Gesamtheit gut abbildet.',
     ],
     [
       'Ablauf: Ziel → Befragte → Methode → Fragen → testen → durchführen → auswerten.',
@@ -127,6 +129,7 @@ export const recap02: FkRecap = {
       '<b>Direkt:</b> Hersteller → Kunde. Enger Kontakt und volle Kontrolle, aber teuer und weniger Reichweite.',
       '<b>Indirekt:</b> über den Handel. Große Reichweite, aber weniger Kontrolle, und der Händler will eine Spanne.',
       '<b>Reisender:</b> angestellt, Gehalt und meist Provision. <b>Handelsvertreter:</b> selbstständig, in fremdem Namen auf fremde Rechnung, Provision. Beide gehören zum direkten Vertrieb.',
+      '<b>Kommissionär:</b> eigener Name, fremde Rechnung. <b>Händler:</b> eigener Name, eigene Rechnung.',
     ],
     [
       '<b>Marketing-Mix (4 P):</b> Produkt, Preis, Distribution (place), Kommunikation (promotion).',

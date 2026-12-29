@@ -17,7 +17,7 @@ const fk05: FkContent = {
       id: 'l1',
       tk: 1,
       title: 'Qualität, Qualitätsmanagement und Qualitätssicherung',
-      min: 25,
+      min: 30,
       goal: 'Du kannst erklären, was Qualität ist, wie sich Qualitätsmanagement (QM) und Qualitätssicherung (QS) unterscheiden und warum Fehler früh gefunden werden müssen.',
       sum: [
         'Qualität heißt: Ein Produkt oder eine Dienstleistung erfüllt die Anforderungen des Kunden. Nicht „so gut wie möglich“, sondern „so wie vereinbart“.',
@@ -71,7 +71,11 @@ const fk05: FkContent = {
 <tr><td><b>Qualitätssicherung</b></td><td>Wie zeigen wir, dass die Anforderungen erfüllt sind?</td><td>Tests nach Testprotokoll, Dokumentation, Abnahme</td></tr>
 <tr><td><b>Qualitätsverbesserung</b></td><td>Wie werden wir besser?</td><td>Fehler auswerten, Checkliste ergänzen, beim nächsten Rollout anwenden</td></tr></tbody></table>
 <p><b>Qualitätssicherung (QS)</b> ist also ein <b>Teil</b> des QM. Sie soll <b>Vertrauen schaffen</b>, dass die Anforderungen erfüllt werden. Typische QS-Maßnahmen sind Tests, Prüfungen, Reviews, Vier-Augen-Prinzip und Dokumentation.</p>
-<div class="fehler"><b>Typischer Fehler:</b> QM und QS gleichsetzen. QM ist das Ganze (Planen, Lenken, Sichern, Verbessern). QS ist nur der Teil, der die Erfüllung nachweist.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> QM und QS gleichsetzen. QM ist das Ganze (Planen, Lenken, Sichern, Verbessern). QS ist nur der Teil, der die Erfüllung nachweist.</div>
+<p>Es gibt zwei Wege, Qualität zu sichern:</p>
+<table class="t"><thead><tr><th>Art</th><th>Idee</th><th>Beispiele</th></tr></thead><tbody>
+<tr><td><b>konstruktiv</b> (vorbeugend)</td><td>Fehler sollen gar nicht erst entstehen</td><td>Checkliste, Schulung, Standard-Image, Programmierregeln</td></tr>
+<tr><td><b>analytisch</b> (prüfend)</td><td>vorhandene Fehler finden</td><td>Test, Review, Messung, Audit</td></tr></tbody></table>`,
           check: {
             type: 'match',
             q: 'Ordne den Teil des Qualitätsmanagements der passenden Frage zu.',
@@ -97,7 +101,14 @@ const fk05: FkContent = {
 <li><b>Kosten senken</b> (weniger Nacharbeit, Reklamationen, Garantiefälle),</li>
 <li><b>gleichbleibende</b> Ergebnisse, egal wer die Arbeit macht,</li>
 <li>Nachweis gegenüber Kunden und Behörden (zum Beispiel bei Ausschreibungen).</li></ul>
-<div class="bsp"><b>Beispiel:</b> Ein Techniker vergisst bei 20 PCs, die Bildschirmsperre einzustellen. Fällt es beim Test vor der Übergabe auf, kostet es eine Stunde. Fällt es erst nach einem Datenschutzvorfall auf, wird es sehr teuer.</div>`,
+<div class="bsp"><b>Beispiel:</b> Ein Techniker vergisst bei 20 PCs, die Bildschirmsperre einzustellen. Fällt es beim Test vor der Übergabe auf, kostet es eine Stunde. Fällt es erst nach einem Datenschutzvorfall auf, wird es sehr teuer.</div>
+<p><b>Welche Kosten hat Qualität?</b></p>
+<table class="t"><thead><tr><th>Kostenart</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Fehlerverhütungskosten</td><td>Schulung, Checklisten erstellen</td></tr>
+<tr><td>Prüfkosten</td><td>Zeit für Tests, Messgeräte</td></tr>
+<tr><td>interne Fehlerkosten (vor der Übergabe)</td><td>Nacharbeit, PC neu installieren</td></tr>
+<tr><td>externe Fehlerkosten (beim Kunden)</td><td>Anfahrt, Garantie, Vertragsstrafe, verlorene Kunden</td></tr></tbody></table>
+<p>Wer mehr für Verhütung ausgibt, spart meist viel mehr bei den Fehlerkosten.</p>`,
           check: {
             type: 'mc',
             q: 'Was sagt die Zehnerregel der Fehlerkosten?',
@@ -118,7 +129,7 @@ const fk05: FkContent = {
       id: 'l2',
       tk: 1,
       title: 'Betriebliche QM-Systeme: ISO 9001, TQM, KVP',
-      min: 35,
+      min: 40,
       goal: 'Du kannst erklären, was ein betriebliches QM-System ist, die Grundsätze und den Aufbau nach ISO 9001 nennen und TQM, KVP und EFQM einordnen.',
       sum: [
         'Ein QM-System legt fest, wer im Unternehmen was wie macht, damit Qualität gleichbleibend erreicht wird. Es ist dokumentiert und wird ständig verbessert.',
@@ -169,7 +180,8 @@ const fk05: FkContent = {
 <tr><td>Verbesserung</td><td>ständig besser werden (KVP)</td></tr>
 <tr><td>Faktengestützte Entscheidungsfindung</td><td>Entscheidungen auf Daten und Kennzahlen stützen, nicht auf Bauchgefühl</td></tr>
 <tr><td>Beziehungsmanagement</td><td>gute Zusammenarbeit mit Lieferanten und Partnern</td></tr></tbody></table>
-<p>Die Norm ist nach der <b>High Level Structure</b> aufgebaut (Kapitel 4 bis 10) und folgt dem <b>PDCA-Zyklus</b>: Kontext und Führung, Planung, Unterstützung und Betrieb (Do), Bewertung der Leistung (Check), Verbesserung (Act). Neu seit 2015 ist das <b>risikobasierte Denken</b>: Risiken und Chancen früh erkennen.</p>
+<p>Die Norm ist nach der <b>Harmonized Structure</b> (früher High Level Structure) aufgebaut (Kapitel 4 bis 10) und folgt dem <b>PDCA-Zyklus</b>: Kontext und Führung, Planung, Unterstützung und Betrieb (Do), Bewertung der Leistung (Check), Verbesserung (Act). Wichtig ist auch das <b>risikobasierte Denken</b>: Risiken und Chancen früh erkennen.</p>
+<p><b>Welche Fassung gilt?</b> Seit Oktober 2026 gibt es die neue Fassung <b>DIN EN ISO 9001:2026</b>. Sie betont stärker Qualitätskultur, Chancen und Klimawandel. Zertifikate nach der alten Fassung von 2015 müssen bis zum 30. September 2029 umgestellt sein. Die Grundideen (Kunde, Prozesse, PDCA) bleiben gleich.</p>
 <div class="tipp"><b>Eselsbrücke:</b> „<b>K</b>unden <b>f</b>ühren <b>e</b>ngagierte <b>P</b>rozesse zur <b>V</b>erbesserung mit <b>F</b>akten und <b>B</b>eziehungen.“</div>`,
           check: {
             type: 'mc',
@@ -195,7 +207,8 @@ Bestellung  ──▶  Arbeitsplatz einrichten  ──▶  getesteter, übergebe
 <ul><li><b>Kernprozesse:</b> schaffen direkt Wert für den Kunden (Arbeitsplätze einrichten, Support leisten).</li>
 <li><b>Unterstützungsprozesse:</b> helfen den Kernprozessen (Einkauf, Lager, Personal).</li>
 <li><b>Führungsprozesse:</b> steuern das Unternehmen (Ziele, Planung, Managementbewertung).</li></ul>
-<div class="merke"><b>Merke:</b> Prozessorientiert heißt: Man schaut auf den ganzen Ablauf bis zum Kunden, nicht nur auf die eigene Abteilung.</div>`,
+<div class="merke"><b>Merke:</b> Prozessorientiert heißt: Man schaut auf den ganzen Ablauf bis zum Kunden, nicht nur auf die eigene Abteilung.</div>
+<div class="bsp"><b>Warum das hilft:</b> Der Einkauf bestellt schnell, die Technik richtet schnell ein. Trotzdem wartet der neue Mitarbeiter drei Tage, weil niemand die Technik über die Lieferung informiert. Jede Abteilung war gut, der <i>Prozess</i> war schlecht. Lösung: Beim Wareneingang entsteht automatisch ein Ticket für die Technik.</div>`,
           check: {
             type: 'match',
             q: 'Ordne die Prozessart zu.',
@@ -350,7 +363,7 @@ Bestellung  ──▶  Arbeitsplatz einrichten  ──▶  getesteter, übergebe
       id: 'l4',
       tk: 2,
       title: 'Qualitätsplanung: Ist-Zustand ermitteln und Qualitätsziele festlegen',
-      min: 30,
+      min: 35,
       goal: 'Du kannst für deinen Arbeitsbereich den Ist-Zustand ermitteln, Qualitätsziele SMART mit Kennzahlen formulieren und den Soll-Zustand festlegen.',
       sum: [
         'Qualitätsplanung: Ist-Zustand ermitteln, Soll-Zustand (Qualitätsziele) festlegen, Maßnahmen und Prüfungen planen.',
@@ -420,7 +433,11 @@ Bestellung  ──▶  Arbeitsplatz einrichten  ──▶  getesteter, übergebe
 <tr><td>Kundenzufriedenheit</td><td>Durchschnitt der Bewertungen (zum Beispiel 1 bis 5 Sterne)</td></tr>
 <tr><td>Termintreue</td><td>pünktlich übergebene Arbeitsplätze ÷ alle × 100 %</td></tr></tbody></table>
 <p>Ein vollständiges Qualitätsziel enthält: <b>Merkmal</b>, <b>Kennzahl</b>, <b>Zielwert</b>, <b>Termin</b>, <b>Verantwortlichen</b>.</p>
-<div class="bsp"><b>Beispiel:</b> „Ab dem 01.03. werden mindestens 95 % der neuen Arbeitsplätze ohne Mangel übergeben (Ist: 76 %). Kennzahl: Fehlerquote laut Testprotokoll, monatlich ausgewertet. Verantwortlich: Teamleitung Client-Service.“</div>`,
+<div class="bsp"><b>Beispiel:</b> „Ab dem 01.03. werden mindestens 95 % der neuen Arbeitsplätze ohne Mangel übergeben (Ist: 76 %). Kennzahl: Fehlerquote laut Testprotokoll, monatlich ausgewertet. Verantwortlich: Teamleitung Client-Service.“</div>
+<div class="bsp"><b>Weitere Kennzahlen gerechnet:</b><br>
+<b>Verfügbarkeit:</b> Ein Server soll 500 Stunden laufen und fällt 5 Stunden aus. (500 − 5) ÷ 500 × 100 = <b>99 %</b>.<br>
+<b>Mittlere Reaktionszeit:</b> Vier Tickets mit 10, 20, 30 und 60 Minuten. 120 ÷ 4 = <b>30 Minuten</b>.<br>
+<b>Erstlösungsquote:</b> 63 von 90 Tickets beim ersten Kontakt gelöst. 63 ÷ 90 × 100 = <b>70 %</b>.</div>`,
           check: {
             type: 'num',
             q: 'Von 40 eingerichteten Arbeitsplätzen hatten 6 bei der Übergabe einen Mangel. Wie hoch ist die Fehlerquote in Prozent?',
@@ -437,7 +454,7 @@ Bestellung  ──▶  Arbeitsplatz einrichten  ──▶  getesteter, übergebe
       id: 'l5',
       tk: 2,
       title: 'Qualitätslenkung: die Planung umsetzen',
-      min: 30,
+      min: 40,
       goal: 'Du kannst Maßnahmen der Qualitätslenkung für deinen Arbeitsbereich nennen und anwenden und mit einfachen Werkzeugen Fehlerursachen finden.',
       sum: [
         'Qualitätslenkung setzt die Planung um: Vorgaben einführen, die Arbeit überwachen und bei Abweichungen eingreifen.',
@@ -463,7 +480,14 @@ Bestellung  ──▶  Arbeitsplatz einrichten  ──▶  getesteter, übergebe
 <tr><td>Schulung</td><td>neue Techniker werden in Ablauf und Testprotokoll eingewiesen</td></tr>
 <tr><td>Vier-Augen-Prinzip</td><td>ein zweiter Techniker prüft vor der Übergabe</td></tr>
 <tr><td>Zwischenprüfung</td><td>nach jedem fünften PC Stichprobe durch die Teamleitung</td></tr>
-<tr><td>Dokumentation</td><td>Testprotokoll und Ticket mit allen Ergebnissen</td></tr></tbody></table>`,
+<tr><td>Dokumentation</td><td>Testprotokoll und Ticket mit allen Ergebnissen</td></tr></tbody></table>
+<p><b>Qualität in jeder Projektphase sichern</b> (projektbegleitend), nicht erst am Ende:</p>
+<table class="t"><thead><tr><th>Phase</th><th>Maßnahme</th></tr></thead><tbody>
+<tr><td>Anforderungen klären</td><td>Lastenheft mit dem Kunden durchgehen, Unklares nachfragen</td></tr>
+<tr><td>Planung</td><td>Plan von einer zweiten Person prüfen lassen (Review)</td></tr>
+<tr><td>Umsetzung</td><td>ersten PC als Muster einrichten und prüfen, danach die anderen</td></tr>
+<tr><td>Test</td><td>jeden PC nach Testprotokoll prüfen</td></tr>
+<tr><td>Übergabe</td><td>Abnahme, Rückmeldung des Kunden festhalten</td></tr></tbody></table>`,
           check: {
             type: 'multi',
             q: 'Welche sind Maßnahmen der Qualitätslenkung beim Einrichten von Arbeitsplätzen? (mehrere Antworten)',
@@ -514,7 +538,15 @@ Bestellung  ──▶  Arbeitsplatz einrichten  ──▶  getesteter, übergebe
  ─────────────────────────────────────────────────▶ Drucker fehlt
              ▲                 ▲                 ▲
 Material ────┘    Milieu ──────┘    Messung ─────┘
- (Image alt)      (Zeitdruck)       (kein Test)</pre>`,
+ (Image alt)      (Zeitdruck)       (kein Test)</pre>
+<p><b>So rechnest du ein Pareto-Diagramm:</b> Anteile berechnen, der Größe nach sortieren und Schritt für Schritt addieren (kumulieren).</p>
+<table class="t"><thead><tr><th>Fehler</th><th>Anzahl</th><th>Anteil</th><th>zusammen (kumuliert)</th></tr></thead><tbody>
+<tr><td>Netzwerkdrucker fehlt</td><td>12</td><td>57,1 %</td><td>57,1 %</td></tr>
+<tr><td>Updates nicht vollständig</td><td>6</td><td>28,6 %</td><td>85,7 %</td></tr>
+<tr><td>falsches Tastaturlayout</td><td>2</td><td>9,5 %</td><td>95,2 %</td></tr>
+<tr><td>Monitor falsch angeschlossen</td><td>1</td><td>4,8 %</td><td>100 %</td></tr></tbody></table>
+<p><b>5-Why-Methode:</b> Man fragt so lange „Warum?“, bis man bei der echten Ursache ist. Fünfmal ist ein Richtwert.</p>
+<div class="bsp">Der Drucker fehlt. <b>Warum?</b> Er wurde nicht installiert.<br><b>Warum?</b> Der Techniker hat es vergessen.<br><b>Warum?</b> Er stand nicht auf der Checkliste.<br><b>Warum?</b> Die Liste ist zwei Jahre alt.<br><b>Warum?</b> Niemand ist dafür zuständig.<br><b>Lösung:</b> Eine Person bestimmen, die die Checkliste pflegt.</div>`,
           check: {
             type: 'mc',
             q: 'Wozu dient ein Pareto-Diagramm im Qualitätsmanagement?',
@@ -1347,6 +1379,58 @@ Material ────┘    Milieu ──────┘    Messung ────
       unit: '€',
       explain: 'Eine Phase später etwa Faktor 10: 40 € × 10 = 400 €.',
     },
+    {
+      id: 'qx1',
+      tk: 1,
+      lv: 2,
+      type: 'match',
+      q: 'Ordne die Qualitätskosten zu.',
+      pairs: [
+        ['Techniker schulen', 'Fehlerverhütungskosten'],
+        ['Jeden PC nach Testprotokoll prüfen', 'Prüfkosten'],
+        ['PC vor der Übergabe neu installieren', 'interne Fehlerkosten'],
+        ['Zum Kunden fahren und reparieren', 'externe Fehlerkosten'],
+      ],
+      explain:
+        'Verhütung und Prüfung kosten vorher Geld. Interne Fehlerkosten entstehen vor der Übergabe, externe beim Kunden.',
+    },
+    {
+      id: 'qx2',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Welche Maßnahme der Qualitätssicherung ist konstruktiv, verhindert Fehler also schon vor dem Entstehen?',
+      options: [
+        'Fertigen PC testen',
+        'Techniker vor dem Rollout schulen',
+        'Antwortzeiten messen',
+        'Internes Audit durchführen',
+      ],
+      answer: 1,
+      explain:
+        'Schulung und Checklisten beugen vor (konstruktiv). Test, Messung und Audit finden Fehler, die schon da sind (analytisch).',
+    },
+    {
+      id: 'qx3',
+      tk: 2,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Team fragt bei einem Fehler immer wieder „Warum?“, bis es die eigentliche Ursache gefunden hat. Wie heißt diese Methode?',
+      options: ['5-Why-Methode', 'Nutzwertanalyse', 'Blitzlicht', 'Netzplantechnik'],
+      answer: 0,
+      explain: 'Die 5-Why-Methode führt von der sichtbaren Störung bis zur Ursache.',
+    },
+    {
+      id: 'qx4',
+      tk: 2,
+      lv: 3,
+      type: 'num',
+      q: 'Fehlersammelliste: Kabel falsch 20, Software fehlt 15, Tastatur defekt 10, Aufkleber fehlt 5. Wie viel Prozent aller Fehler machen die zwei häufigsten Arten zusammen aus?',
+      answer: 70,
+      tol: 0.01,
+      unit: '%',
+      explain: 'Alle Fehler: 20 + 15 + 10 + 5 = 50. Die zwei häufigsten: 20 + 15 = 35. 35 ÷ 50 × 100 = 70 %.',
+    },
   ],
   cards: [
     {
@@ -1560,10 +1644,28 @@ Material ────┘    Milieu ──────┘    Messung ────
       f: 'Regressionstest?',
       b: 'Prüft nach einer Änderung, ob alles, was vorher funktioniert hat, noch funktioniert.',
     },
+    {
+      id: 'cx1',
+      tk: 1,
+      f: 'Konstruktive und analytische Qualitätssicherung?',
+      b: 'Konstruktiv: Fehler verhindern (Schulung, Checkliste). Analytisch: Fehler finden (Test, Review, Messung).',
+    },
+    {
+      id: 'cx2',
+      tk: 2,
+      f: '5-Why-Methode?',
+      b: 'So lange „Warum?“ fragen, bis die eigentliche Ursache gefunden ist. Etwa fünfmal.',
+    },
+    {
+      id: 'cx3',
+      tk: 1,
+      f: 'Aktuelle Fassung der ISO 9001?',
+      b: 'DIN EN ISO 9001:2026, seit Oktober 2026. Zertifikate nach der Fassung von 2015 müssen bis 30.09.2029 umgestellt sein.',
+    },
   ],
   map: {
-    l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3', 'q46'],
-    l2: ['c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'q6', 'q11', 'q18', 'q19', 'q20'],
+    l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3', 'q46', 'qx1', 'qx2', 'cx1'],
+    l2: ['c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'q6', 'q11', 'q18', 'q19', 'q20', 'cx3'],
     l3: [
       'c11',
       'c12',
@@ -1590,7 +1692,7 @@ Material ────┘    Milieu ──────┘    Messung ────
       'q17',
     ],
     l4: ['c22', 'c23', 'c24', 'c25', 'q24', 'q25', 'q26', 'q27', 'q32', 'q45'],
-    l5: ['c26', 'c27', 'c28', 'c29', 'q28', 'q29', 'q30', 'q31', 'q42'],
+    l5: ['c26', 'c27', 'c28', 'c29', 'q28', 'q29', 'q30', 'q31', 'q42', 'qx3', 'qx4', 'cx2'],
     l6: ['c30', 'c31', 'q21', 'q22', 'q23', 'q43', 'q44'],
     l7: ['c32', 'c33', 'c34', 'c35', 'c36', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38', 'q39', 'q40', 'q41'],
   },

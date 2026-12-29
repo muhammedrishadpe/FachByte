@@ -18,7 +18,7 @@ const fk01: FkContent = {
       id: 'l1',
       tk: 1,
       title: 'Was ist ein Projekt? Ziele, Phasen, Wasserfall und Scrum',
-      min: 35,
+      min: 45,
       goal: 'Du kannst die Merkmale eines Projekts nennen, Ziele nach SMART formulieren, Meilensteine setzen und Wasserfallmodell und Scrum unterscheiden.',
       sum: [
         'Ein Projekt ist einmalig, hat ein klares Ziel, ist zeitlich, finanziell und personell begrenzt und hat eine eigene Organisation.',
@@ -79,7 +79,13 @@ const fk01: FkContent = {
         },
         {
           h: 'Projektphasen und das Wasserfallmodell',
-          body: `<p>Nach DIN 69901 durchläuft ein Projekt fünf Phasen: <b>Initialisierung, Definition, Planung, Steuerung (Durchführung), Abschluss</b>.</p>
+          body: `<p>Nach DIN 69901 durchläuft ein Projekt fünf Phasen. Das gilt für jedes Projekt, egal ob Software oder Umzug:</p>
+<table class="t"><thead><tr><th>Phase</th><th>Was passiert?</th><th>Beispiel „25 neue Arbeitsplätze“</th></tr></thead><tbody>
+<tr><td>1 Initialisierung</td><td>Idee prüfen, Zuständige bestimmen, grob das Ziel skizzieren</td><td>Geräte sind veraltet, die Geschäftsführung will ein Projekt</td></tr>
+<tr><td>2 Definition</td><td>Ziele (SMART), Machbarkeit, Kosten grob schätzen, Projektauftrag</td><td>Budget 40.000 €, fertig bis 31.03., Auftrag unterschrieben</td></tr>
+<tr><td>3 Planung</td><td>Projektstrukturplan, Zeitplan, Kosten, Personal, Risiken</td><td>Arbeitspakete, Netzplan, Liefertermine</td></tr>
+<tr><td>4 Steuerung</td><td>Arbeiten durchführen, Soll und Ist vergleichen, bei Abweichung eingreifen</td><td>PCs einrichten, jede Woche den Stand prüfen</td></tr>
+<tr><td>5 Abschluss</td><td>Abnahme, Nachkalkulation, Lessons Learned, Team auflösen</td><td>Kunde unterschreibt das Abnahmeprotokoll</td></tr></tbody></table>
 <p>Das <b>Wasserfallmodell</b> ist ein klassisches Vorgehen, vor allem in der Softwareentwicklung. Die Phasen laufen <b>nacheinander</b> ab, jede Phase endet mit einem Ergebnis, bevor die nächste beginnt:</p>
 <ol><li><b>Analyse:</b> Anforderungen aufnehmen (Lastenheft vom Kunden)</li><li><b>Entwurf:</b> Lösung planen (Pflichtenheft vom Auftragnehmer)</li><li><b>Umsetzung:</b> realisieren, programmieren, installieren</li><li><b>Test:</b> prüfen, ob alle Anforderungen erfüllt sind</li><li><b>Einführung und Betrieb:</b> übergeben, schulen, warten</li></ol>
 <ul><li><b>Vorteile:</b> klar strukturiert, gut planbar, gut dokumentiert</li>
@@ -107,7 +113,19 @@ const fk01: FkContent = {
 <tr><td>Artefakte</td><td>Product Backlog (alle Anforderungen), Sprint Backlog (Aufgaben dieses Sprints), Inkrement (fertiges Teilergebnis)</td></tr></tbody></table>
 <ul><li><b>Vorteile:</b> flexibel bei Änderungen, Kunde sieht früh Ergebnisse, Fehler fallen früh auf</li>
 <li><b>Nachteile:</b> Gesamtkosten und Endtermin schwerer vorherzusagen, braucht ständige Mitarbeit des Kunden</li></ul>
-<div class="tipp"><b>Prüfungstipp:</b> Der Scrum Master ist <i>kein</i> Projektleiter, der Aufgaben verteilt. Er unterstützt das Team und den Prozess.</div>`,
+<div class="tipp"><b>Prüfungstipp:</b> Der Scrum Master ist <i>kein</i> Projektleiter, der Aufgaben verteilt. Er unterstützt das Team und den Prozess.</div>
+<p><b>So läuft ein Sprint ab:</b></p>
+<ol><li>Der Product Owner sortiert die Wünsche im Product Backlog, das Wichtigste oben. Wünsche schreibt man oft als <b>User Story</b>: „Als Sachbearbeiterin möchte ich Rechnungen filtern, damit ich offene schneller finde.“</li>
+<li><b>Sprint Planning:</b> Das Team legt das Sprint-Ziel fest und wählt Einträge aus dem Product Backlog. Sie bilden den Sprint Backlog.</li>
+<li>Das Team arbeitet und stimmt sich täglich im <b>Daily Scrum</b> ab.</li>
+<li>Fertig ist ein Eintrag erst, wenn er die <b>Definition of Done</b> erfüllt, zum Beispiel „getestet und dokumentiert“.</li>
+<li>Im <b>Review</b> sieht der Kunde das Inkrement. In der <b>Retrospektive</b> verbessert das Team seine Arbeitsweise. Dann beginnt der nächste Sprint.</li></ol>
+<table class="t"><thead><tr><th>Vergleich</th><th>Wasserfall (klassisch)</th><th>Scrum (agil)</th></tr></thead><tbody>
+<tr><td>Anforderungen</td><td>stehen am Anfang fest</td><td>dürfen sich ändern</td></tr>
+<tr><td>Ablauf</td><td>eine Phase nach der anderen</td><td>kurze Sprints, die sich wiederholen</td></tr>
+<tr><td>Ergebnis</td><td>einmal am Ende</td><td>nach jedem Sprint ein nutzbares Stück</td></tr>
+<tr><td>Kunde</td><td>vor allem am Anfang und am Ende beteiligt</td><td>regelmäßig beteiligt</td></tr>
+<tr><td>Passt zu</td><td>klarer Auftrag, z. B. 20 PCs austauschen</td><td>Neuentwicklung, z. B. eine App</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Wer priorisiert in Scrum das Product Backlog?',
@@ -124,7 +142,7 @@ const fk01: FkContent = {
       id: 'l2',
       tk: 1,
       title: 'Projektstrukturplan und Gantt-Diagramm',
-      min: 25,
+      min: 30,
       goal: 'Du kannst ein Projekt in Arbeitspakete zerlegen und einen Zeitplan als Gantt-Diagramm lesen und erstellen.',
       sum: [
         'Der Projektstrukturplan (PSP) zerlegt das Projekt in Teilaufgaben bis zu Arbeitspaketen.',
@@ -145,7 +163,10 @@ const fk01: FkContent = {
 <ul><li><b>objektorientiert:</b> nach Bestandteilen (Hardware, Software, Netzwerk)</li>
 <li><b>funktionsorientiert:</b> nach Tätigkeiten (beschaffen, installieren, testen)</li>
 <li><b>phasenorientiert:</b> nach Projektphasen (Analyse, Planung, Umsetzung, Abschluss)</li></ul>
-<div class="bsp"><b>Beispiel (phasenorientiert), Projekt „Neue Arbeitsplätze“:</b><br>1 Analyse: 1.1 Ist-Aufnahme, 1.2 Anforderungen klären<br>2 Beschaffung: 2.1 Angebote einholen, 2.2 Hardware bestellen<br>3 Umsetzung: 3.1 Installation, 3.2 Netzwerk einrichten<br>4 Abschluss: 4.1 Test, 4.2 Übergabe und Einweisung</div>`,
+<div class="bsp"><b>Beispiel (phasenorientiert), Projekt „Neue Arbeitsplätze“:</b><br>1 Analyse: 1.1 Ist-Aufnahme, 1.2 Anforderungen klären<br>2 Beschaffung: 2.1 Angebote einholen, 2.2 Hardware bestellen<br>3 Umsetzung: 3.1 Installation, 3.2 Netzwerk einrichten<br>4 Abschluss: 4.1 Test, 4.2 Übergabe und Einweisung</div>
+<p><b>So erstellst du einen PSP:</b></p>
+<ol><li>Projektname ganz oben hinschreiben.</li><li>Eine Gliederungsart wählen und 3 bis 5 Teilaufgaben bilden.</li><li>Jede Teilaufgabe in Arbeitspakete zerlegen.</li><li>Nummern vergeben (1, 1.1, 1.2, 2, 2.1 …).</li><li>Prüfen: Fehlt etwas? Sind auch Projektleitung, Test und Einweisung dabei?</li></ol>
+<div class="fehler"><b>Typischer Fehler:</b> Termine oder Pfeile in den PSP eintragen. Der PSP zeigt nur die Gliederung der Arbeit. Reihenfolge und Termine stehen erst im Gantt-Diagramm oder Netzplan.</div>`,
           check: {
             type: 'mc',
             q: 'Was ist ein Arbeitspaket?',
@@ -184,7 +205,7 @@ const fk01: FkContent = {
       id: 'l3',
       tk: 1,
       title: 'Netzplan: kritischer Weg und Pufferzeiten',
-      min: 45,
+      min: 55,
       goal: 'Du kannst einen Netzplan mit Vorwärts- und Rückwärtsrechnung berechnen, Gesamtpuffer und freien Puffer bestimmen, den kritischen Weg finden und Terminprobleme lösen.',
       sum: [
         'Vorwärtsrechnung: FAZ = größter FEZ aller Vorgänger, FEZ = FAZ + Dauer.',
@@ -302,7 +323,20 @@ const fk01: FkContent = {
 <li><b>Puffer nutzen:</b> Personal von Vorgängen mit Puffer auf kritische Vorgänge umsetzen</li>
 <li><b>Termin verschieben:</b> frühzeitig und offen mit dem Kunden abstimmen</li></ul>
 <div class="fehler"><b>Typischer Fehler:</b> Einen Vorgang mit Puffer beschleunigen. Das bringt für das Projektende nichts. Beschleunige nur kritische Vorgänge.</div>
-<div class="bsp"><b>Beispiel:</b> Der Kunde will die Arbeitsplätze nach 11 statt 13 Tagen. Kritisch sind A, B, E, G. Lösung: Bei B einen Lieferanten mit 3 statt 5 Tagen Lieferzeit wählen. Neue Dauer: 2 + 3 + 4 + 2 = 11. Aber prüfen: Wird jetzt ein anderer Weg kritisch? A → C → E → G = 2 + 3 + 4 + 2 = 11. Also sind jetzt zwei Wege kritisch.</div>`,
+<div class="bsp"><b>Beispiel:</b> Der Kunde will die Arbeitsplätze nach 11 statt 13 Tagen. Kritisch sind A, B, E, G. Lösung: Bei B einen Lieferanten mit 3 statt 5 Tagen Lieferzeit wählen. Neue Dauer: 2 + 3 + 4 + 2 = 11. Aber prüfen: Wird jetzt ein anderer Weg kritisch? A → C → E → G = 2 + 3 + 4 + 2 = 11. Also sind jetzt zwei Wege kritisch.</div>
+<p><b>Jede Lösung hat einen Nachteil.</b> Den fragt die Prüfung gern mit ab:</p>
+<table class="t"><thead><tr><th>Maßnahme</th><th>Nachteil</th></tr></thead><tbody>
+<tr><td>mehr Personal, Überstunden</td><td>höhere Kosten, neue Leute brauchen Einarbeitung, Überlastung</td></tr>
+<tr><td>externe Dienstleister</td><td>teuer, weniger Kontrolle, Datenschutz klären</td></tr>
+<tr><td>parallelisieren oder überlappen</td><td>mehr Abstimmung, höheres Fehlerrisiko</td></tr>
+<tr><td>Umfang reduzieren</td><td>Kunde bekommt weniger oder später, Zustimmung nötig</td></tr>
+<tr><td>Termin verschieben</td><td>Kunde ist unzufrieden, vielleicht Vertragsstrafe</td></tr></tbody></table>
+<p><b>Fristgerecht terminieren:</b> Es gibt zwei Richtungen.</p>
+<ul><li><b>Vorwärtsterminierung:</b> Der Starttermin ist bekannt. Frage: Wann sind wir <i>frühestens fertig</i>?</li>
+<li><b>Rückwärtsterminierung:</b> Der Endtermin ist fest, z. B. ein Umzug. Frage: Wann müssen wir <i>spätestens anfangen</i>?</li></ul>
+<div class="bsp"><b>Beispiel rückwärts:</b> Das Projekt dauert 13 Arbeitstage und muss am Mittwoch, 30.06., abends fertig sein. Eine Woche hat 5 Arbeitstage. Vom 30.06. zählt man 13 Arbeitstage zurück, der 30.06. zählt mit: 3 Tage in dieser Woche (Mo bis Mi), 5 Tage in der Woche davor, noch einmal 5 Tage in der Woche davor. Spätester Start ist also <b>Montag, der 14.06.</b></div>
+<p><b>Terminüberwachung:</b> Während des Projekts vergleichst du regelmäßig den geplanten mit dem tatsächlichen Stand (Soll-Ist-Vergleich), am besten an jedem Meilenstein. Bei einer Abweichung prüfst du zuerst, ob der Vorgang Puffer hat. Ohne Puffer musst du sofort handeln und die Beteiligten informieren.</p>
+<div class="fehler"><b>Typischer Fehler:</b> Wochenenden und Feiertage nicht beachten, wenn in der Aufgabe <i>Arbeitstage</i> stehen.</div>`,
           check: {
             type: 'mc',
             q: 'Ein Projekt droht zu spät fertig zu werden. Wo setzt du zuerst an?',
@@ -324,7 +358,7 @@ const fk01: FkContent = {
       id: 'l4',
       tk: 1,
       title: 'Teamentwicklung, Feedback und Lessons Learned',
-      min: 25,
+      min: 30,
       goal: 'Du kennst die Phasen der Teambildung, gibst Feedback nach Regeln und kannst Lessons Learned als Reflexionsmethode erklären.',
       sum: [
         'Teamphasen nach Tuckman: Forming, Storming, Norming, Performing, Adjourning.',
@@ -362,7 +396,8 @@ const fk01: FkContent = {
 <p><b>Regeln für den Feedback-Geber:</b></p>
 <ul><li><b>Ich-Botschaften:</b> „Mir ist aufgefallen …“ statt „Du machst immer …“</li><li><b>konkret</b> und an einem Beispiel</li><li><b>zeitnah</b>, nicht Wochen später</li><li><b>beschreibend</b> statt bewertend</li><li>mit einem <b>Vorschlag</b> oder Wunsch für die Zukunft</li><li>Positives auch benennen</li></ul>
 <p><b>Regeln für den Feedback-Nehmer:</b> zuhören, ausreden lassen, nachfragen, nicht rechtfertigen, sich bedanken, selbst entscheiden, was man annimmt.</p>
-<div class="bsp"><b>Schlecht:</b> „Deine Doku ist chaotisch.“<br><b>Gut:</b> „Mir ist bei der Doku zum Druckerserver aufgefallen, dass die IP-Adressen fehlen. Ich musste sie suchen. Kannst du sie beim nächsten Mal mit aufnehmen?“</div>`,
+<div class="bsp"><b>Schlecht:</b> „Deine Doku ist chaotisch.“<br><b>Gut:</b> „Mir ist bei der Doku zum Druckerserver aufgefallen, dass die IP-Adressen fehlen. Ich musste sie suchen. Kannst du sie beim nächsten Mal mit aufnehmen?“</div>
+<p>Ein einfacher Aufbau für Feedback ist <b>WWW: Wahrnehmung, Wirkung, Wunsch</b>. Im guten Beispiel oben: Die IP-Adressen fehlen (Wahrnehmung), ich musste sie suchen (Wirkung), bitte nimm sie auf (Wunsch).</p>`,
           check: {
             type: 'mc',
             q: 'Welche Aussage ist gutes Feedback?',
@@ -383,7 +418,14 @@ const fk01: FkContent = {
 <ul><li>Was lief gut und sollte beibehalten werden?</li><li>Was lief schlecht, und was war die Ursache?</li><li>Was machen wir beim nächsten Mal anders?</li></ul>
 <p>Die Ergebnisse werden dokumentiert, z. B. in einer Wissensdatenbank, und vor dem nächsten ähnlichen Projekt gelesen. Lessons Learned sind nicht nur am Ende sinnvoll, sondern auch nach Meilensteinen.</p>
 <p>In Scrum gibt es dafür die <b>Sprint Retrospektive</b> am Ende jedes Sprints: Das Team bespricht, wie es seine Zusammenarbeit verbessern kann.</p>
-<div class="fehler"><b>Typischer Fehler:</b> Lessons Learned als Schuldsuche verstehen. Es geht um Verbesserung, nicht um Schuldige.</div>`,
+<div class="fehler"><b>Typischer Fehler:</b> Lessons Learned als Schuldsuche verstehen. Es geht um Verbesserung, nicht um Schuldige.</div>
+<p><b>Weitere Methoden, um die eigene Arbeit zu reflektieren:</b></p>
+<table class="t"><thead><tr><th>Methode</th><th>So geht sie</th><th>Gut für</th></tr></thead><tbody>
+<tr><td>Blitzlicht</td><td>Jeder sagt reihum einen kurzen Satz, niemand kommentiert</td><td>schnelles Stimmungsbild nach einem Treffen</td></tr>
+<tr><td>Start, Stop, Continue</td><td>Was fangen wir an? Was lassen wir? Was behalten wir bei?</td><td>Retrospektive, konkrete Änderungen</td></tr>
+<tr><td>360-Grad-Feedback</td><td>Rückmeldung von Vorgesetzten, Kollegen, Mitarbeitenden und Kunden</td><td>persönliche Entwicklung</td></tr>
+<tr><td>Fragebogen</td><td>schriftlich, auf Wunsch anonym</td><td>große Gruppen, ehrliche Kritik</td></tr></tbody></table>
+<div class="bsp"><b>Beispiel für einen Eintrag:</b><br>Problem: Die Monitore kamen eine Woche zu spät.<br>Ursache: Der Liefertermin wurde nie schriftlich bestätigt.<br>Beim nächsten Mal: Termin schriftlich bestätigen lassen und 5 Tage vorher nachfragen.</div>`,
           check: {
             type: 'mc',
             q: 'Was ist das Ziel von Lessons Learned?',
@@ -404,10 +446,10 @@ const fk01: FkContent = {
       id: 'l5',
       tk: 2,
       title: 'Machbarkeit, Kalkulation, Stakeholder und Risiken',
-      min: 35,
+      min: 50,
       goal: 'Du kannst die Machbarkeit eines Projekts prüfen, Vor- und Nachkalkulation unterscheiden und berechnen, Stakeholder bewerten und eine Risikoanalyse durchführen.',
       sum: [
-        'Machbarkeit: technisch, wirtschaftlich, personell, rechtlich, zeitlich prüfen, vor allem gegen das Budget.',
+        'Machbarkeit: technisch, wirtschaftlich, personell, zeitlich, rechtlich und ökologisch prüfen, vor allem gegen das Budget.',
         'Vorkalkulation vor dem Projekt (Angebot, Budget), Nachkalkulation danach (Ist-Kosten, Abweichungen).',
         'Abweichung in % = (Ist − Plan) ÷ Plan × 100.',
         'Stakeholder nach Einfluss und Interesse einordnen und passend einbinden.',
@@ -429,7 +471,11 @@ const fk01: FkContent = {
 <tr><td>rechtlich</td><td>Werden Gesetze eingehalten, z. B. Datenschutz, Lizenzrecht?</td></tr>
 <tr><td>ökologisch</td><td>Werden Ressourcen sparsam eingesetzt, z. B. energieeffiziente Geräte, Weiterverwendung vorhandener Hardware, Recycling?</td></tr></tbody></table>
 <p>Grundlage sind die <b>Auftragsunterlagen</b> (Anfrage, Lastenheft, Vertrag). Prüfe sie vor dem Start auf Vollständigkeit und auf rechtliche, terminliche und budgetäre Vorgaben. Unklare Punkte klärst du mit dem Kunden, bevor du planst.</p>
-<div class="bsp"><b>Beispiel mit Budgetvorgabe:</b> Budget 20.000 €. Geplant: 10 Notebooks à 1.250 €, Software 2.800 €, Arbeitszeit 40 h à 65 €. Summe: 12.500 + 2.800 + 2.600 = 17.900 €. Das Projekt ist wirtschaftlich machbar, Reserve 2.100 € (10,5 %).</div>`,
+<div class="bsp"><b>Beispiel mit Budgetvorgabe:</b> Budget 20.000 €. Geplant: 10 Notebooks à 1.250 €, Software 2.800 €, Arbeitszeit 40 h à 65 €. Summe: 12.500 + 2.800 + 2.600 = 17.900 €. Das Projekt ist wirtschaftlich machbar, Reserve 2.100 € (10,5 %).</div>
+<div class="bsp"><b>Beispiel mit Überschreitung:</b> Budget 16.000 €, Kosten ebenfalls 17.900 €. Es fehlen 1.900 €. So ist das Projekt <b>nicht</b> wirtschaftlich machbar.</div>
+<p><b>Was tun, wenn das Budget nicht reicht?</b></p>
+<ul><li>günstigere Geräte wählen oder andere Angebote einholen</li><li>vorhandene Hardware weiter nutzen, z. B. die Monitore</li><li>Umfang kürzen oder in zwei Schritten umsetzen</li><li>leasen statt kaufen</li><li>mit dem Kunden über ein höheres Budget sprechen</li></ul>
+<div class="merke"><b>Merke:</b> Antworte immer mit Rechnung <i>und</i> Urteil: „Die Kosten liegen 1.900 € über dem Budget. Das Projekt ist so nicht machbar. Ich schlage vor, …“</div>`,
           check: {
             type: 'num',
             q: 'Budget 15.000 €. Kosten: 8 PCs à 950 €, Lizenzen 2.400 €, 50 h Arbeit à 70 €. Wie viele Euro bleiben vom Budget übrig?',
@@ -446,6 +492,12 @@ const fk01: FkContent = {
 <p>Die <b>Nachkalkulation</b> wird nach dem Projekt erstellt. Sie ermittelt die tatsächlichen Kosten (Ist) und vergleicht sie mit der Vorkalkulation (Plan, Soll).</p>
 <div class="formel">Abweichung = Ist − Plan &nbsp;&nbsp;&nbsp; Abweichung in % = (Ist − Plan) ÷ Plan × 100</div>
 <div class="bsp"><b>Beispiel:</b> Geplant waren 40 Arbeitsstunden, gebraucht wurden 46. Abweichung: 6 h = 6 ÷ 40 × 100 = <b>15 %</b> mehr. Bei 65 € pro Stunde sind das 390 € Mehrkosten.</div>
+<div class="bsp"><b>Beispiel in die andere Richtung:</b> Geplant waren 40 Stunden, gebraucht wurden 36. Abweichung: −4 h = −4 ÷ 40 × 100 = <b>−10 %</b>. Das Minus heißt: weniger als geplant. Das spart 260 €.</div>
+<div class="fehler"><b>Typischer Fehler:</b> Durch den Ist-Wert teilen. Der Plan ist immer die Grundlage, also 100 %.</div>
+<table class="t"><thead><tr><th></th><th>Vorkalkulation</th><th>Nachkalkulation</th></tr></thead><tbody>
+<tr><td>Zeitpunkt</td><td>vor dem Auftrag</td><td>nach dem Auftrag</td></tr>
+<tr><td>Werte</td><td>geschätzt (Soll)</td><td>tatsächlich (Ist): Stundenzettel, Rechnungen</td></tr>
+<tr><td>Zweck</td><td>Preis und Budget festlegen</td><td>Gewinn oder Verlust sehen, künftige Angebote verbessern</td></tr></tbody></table>
 <p>Aus der Nachkalkulation zieht man Lehren für künftige Angebote: Warum wurde mehr gebraucht? War die Schätzung zu optimistisch, gab es unvorhergesehene Probleme?</p>`,
           check: {
             type: 'num',
@@ -463,7 +515,13 @@ const fk01: FkContent = {
 <table class="t"><thead><tr><th></th><th>geringes Interesse</th><th>hohes Interesse</th></tr></thead><tbody>
 <tr><td><b>hoher Einfluss</b></td><td>zufriedenstellen</td><td>eng einbinden, aktiv steuern</td></tr>
 <tr><td><b>geringer Einfluss</b></td><td>beobachten</td><td>regelmäßig informieren</td></tr></tbody></table>
-<div class="bsp"><b>Beispiel:</b> Der Betriebsrat hat bei der Einführung neuer Software mit Leistungskontrolle ein Mitbestimmungsrecht, also hohen Einfluss. Er sollte früh eingebunden werden.</div>`,
+<div class="bsp"><b>Beispiel:</b> Der Betriebsrat hat bei der Einführung neuer Software mit Leistungskontrolle ein Mitbestimmungsrecht, also hohen Einfluss. Er sollte früh eingebunden werden.</div>
+<p><b>Ein Beispiel für jedes Feld</b> (neues Ticketsystem):</p>
+<ul><li><b>hoher Einfluss, hohes Interesse:</b> Geschäftsführung, die das System bezahlt und nutzen will</li>
+<li><b>hoher Einfluss, geringes Interesse:</b> Leitung der Finanzabteilung, sie gibt nur das Geld frei</li>
+<li><b>geringer Einfluss, hohes Interesse:</b> Mitarbeitende, die täglich damit arbeiten</li>
+<li><b>geringer Einfluss, geringes Interesse:</b> eine Abteilung, die selten Tickets schreibt</li></ul>
+<p>Stakeholder können <b>dafür</b> oder <b>dagegen</b> sein. Wer viel Einfluss hat und dagegen ist, kann das Projekt stoppen. Sprich früh mit dieser Person, frage nach den Gründen und zeige den Nutzen.</p>`,
           check: {
             type: 'mc',
             q: 'Die Geschäftsführung hat hohen Einfluss und hohes Interesse am Projekt. Wie gehst du mit ihr um?',
@@ -486,7 +544,12 @@ const fk01: FkContent = {
 <div class="bsp"><b>Beispiel:</b> Lieferverzug der Hardware: Wahrscheinlichkeit 30 %, Schaden 4.000 € (Vertragsstrafe und Mehrarbeit). Risikowert = 0,3 × 4.000 € = <b>1.200 €</b>.</div>
 <p><b>Strategien:</b></p>
 <ul><li><b>vermeiden:</b> riskante Tätigkeit nicht durchführen (z. B. anderen Lieferanten wählen)</li><li><b>vermindern:</b> Wahrscheinlichkeit oder Schaden senken (z. B. früher bestellen, Backup)</li><li><b>übertragen:</b> Risiko an andere abgeben (z. B. Versicherung, Vertragsstrafe im Liefervertrag)</li><li><b>akzeptieren:</b> bewusst tragen, wenn es klein ist</li></ul>
-<p>In einer <b>Risikomatrix</b> trägt man Wahrscheinlichkeit und Schaden als Achsen ein. Risiken oben rechts brauchen sofort Maßnahmen.</p>`,
+<p>In einer <b>Risikomatrix</b> trägt man Wahrscheinlichkeit und Schaden als Achsen ein. Je weiter ein Risiko rechts oben steht, desto dringender braucht es Maßnahmen:</p>
+<table class="t"><thead><tr><th>Wahrscheinlichkeit</th><th>Schaden gering</th><th>Schaden mittel</th><th>Schaden hoch</th></tr></thead><tbody>
+<tr><td><b>hoch</b></td><td>mittel</td><td>hoch</td><td>sehr hoch</td></tr>
+<tr><td><b>mittel</b></td><td>gering</td><td>mittel</td><td>hoch</td></tr>
+<tr><td><b>gering</b></td><td>gering</td><td>gering</td><td>mittel</td></tr></tbody></table>
+<div class="bsp"><b>Lohnt sich die Maßnahme?</b> Der Lieferverzug hat einen Risikowert von 1.200 €. Bestellt man früher, kostet die Lagerung 200 €, und die Wahrscheinlichkeit sinkt von 30 % auf 5 %. Neuer Risikowert: 0,05 × 4.000 € = 200 €. Zusammen 400 € statt 1.200 €. Die Maßnahme lohnt sich.</div>`,
           check: {
             type: 'num',
             q: 'Ein Risiko hat eine Eintrittswahrscheinlichkeit von 20 % und einen möglichen Schaden von 7.500 €. Wie hoch ist der Risikowert in Euro?',
@@ -503,7 +566,7 @@ const fk01: FkContent = {
       id: 'l6',
       tk: 3,
       title: 'Support, Ticketsystem und Störungsmanagement',
-      min: 35,
+      min: 40,
       goal: 'Du kannst Supportanfragen professionell bearbeiten: Support-Level, Ticketstatus, Priorisierung, Störungs- und Fehlermanagement, Kundenkommunikation und KI-Unterstützung.',
       sum: [
         'First Level: erste Anlaufstelle, nimmt auf, löst einfache Fälle. Second Level: Spezialisten. Third Level: Hersteller oder Entwickler.',
@@ -550,7 +613,8 @@ const fk01: FkContent = {
 <p>Die <b>Priorität</b> ergibt sich aus <b>Auswirkung</b> (wie viele sind betroffen, wie wichtig ist der Dienst) und <b>Dringlichkeit</b> (wie schnell wird es gebraucht).</p>
 <table class="t"><thead><tr><th></th><th>Dringlichkeit hoch</th><th>Dringlichkeit niedrig</th></tr></thead><tbody>
 <tr><td><b>Auswirkung hoch</b></td><td>Priorität 1 (kritisch)</td><td>Priorität 2 (hoch)</td></tr>
-<tr><td><b>Auswirkung niedrig</b></td><td>Priorität 2 (hoch) bis 3</td><td>Priorität 3 bis 4 (niedrig)</td></tr></tbody></table>`,
+<tr><td><b>Auswirkung niedrig</b></td><td>Priorität 2 (hoch) bis 3</td><td>Priorität 3 bis 4 (niedrig)</td></tr></tbody></table>
+<div class="bsp"><b>Beispiel für ein gutes Ticket:</b> „Ticket 4711, Frau Kaya, Buchhaltung, 14.01., 09:20 Uhr. Drucker im Raum 2.04 druckt seit heute früh nicht. Meldung: Papierstau, Fach 2. Alle 6 Personen der Abteilung betroffen, Mahnungen müssen bis 12 Uhr raus. Papier entfernt, Neustart ohne Erfolg. Priorität 2, an Second Level.“<br><b>Schlecht:</b> „Drucker kaputt.“ Es fehlen Person, Ort, Meldung und was schon versucht wurde.</div>`,
           check: {
             type: 'order',
             q: 'Bringe die Ticketstatus in die typische Reihenfolge.',
@@ -566,7 +630,9 @@ const fk01: FkContent = {
 <li><b>Service Request:</b> eine normale Anfrage, keine Störung (z. B. „Ich brauche Zugriff auf Laufwerk X“).</li></ul>
 <p><b>Ablauf im Störungsmanagement:</b></p>
 <ol><li>Störung annehmen und erfassen (Ticket)</li><li>klassifizieren und priorisieren</li><li>diagnostizieren (Fragen stellen, eingrenzen)</li><li>lösen oder Workaround, sonst eskalieren</li><li>dokumentieren</li><li>mit dem Kunden abschließen</li></ol>
-<p><b>Fehlermanagement</b> heißt: Fehler systematisch erfassen, Ursachen analysieren, beheben und künftig vermeiden, z. B. durch Einträge in der Wissensdatenbank oder geänderte Abläufe.</p>`,
+<p><b>Fehlermanagement</b> heißt: Fehler systematisch erfassen, Ursachen analysieren, beheben und künftig vermeiden, z. B. durch Einträge in der Wissensdatenbank oder geänderte Abläufe.</p>
+<div class="bsp"><b>Ein Fall, drei Begriffe:</b> Der Mailserver ist weg (<b>Incident</b>). Ein Neustart hilft sofort (<b>Workaround</b>). Danach findet das Team heraus, dass die Festplatte wegen alter Protokolldateien voll läuft (<b>Problem</b>), und richtet ein automatisches Aufräumen ein (dauerhafte Lösung).</div>
+<p><b>Ein Problem sauber lösen:</b> Problem genau beschreiben (was, wo, seit wann, wie oft?) → Ursache suchen → mehrere Lösungen sammeln → nach Kosten, Zeit und Wirkung vergleichen → beste Lösung umsetzen → prüfen, ob sie wirkt.</p>`,
           check: {
             type: 'mc',
             q: 'Seit Wochen fällt jeden Montag das WLAN aus. Jeder Ausfall wird per Neustart behoben. Was fehlt?',
@@ -931,7 +997,8 @@ const fk01: FkContent = {
         'rechtliche Machbarkeit',
       ],
       answer: [0, 1, 3],
-      explain: 'Technisch, wirtschaftlich, personell, zeitlich und rechtlich. Die Lieblingsfarbe gehört nicht dazu.',
+      explain:
+        'Technisch, wirtschaftlich, personell, zeitlich, rechtlich und ökologisch. Die Lieblingsfarbe gehört nicht dazu.',
     },
     {
       id: 'q28',
@@ -1110,6 +1177,109 @@ const fk01: FkContent = {
       explain:
         'Gelöste Fälle werden dokumentiert. Beim nächsten gleichen Problem findet der First Level die Lösung schnell.',
     },
+    {
+      id: 'qx1',
+      tk: 1,
+      lv: 1,
+      type: 'order',
+      q: 'Bringe die Projektphasen nach DIN 69901 in die richtige Reihenfolge.',
+      items: ['Initialisierung', 'Definition', 'Planung', 'Steuerung', 'Abschluss'],
+      explain:
+        'Erst die Idee prüfen (Initialisierung), dann Ziele und Auftrag klären (Definition), planen, durchführen und steuern, zum Schluss abschließen.',
+    },
+    {
+      id: 'qx2',
+      tk: 1,
+      lv: 2,
+      type: 'match',
+      q: 'Wasserfallmodell oder Scrum? Ordne die Aussage zu.',
+      pairs: [
+        ['Der Kunde sieht das Ergebnis erst am Ende', 'Wasserfallmodell'],
+        ['Nach jedem Sprint gibt es ein nutzbares Teilergebnis', 'Scrum'],
+        ['Regel, wann eine Aufgabe wirklich fertig ist', 'Definition of Done'],
+      ],
+      explain:
+        'Im Wasserfallmodell steht alles am Anfang fest und das Ergebnis kommt am Ende. Scrum liefert nach jedem Sprint ein nutzbares Stück. Die Definition of Done sagt, wann ein Eintrag fertig ist.',
+    },
+    {
+      id: 'qx3',
+      tk: 1,
+      lv: 3,
+      type: 'mc',
+      q: 'Ein Projekt dauert 8 Arbeitstage und muss am Freitagabend fertig sein. Gearbeitet wird Montag bis Freitag. An welchem Tag muss es spätestens beginnen?',
+      options: ['Montag derselben Woche', 'Mittwoch der Vorwoche', 'Donnerstag der Vorwoche', 'Montag der Vorwoche'],
+      answer: 1,
+      explain:
+        'Rückwärtsterminierung: In der letzten Woche liegen 5 Arbeitstage (Montag bis Freitag). Es fehlen noch 3 Tage in der Woche davor: Freitag, Donnerstag, Mittwoch. Spätester Start ist der Mittwoch der Vorwoche.',
+    },
+    {
+      id: 'qx4',
+      tk: 1,
+      lv: 2,
+      type: 'match',
+      q: 'Ordne der Maßnahme bei Terminproblemen ihren typischen Nachteil zu.',
+      pairs: [
+        ['Überstunden anordnen', 'höhere Kosten und Überlastung'],
+        ['Vorgänge parallel ausführen', 'mehr Abstimmung, höheres Fehlerrisiko'],
+        ['Umfang reduzieren', 'Kunde bekommt weniger, Zustimmung nötig'],
+      ],
+      explain:
+        'Keine Maßnahme ist umsonst: Überstunden kosten Geld, paralleles Arbeiten macht mehr Abstimmung nötig, und weniger Umfang muss der Kunde akzeptieren.',
+    },
+    {
+      id: 'qx5',
+      tk: 1,
+      lv: 1,
+      type: 'mc',
+      q: 'Jedes Teammitglied sagt am Ende eines Treffens reihum einen kurzen Satz zur Stimmung, ohne dass jemand kommentiert. Wie heißt die Methode?',
+      options: ['Blitzlicht', '360-Grad-Feedback', 'Risikoanalyse', 'Daily Scrum'],
+      answer: 0,
+      explain: 'Beim Blitzlicht äußert sich jeder kurz und ohne Diskussion. So entsteht schnell ein Stimmungsbild.',
+    },
+    {
+      id: 'qx6',
+      tk: 2,
+      lv: 3,
+      type: 'mc',
+      q: 'Budget 10.000 €. Kosten laut Plan: 6 Notebooks à 1.300 €, Lizenzen 1.200 €, 20 h Arbeit à 70 €. Wie beurteilst du die wirtschaftliche Machbarkeit?',
+      options: [
+        'Machbar, es bleiben 400 € übrig',
+        'Nicht machbar, es fehlen 400 €',
+        'Machbar, es bleiben 1.000 € übrig',
+        'Nicht machbar, es fehlen 1.400 €',
+      ],
+      answer: 1,
+      explain:
+        '6 × 1.300 = 7.800 €. 20 × 70 = 1.400 €. Summe: 7.800 + 1.200 + 1.400 = 10.400 €. Das sind 400 € mehr als das Budget. Man muss Kosten senken oder über das Budget sprechen.',
+    },
+    {
+      id: 'qx7',
+      tk: 2,
+      lv: 2,
+      type: 'num',
+      q: 'Geplante Kosten 5.000 €, tatsächliche Kosten 4.600 €. Um wie viel Prozent liegen die tatsächlichen Kosten unter dem Plan?',
+      answer: 8,
+      tol: 0.01,
+      unit: '%',
+      explain:
+        '(4.600 − 5.000) ÷ 5.000 × 100 = −400 ÷ 5.000 × 100 = −8 %. Das Minus heißt: Das Projekt war 8 % günstiger als geplant.',
+    },
+    {
+      id: 'qx8',
+      tk: 3,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Ticket enthält nur den Text „PC geht nicht“. Was fehlt am dringendsten, damit der Second Level arbeiten kann?',
+      options: [
+        'Der Kaufpreis des PCs',
+        'Genaue Beschreibung, Fehlermeldung, betroffene Person und bisherige Lösungsversuche',
+        'Der Name des Herstellers der Tastatur',
+        'Eine Entschuldigung des Nutzers',
+      ],
+      answer: 1,
+      explain:
+        'Ohne genaue Beschreibung, Fehlermeldung, betroffene Person und die schon versuchten Schritte muss der Second Level alles noch einmal erfragen.',
+    },
   ],
 
   cards: [
@@ -1218,7 +1388,7 @@ const fk01: FkContent = {
       id: 'c22',
       tk: 2,
       f: 'Bereiche der Machbarkeitsanalyse?',
-      b: 'technisch, wirtschaftlich (Budget), personell, zeitlich, rechtlich.',
+      b: 'technisch, wirtschaftlich (Budget), personell, zeitlich, rechtlich, ökologisch.',
     },
     {
       id: 'c23',
@@ -1278,13 +1448,76 @@ const fk01: FkContent = {
       f: 'Ökologische Machbarkeit?',
       b: 'Ressourcen sparsam einsetzen: energieeffiziente Geräte, vorhandene Hardware weiter nutzen, Recycling.',
     },
+    {
+      id: 'cx1',
+      tk: 1,
+      f: 'User Story und Definition of Done?',
+      b: 'User Story: Wunsch aus Sicht des Nutzers („Als … möchte ich …, damit …“). Definition of Done: gemeinsame Regel, wann etwas wirklich fertig ist.',
+    },
+    {
+      id: 'cx2',
+      tk: 1,
+      f: 'Vorwärts- und Rückwärtsterminierung?',
+      b: 'Vorwärts: Start bekannt, wann frühestens fertig? Rückwärts: Endtermin fest, wann spätestens anfangen?',
+    },
+    {
+      id: 'cx3',
+      tk: 1,
+      f: 'Feedback nach WWW?',
+      b: 'Wahrnehmung (was ist mir aufgefallen?), Wirkung (was hat es ausgelöst?), Wunsch (was soll sich ändern?).',
+    },
+    {
+      id: 'cx4',
+      tk: 2,
+      f: 'Budget reicht nicht: was tun?',
+      b: 'Günstigere Geräte, Vorhandenes weiter nutzen, Umfang kürzen oder aufteilen, leasen, über das Budget verhandeln.',
+    },
   ],
 
   map: {
-    l1: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'],
+    l1: [
+      'c1',
+      'c2',
+      'c3',
+      'c4',
+      'c5',
+      'c6',
+      'c7',
+      'c8',
+      'c9',
+      'q1',
+      'q2',
+      'q3',
+      'q4',
+      'q5',
+      'q6',
+      'q7',
+      'q8',
+      'qx1',
+      'qx2',
+      'cx1',
+    ],
     l2: ['c10', 'c11', 'c12', 'q9', 'q10'],
-    l3: ['c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18'],
-    l4: ['c19', 'c20', 'c21', 'q19', 'q20', 'q21', 'q22'],
+    l3: [
+      'c13',
+      'c14',
+      'c15',
+      'c16',
+      'c17',
+      'c18',
+      'q11',
+      'q12',
+      'q13',
+      'q14',
+      'q15',
+      'q16',
+      'q17',
+      'q18',
+      'qx3',
+      'qx4',
+      'cx2',
+    ],
+    l4: ['c19', 'c20', 'c21', 'q19', 'q20', 'q21', 'q22', 'qx5', 'cx3'],
     l5: [
       'c22',
       'c23',
@@ -1302,6 +1535,9 @@ const fk01: FkContent = {
       'q29',
       'q30',
       'q31',
+      'qx6',
+      'qx7',
+      'cx4',
     ],
     l6: [
       'c28',
@@ -1320,6 +1556,7 @@ const fk01: FkContent = {
       'q38',
       'q39',
       'q40',
+      'qx8',
     ],
   },
 };

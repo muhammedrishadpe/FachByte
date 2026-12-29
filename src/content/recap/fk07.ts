@@ -6,6 +6,7 @@ export const recap07: FkRecap = {
     [
       '<b>Vertrag:</b> zwei übereinstimmende Willenserklärungen, <b>Antrag</b> und <b>Annahme</b>. Grundsätzlich formfrei, schriftlich ist beweisbar.',
       'Werbung und Onlineshop sind nur eine Aufforderung. Annahme mit Änderung ist ein neuer Antrag. „Freibleibend“ hebt die Bindung auf.',
+      'Eine verspätete Annahme ist ein neuer Antrag.',
     ],
     [
       '<b>Kauf (§ 433 BGB):</b> Eigentum geht über, Anbieter liefert mangelfrei, Kunde zahlt und nimmt ab.',
@@ -27,6 +28,7 @@ export const recap07: FkRecap = {
       '<b>Servicevertrag:</b> laufende Leistungen wie Wartung und Support. <b>SLA:</b> macht die Qualität messbar.',
       '<b>Servicezeit</b> (wann erreichbar), <b>Reaktionszeit</b> (bis zur ersten Reaktion), <b>Wiederherstellungszeit</b> (bis behoben), Verfügbarkeit, Prioritäten, Berichte, Sanktionen.',
       'Erlaubte Ausfallzeit = Gesamtzeit × (100 % − Verfügbarkeit). Prüfen, ob nur die Servicezeit zählt.',
+      'Reaktionszeit läuft nur in der Servicezeit: Fr 15 Uhr + 4 h bei Mo–Fr 8–17 Uhr = Mo 10 Uhr.',
     ],
   ],
   l3: [
@@ -48,6 +50,7 @@ export const recap07: FkRecap = {
       '<b>Lieferungsverzug:</b> Fälligkeit, Mahnung (nicht bei festem Kalendertermin), Verschulden. Rechte: Lieferung plus Verzugsschaden oder nach Nachfrist Rücktritt und Schadensersatz. Fixgeschäft: ohne Nachfrist.',
       '<b>Mangel:</b> zuerst <b>Nacherfüllung</b> (Reparatur oder Ersatz), dann Rücktritt oder Minderung, bei Verschulden Schadensersatz.',
       '<b>Gewährleistung:</b> Gesetz, Verkäufer, in der Regel 2 Jahre. <b>Garantie:</b> freiwillig, meist Hersteller. Kaufleute: sofort prüfen und rügen (§ 377 HGB).',
+      'Kauf durch Verbraucher: In den ersten 12 Monaten wird vermutet, dass der Mangel schon bei der Übergabe da war.',
     ],
     [
       '<b>Annahmeverzug:</b> auch ohne Verschulden. Einlagern auf Kosten des Käufers, auf Abnahme bestehen, Selbsthilfeverkauf. Die Haftung des Verkäufers sinkt.',
@@ -80,6 +83,7 @@ export const recap07: FkRecap = {
       '<b>Ablauf:</b> erfassen → kategorisieren (Incident oder Service Request) → priorisieren (Auswirkung und Dringlichkeit) → zuweisen → bearbeiten und dokumentieren → lösen, bestätigen, schließen.',
       '<b>1st Level:</b> Annahme, einfache Fälle. <b>2nd Level:</b> Spezialisten. <b>3rd Level:</b> Hersteller, Entwickler.',
       'Vorteile: nachvollziehbar, SLA messbar, Wissensdatenbank. Zugriffsrechte und Löschfristen beachten.',
+      '<b>P1:</b> ganze Firma betroffen und dringend. <b>P4:</b> eine Person, nicht dringend.',
     ],
     [
       'Vorher klären: <b>Termin</b> (Zeitfenster), <b>Erfüllungsort</b> (Zugang, Ansprechpartner), <b>technische Voraussetzungen</b> (Betriebssystem, Hersteller, Schnittstellen), <b>Budget</b>.',
@@ -138,6 +142,7 @@ export const recap07: FkRecap = {
       '<b>Vorkalkulation:</b> geplante Kosten vor dem Angebot. <b>Nachkalkulation:</b> tatsächliche Kosten nach Abschluss.',
       'Selbstkosten = Material + Stunden × Stundensatz + Fahrtkosten. Gewinn = Preis − Selbstkosten.',
       'Der interne Stundensatz enthält Lohn, Nebenkosten und Gemeinkosten.',
+      'Soll, Ist und Abweichung je Position nebeneinanderstellen. Bei der größten Abweichung zuerst nach der Ursache fragen.',
     ],
     [
       '<b>Lessons Learned:</b> Was lief gut, was schlecht und warum, was machen wir anders? Dokumentieren, keine Schuldigen suchen.',

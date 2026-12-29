@@ -23,7 +23,7 @@ const fk07: FkContent = {
       id: 'l1',
       tk: 1,
       title: 'Kaufvertrag, Mietvertrag und Leasing',
-      min: 35,
+      min: 41,
       goal: 'Du kannst erklären, wie ein Vertrag zustande kommt, die Pflichten aus Kauf-, Miet- und Leasingvertrag nennen und für einen Kunden entscheiden, ob Kauf, Miete oder Leasing besser passt.',
       sum: [
         'Ein Vertrag entsteht durch zwei übereinstimmende Willenserklärungen: Antrag (Angebot) und Annahme.',
@@ -46,7 +46,12 @@ const fk07: FkContent = {
 <ul><li>Werbung, Kataloge und Onlineshops sind meist nur eine <b>Aufforderung, ein Angebot abzugeben</b>. Den Antrag macht dann der Kunde mit der Bestellung, der Händler nimmt mit der Auftragsbestätigung an.</li>
 <li>Bestellt der Kunde mit Änderungen (anderer Preis, andere Menge), ist das ein <b>neuer Antrag</b>, der wieder angenommen werden muss.</li>
 <li>Angebote sind verbindlich, außer sie enthalten eine <b>Freizeichnungsklausel</b> wie „freibleibend“ oder „solange der Vorrat reicht“.</li>
-<li>Verträge sind grundsätzlich <b>formfrei</b> (auch mündlich). In der IT schließt man sie trotzdem schriftlich oder in Textform, damit man sie beweisen kann.</li></ul>`,
+<li>Verträge sind grundsätzlich <b>formfrei</b> (auch mündlich). In der IT schließt man sie trotzdem schriftlich oder in Textform, damit man sie beweisen kann.</li></ul>
+<table class="t"><thead><tr><th>Situation</th><th>Vertrag geschlossen?</th></tr></thead><tbody>
+<tr><td>Angebot über 10 PCs, Kunde bestellt genau so</td><td>ja, mit Eingang der Bestellung</td></tr>
+<tr><td>Kunde bestellt ohne vorheriges Angebot</td><td>erst wenn der Händler annimmt, zum Beispiel mit Auftragsbestätigung oder Lieferung</td></tr>
+<tr><td>Angebot „freibleibend“, Kunde bestellt</td><td>erst wenn der Händler die Bestellung annimmt</td></tr>
+<tr><td>Angebot gilt bis 10. Mai, Bestellung kommt am 14. Mai</td><td>nein, die späte Annahme ist ein neuer Antrag</td></tr></tbody></table>`,
           check: {
             type: 'mc',
             q: 'Ein Kunde bestellt auf ein Angebot hin, ändert aber die Menge von 10 auf 12 Geräte. Was liegt rechtlich vor?',
@@ -98,7 +103,11 @@ const fk07: FkContent = {
 <tr><td>Eigentum</td><td>Käufer</td><td>Vermieter</td><td>Leasinggeber</td></tr>
 <tr><td>Bindung</td><td>keine</td><td>kurz, oft kündbar</td><td>feste Laufzeit, kaum kündbar</td></tr>
 <tr><td>Aktuelle Technik</td><td>nur bei Neukauf</td><td>ja</td><td>ja, nach der Laufzeit neue Geräte</td></tr>
-<tr><td>passt für</td><td>lange Nutzung, genug Kapital</td><td>kurzfristiger Bedarf</td><td>planbare Kosten, regelmäßige Erneuerung</td></tr></tbody></table>`,
+<tr><td>passt für</td><td>lange Nutzung, genug Kapital</td><td>kurzfristiger Bedarf</td><td>planbare Kosten, regelmäßige Erneuerung</td></tr></tbody></table>
+<div class="bsp"><b>Welcher Vertrag passt?</b> Eine Agentur braucht 15 Notebooks für 3 Jahre und will danach neue.<br>
+Kauf: 15 × 1.100 € = <b>16.500 €</b> sofort.<br>
+Leasing: 15 × 36 × 34 € = <b>18.360 €</b>, verteilt auf 510 € im Monat.<br>
+Leasing kostet 1.860 € mehr. Dafür bleibt das Geld frei, und nach 3 Jahren gibt es neue Geräte. Hat die Agentur wenig Geld auf dem Konto, ist Leasing gut begründet. Hat sie genug, ist der Kauf günstiger.</div>`,
           check: {
             type: 'num',
             q: 'Ein Notebook kostet im Kauf 1.200 €. Beim Leasing zahlt man 36 Monate je 38 € und am Ende 50 € Restwert für die Kaufoption. Wie viel Euro kostet das Leasing insgesamt mehr als der Kauf?',
@@ -115,7 +124,7 @@ const fk07: FkContent = {
       id: 'l2',
       tk: 1,
       title: 'Lizenzvertrag, Servicevertrag und SLA',
-      min: 40,
+      min: 45,
       goal: 'Du kannst Lizenzarten unterscheiden, die passende Lizenz für einen Kunden auswählen und die Inhalte eines Servicevertrags mit Service Level Agreement erklären und berechnen.',
       sum: [
         'Ein Lizenzvertrag erlaubt die Nutzung von Software. Man kauft das Nutzungsrecht, nicht die Software selbst. Die Bedingungen stehen in der EULA.',
@@ -171,7 +180,15 @@ const fk07: FkContent = {
 <tr><td>Sanktionen</td><td>Folgen bei Nichteinhaltung</td><td>Gutschrift (Pönale) von 5 % der Monatsgebühr</td></tr></tbody></table>
 <div class="formel">Erlaubte Ausfallzeit = Gesamtzeit × (100 % − Verfügbarkeit)</div>
 <div class="bsp"><b>Beispiel:</b> 99,5 % Verfügbarkeit im Monat mit 30 Tagen (720 h): 720 h × 0,5 % = <b>3,6 h</b> erlaubte Ausfallzeit. Die Rechenart findest du auch auf der Seite „Rechnen“.</div>
-<p>Achtung: Bezieht sich die Verfügbarkeit nur auf die Servicezeit (zum Beispiel Mo–Fr 8–17 Uhr), rechnet man mit diesen Stunden, nicht mit 24 × 7.</p>`,
+<p>Achtung: Bezieht sich die Verfügbarkeit nur auf die Servicezeit (zum Beispiel Mo–Fr 8–17 Uhr), rechnet man mit diesen Stunden, nicht mit 24 × 7.</p>
+<div class="bsp"><b>Reaktionszeit richtig rechnen:</b> Servicezeit Mo–Fr 8–17 Uhr, Reaktionszeit 4 Stunden. Die Meldung kommt am Freitag um 15 Uhr.<br>
+Freitag 15 bis 17 Uhr: 2 Stunden. Es fehlen noch 2 Stunden.<br>
+Samstag und Sonntag zählen nicht. Montag 8 bis 10 Uhr: 2 Stunden.<br>
+Spätestens am <b>Montag um 10 Uhr</b> muss eine Reaktion kommen.</div>
+<table class="t"><thead><tr><th>Verfügbarkeit (24 × 7)</th><th>erlaubter Ausfall im Monat (30 Tage)</th><th>im Jahr</th></tr></thead><tbody>
+<tr><td>99 %</td><td>7,2 h</td><td>87,6 h</td></tr>
+<tr><td>99,5 %</td><td>3,6 h</td><td>43,8 h</td></tr>
+<tr><td>99,9 %</td><td>43,2 min</td><td>8,76 h</td></tr></tbody></table>`,
           check: {
             type: 'num',
             q: 'Ein SLA sichert 99,9 % Verfügbarkeit bezogen auf ein Jahr mit 365 Tagen zu (24 × 7). Wie viele Stunden Ausfall sind im Jahr höchstens erlaubt?',
@@ -188,7 +205,7 @@ const fk07: FkContent = {
       id: 'l3',
       tk: 1,
       title: 'Werkvertrag, Dienstvertrag und Vertragsbestandteile',
-      min: 35,
+      min: 40,
       goal: 'Du kannst Werkvertrag und Dienstvertrag unterscheiden, IT-Leistungen richtig zuordnen und die wichtigen Bestandteile eines Vertrags nennen, auch Sanktionen wie die Konventionalstrafe.',
       sum: [
         'Werkvertrag (§ 631 BGB): geschuldet ist ein Erfolg (ein fertiges Werk). Der Kunde nimmt das Werk ab, erst dann ist die Vergütung fällig. Bei Mängeln gibt es Gewährleistung.',
@@ -241,7 +258,12 @@ const fk07: FkContent = {
 <tr><td>Datenschutz, Geheimhaltung</td><td>Vertraulichkeit, Auftragsverarbeitungsvertrag (AVV) bei personenbezogenen Daten</td></tr>
 <tr><td>Nutzungsrechte</td><td>bei Software: wer darf was mit dem Code</td></tr>
 <tr><td>Gerichtsstand, AGB</td><td>wo bei Streit verhandelt wird, welche AGB gelten</td></tr></tbody></table>
-<p>Eine <b>Konventionalstrafe</b> (Vertragsstrafe, §§ 339 ff. BGB) ist ein vorher vereinbarter Betrag. Er ist bei der Pflichtverletzung fällig, <b>ohne dass ein Schaden nachgewiesen werden muss</b>. Sie setzt den Auftragnehmer unter Druck, Termine einzuhalten.</p>`,
+<p>Eine <b>Konventionalstrafe</b> (Vertragsstrafe, §§ 339 ff. BGB) ist ein vorher vereinbarter Betrag. Er ist bei der Pflichtverletzung fällig, <b>ohne dass ein Schaden nachgewiesen werden muss</b>. Sie setzt den Auftragnehmer unter Druck, Termine einzuhalten.</p>
+<p><b>Ungenau oder klar?</b> Eine unklare Leistungsbeschreibung ist der häufigste Grund für Streit.</p>
+<table class="t"><thead><tr><th>Unklar</th><th>Klar</th></tr></thead><tbody>
+<tr><td>„PCs einrichten“</td><td>„12 PCs mit Windows 11 Pro installieren, in die Domäne aufnehmen, Office und Drucker einrichten“</td></tr>
+<tr><td>„so bald wie möglich“</td><td>„Fertigstellung bis 30. April, 16 Uhr“</td></tr>
+<tr><td>„nach Aufwand“</td><td>„85 € netto pro Stunde, höchstens 40 Stunden, Mehraufwand nur nach schriftlicher Freigabe“</td></tr></tbody></table>`,
           check: {
             type: 'num',
             q: 'Ein Vertrag über 40.000 € vereinbart eine Konventionalstrafe von 0,25 % des Auftragswerts pro Werktag Verzug, höchstens 5 %. Die Firma liefert 6 Werktage zu spät. Wie hoch ist die Strafe in Euro?',
@@ -258,7 +280,7 @@ const fk07: FkContent = {
       id: 'l4',
       tk: 1,
       title: 'Vertragsstörungen',
-      min: 35,
+      min: 42,
       goal: 'Du kannst die Vertragsstörungen Lieferungsverzug, mangelhafte Lieferung, Annahmeverzug und Zahlungsverzug erkennen, ihre Voraussetzungen nennen und die Rechte der anderen Seite erklären.',
       sum: [
         'Vertragsstörungen beim Verkäufer: Lieferungsverzug (zu spät) und mangelhafte Lieferung (Schlechtleistung, Falschlieferung, Minderlieferung).',
@@ -311,7 +333,13 @@ const fk07: FkContent = {
 <tr><td>wer</td><td>Verkäufer</td><td>meist Hersteller</td></tr>
 <tr><td>Dauer</td><td>in der Regel <b>2 Jahre</b> ab Übergabe (bei Gebrauchtwaren zwischen Unternehmen oft ausgeschlossen oder verkürzt)</td><td>wie versprochen, zum Beispiel 3 Jahre Vor-Ort-Service</td></tr>
 <tr><td>Mangel</td><td>muss schon bei Übergabe vorhanden gewesen sein</td><td>gilt für die zugesagten Fälle</td></tr></tbody></table>
-<div class="merke"><b>Zwischen Kaufleuten (§ 377 HGB):</b> Ware <b>unverzüglich prüfen</b> und offene Mängel sofort <b>rügen</b>, versteckte sofort nach Entdeckung. Sonst gehen die Rechte verloren.</div>`,
+<div class="merke"><b>Zwischen Kaufleuten (§ 377 HGB):</b> Ware <b>unverzüglich prüfen</b> und offene Mängel sofort <b>rügen</b>, versteckte sofort nach Entdeckung. Sonst gehen die Rechte verloren.</div>
+<div class="bsp"><b>Fall Lieferungsverzug:</b> Vereinbart sind 5 Server „bis 15. März“. Am 20. März ist nichts da.<br>
+1. <b>Fällig?</b> Ja, der 15. März ist vorbei.<br>
+2. <b>Mahnung nötig?</b> Nein, der Termin steht fest im Kalender.<br>
+3. <b>Verschulden?</b> Der Händler hat zu spät bestellt, also ja.<br>
+<b>Ergebnis:</b> Lieferungsverzug. Der Käufer setzt eine Nachfrist von 7 Tagen. Kommt nichts, tritt er zurück und kauft woanders. Kostet der Ersatz 600 € mehr, verlangt er diese 600 € als Schadensersatz.</div>
+<div class="tipp"><b>Kauft ein Verbraucher</b> bei einem Unternehmen, wird in den ersten <b>12 Monaten</b> vermutet, dass der Mangel schon bei der Übergabe da war (§ 477 BGB). Der Händler muss dann das Gegenteil beweisen.</div>`,
           check: {
             type: 'mc',
             q: 'Ein gekaufter Server hat einen Defekt am RAID-Controller. Welches Recht muss der Käufer zuerst geltend machen?',
@@ -350,7 +378,7 @@ const fk07: FkContent = {
       id: 'l5',
       tk: 2,
       title: 'Unternehmensziele aus dem Leitbild',
-      min: 30,
+      min: 34,
       goal: 'Du kannst aus einem Leitbild ökonomische, ökologische und soziale Ziele ableiten, Zielbeziehungen erkennen und die Kennzahlen Produktivität, Wirtschaftlichkeit und Rentabilität berechnen.',
       sum: [
         'Das Leitbild beschreibt, wofür ein Unternehmen steht (Vision, Mission, Werte). Daraus werden konkrete Ziele abgeleitet.',
@@ -373,7 +401,11 @@ const fk07: FkContent = {
 <tr><td><b>ökologisch</b></td><td>Ressourcen schonen, Energie sparen, CO₂ senken, Elektroschrott vermeiden, Nachhaltigkeit</td><td>energieeffiziente Geräte (Energielabel, Siegel wie Blauer Engel), Geräte länger nutzen und reparieren, Altgeräte fachgerecht entsorgen, Fahrten durch Fernwartung sparen</td></tr>
 <tr><td><b>sozial</b></td><td>gute Arbeitsbedingungen, sichere Arbeitsplätze, faire Bezahlung, Weiterbildung, Gesundheitsschutz, Vielfalt</td><td>ergonomische Arbeitsplätze einrichten, Schulungen, faire Arbeitszeiten auch in Projekten</td></tr></tbody></table>
 <div class="bsp"><b>Beispiel Leitbild:</b> „Wir sind der verlässliche IT-Partner für den Mittelstand in der Region. Wir arbeiten nachhaltig und fördern unsere Mitarbeitenden.“<br>
-Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch des Rechenzentrums bis 2028 um 20 % senken (ökologisch), jede Fachkraft 5 Weiterbildungstage pro Jahr (sozial).</div>`,
+Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch des Rechenzentrums bis 2028 um 20 % senken (ökologisch), jede Fachkraft 5 Weiterbildungstage pro Jahr (sozial).</div>
+<div class="bsp"><b>So gehst du in der Prüfung vor:</b> Im Leitbild steht: „Wir reparieren statt wegzuwerfen, bilden junge Menschen aus und wachsen aus eigener Kraft.“<br>
+„reparieren statt wegzuwerfen“ → <b>ökologisch</b>. Ziel: Die Hälfte der Altgeräte wird repariert und weitergenutzt.<br>
+„bilden junge Menschen aus“ → <b>sozial</b>. Ziel: jedes Jahr 3 Ausbildungsplätze.<br>
+„wachsen aus eigener Kraft“ → <b>ökonomisch</b>. Ziel: 5 % mehr Umsatz pro Jahr ohne neue Kredite.</div>`,
           check: {
             type: 'match',
             q: 'Ordne das Ziel der Dimension zu.',
@@ -427,7 +459,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
       id: 'l6',
       tk: 3,
       title: 'Umsetzungsvarianten: vor Ort, Remote, Ticketsystem, Kundenvorgaben',
-      min: 35,
+      min: 40,
       goal: 'Du kannst entscheiden, ob eine Leistung vor Ort oder per Fernwartung erbracht wird, den Ablauf in einem Ticketsystem erklären und Kundenvorgaben zu Termin, Erfüllungsort, Technik und Budget berücksichtigen.',
       sum: [
         'Vor Ort: nötig bei Hardware, Verkabelung, Einweisung am Gerät. Persönlicher Kontakt, aber Fahrtzeit und Kosten.',
@@ -480,7 +512,14 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <tr><td>1st Level</td><td>Service Desk (Single Point of Contact)</td><td>annehmen, einfache Probleme sofort lösen (Passwort, bekannte Fehler)</td></tr>
 <tr><td>2nd Level</td><td>Fachspezialisten</td><td>schwierige Fälle, Vor-Ort-Einsätze</td></tr>
 <tr><td>3rd Level</td><td>Hersteller, Entwickler</td><td>Fehler im Produkt, Programmänderung</td></tr></tbody></table>
-<p>Vorteile: Nachvollziehbarkeit, Messung der SLA-Zeiten, Wissensdatenbank aus gelösten Tickets, faire Verteilung der Arbeit, Grundlage für Berichte. Tickets mit Kundendaten sind personenbezogen: Zugriffsrechte und Löschfristen beachten.</p>`,
+<p>Vorteile: Nachvollziehbarkeit, Messung der SLA-Zeiten, Wissensdatenbank aus gelösten Tickets, faire Verteilung der Arbeit, Grundlage für Berichte. Tickets mit Kundendaten sind personenbezogen: Zugriffsrechte und Löschfristen beachten.</p>
+<p><b>Prioritätsmatrix:</b> So wird aus Auswirkung und Dringlichkeit eine Priorität.</p>
+<table class="t"><thead><tr><th>Auswirkung ↓ / Dringlichkeit →</th><th>hoch</th><th>mittel</th><th>niedrig</th></tr></thead><tbody>
+<tr><td><b>ganze Firma</b></td><td>P1</td><td>P2</td><td>P3</td></tr>
+<tr><td><b>eine Abteilung</b></td><td>P2</td><td>P3</td><td>P4</td></tr>
+<tr><td><b>eine Person</b></td><td>P3</td><td>P4</td><td>P4</td></tr></tbody></table>
+<p>(Beispiel, jede Firma legt ihre Matrix selbst fest.)</p>
+<div class="bsp"><b>Beispiele:</b> Internet in der ganzen Firma weg, niemand kann arbeiten: <b>P1</b>. Drucker im Vertrieb defekt, ein anderer ist nutzbar: Abteilung und mittel, also <b>P3</b>. Eine Person wünscht eine zweite Maus: <b>P4</b>.</div>`,
           check: {
             type: 'order',
             q: 'Bringe die Bearbeitung eines Tickets in die richtige Reihenfolge.',
@@ -526,7 +565,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
       id: 'l7',
       tk: 4,
       title: 'Aufbauorganisation und Vollmachten',
-      min: 30,
+      min: 36,
       goal: 'Du kannst Einlinien-, Mehrlinien-, Stablinien- und Matrixorganisation unterscheiden, ihre Vor- und Nachteile nennen und erklären, was du mit welcher Vollmacht entscheiden darfst.',
       sum: [
         'Die Aufbauorganisation legt fest, wer wem unterstellt ist und wer was entscheiden darf. Darstellung im Organigramm.',
@@ -549,7 +588,12 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <tr><td><b>Einliniensystem</b></td><td>jede Stelle hat <b>genau einen</b> Vorgesetzten (Einheit der Leitung)</td><td>klare Zuständigkeit, eindeutige Weisungen, einfache Kontrolle</td><td>lange Dienstwege, Überlastung der oberen Ebenen, langsam, wenig Spezialwissen</td></tr>
 <tr><td><b>Mehrliniensystem</b></td><td>eine Stelle hat <b>mehrere</b> fachlich zuständige Vorgesetzte</td><td>kurze Wege, Spezialisten entscheiden, schnelle Entscheidungen</td><td>widersprüchliche Weisungen, unklare Verantwortung, Konflikte</td></tr>
 <tr><td><b>Stabliniensystem</b></td><td>Einliniensystem plus <b>Stabsstellen</b>, die beraten, aber <b>keine Weisungsbefugnis</b> haben</td><td>Fachwissen für die Leitung, Einheit der Leitung bleibt</td><td>Stab hat Wissen, aber keine Macht, Konflikte zwischen Stab und Linie</td></tr>
-<tr><td><b>Matrixorganisation</b></td><td>zwei Dimensionen kreuzen sich, zum Beispiel <b>Funktion</b> (Abteilung) und <b>Projekt</b> oder Produkt</td><td>flexibel, gute Nutzung der Spezialisten, Projekte und Fachwissen zusammen</td><td>Kompetenzkonflikte zwischen den zwei Vorgesetzten, viel Abstimmung</td></tr></tbody></table>`,
+<tr><td><b>Matrixorganisation</b></td><td>zwei Dimensionen kreuzen sich, zum Beispiel <b>Funktion</b> (Abteilung) und <b>Projekt</b> oder Produkt</td><td>flexibel, gute Nutzung der Spezialisten, Projekte und Fachwissen zusammen</td><td>Kompetenzkonflikte zwischen den zwei Vorgesetzten, viel Abstimmung</td></tr></tbody></table>
+<p><b>So sieht eine Matrix aus:</b> Jede Person gehört zu einer Abteilung (Spalte) und zu einem Projekt (Zeile).</p>
+<table class="t"><thead><tr><th></th><th>Abteilung Netzwerk</th><th>Abteilung Entwicklung</th></tr></thead><tbody>
+<tr><td><b>Projekt Onlineshop</b></td><td>Frau Arslan</td><td>Herr Krüger</td></tr>
+<tr><td><b>Projekt Standort Kiel</b></td><td>Herr Novak</td><td>Frau Lindner</td></tr></tbody></table>
+<p>Frau Arslan hat also zwei Vorgesetzte: die Leitung Netzwerk und die Projektleitung Onlineshop.</p>`,
           check: {
             type: 'match',
             q: 'Ordne die Beschreibung der Organisationsform zu.',
@@ -578,7 +622,11 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <tr><td><b>Artvollmacht</b></td><td>eine bestimmte <b>Art</b> von Geschäften, immer wieder (zum Beispiel Einkäufer bis 5.000 €, Kassierer)</td><td>i. V.</td></tr>
 <tr><td><b>Einzelvollmacht</b></td><td>ein <b>einzelnes</b> Geschäft (zum Beispiel diesen einen Vertrag unterschreiben)</td><td>i. V.</td></tr>
 <tr><td>ohne Vollmacht, im Auftrag</td><td>übermittelt nur, entscheidet nichts</td><td><b>i. A.</b> (im Auftrag)</td></tr></tbody></table>
-<p>Handlungsvollmacht kann jeder Kaufmann oder Prokurist erteilen, auch mündlich. Sie wird nicht ins Handelsregister eingetragen.</p>`,
+<p>Handlungsvollmacht kann jeder Kaufmann oder Prokurist erteilen, auch mündlich. Sie wird nicht ins Handelsregister eingetragen.</p>
+<div class="bsp"><b>Wer darf unterschreiben?</b><br>
+Kaufvertrag für neue Server über 80.000 €: die Prokuristin mit <b>ppa.</b><br>
+Übliche Bestellung von 20 Monitoren: der Abteilungsleiter mit allgemeiner Handlungsvollmacht, <b>i. V.</b><br>
+Brief mit einem Liefertermin, den die Chefin entschieden hat: die Auszubildende, <b>i. A.</b></div>`,
           check: {
             type: 'mc',
             q: 'Was darf eine Prokuristin ohne besondere Befugnis NICHT?',
@@ -600,7 +648,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
       id: 'l8',
       tk: 5,
       title: 'Veränderungsprozesse begleiten und unterstützen',
-      min: 40,
+      min: 44,
       goal: 'Du kannst eine Veränderung (zum Beispiel ein neues System) motivierend einführen, die Schritte darstellen, Mitarbeitende einbeziehen und qualifizieren, typische Rollen erkennen und Ursachen von Widerstand behandeln.',
       sum: [
         'Veränderung erzeugt Unsicherheit. Deshalb motivierend einführen: Chancen und Nutzen betonen, ehrlich informieren, früh beteiligen.',
@@ -667,7 +715,13 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <tr><td><b>Wissenslücken</b></td><td>versteht nicht, warum und wie es geändert wird</td><td>verständlich informieren, schulen, Fragen zulassen</td></tr>
 <tr><td><b>persönliche Historie</b></td><td>hat schon misslungene Umstellungen erlebt („Das hat beim letzten Mal auch nicht geklappt.“)</td><td>Unterschiede zum letzten Mal zeigen, Pilotphase, Erfolge sichtbar machen</td></tr>
 <tr><td>Angst um Arbeitsplatz oder Status</td><td>„Automatisierung ersetzt mich.“</td><td>ehrlich über Folgen sprechen, neue Aufgaben aufzeigen</td></tr>
-<tr><td>Gewohnheit, Mehrarbeit</td><td>„Das haben wir immer so gemacht.“</td><td>Nutzen zeigen, Übergangszeit und Unterstützung</td></tr></tbody></table>`,
+<tr><td>Gewohnheit, Mehrarbeit</td><td>„Das haben wir immer so gemacht.“</td><td>Nutzen zeigen, Übergangszeit und Unterstützung</td></tr></tbody></table>
+<div class="bsp"><b>So kann ein Gespräch laufen:</b><br>
+Kollege: „Das neue Programm brauche ich nicht. Meine Liste funktioniert.“<br>
+Du: „Ihre Liste ist wirklich gut gepflegt. Was stört Sie am neuen Programm am meisten?“<br>
+Kollege: „Beim letzten Mal waren danach alle Daten weg.“<br>
+Du: „Das verstehe ich. Diesmal testen wir zuerst mit einer Kopie, und Ihre Liste bleibt vier Wochen parallel. Mögen Sie beim Test prüfen, ob alles stimmt?“<br>
+<b>Was hier gut ist:</b> Wertschätzung, offene Frage, Ursache gefunden (persönliche Historie), konkrete Lösung, Beteiligung.</div>`,
           check: {
             type: 'match',
             q: 'Ordne das Verhalten der Rolle zu.',
@@ -688,7 +742,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
       id: 'l9',
       tk: 6,
       title: 'Leistungsübergabe, Einweisung, Abnahmeprotokoll und Mängelarten',
-      min: 35,
+      min: 40,
       goal: 'Du kannst eine Einweisung planen, eine Leistung mit Abnahmeprotokoll übergeben und Mängel nach Art und Erkennbarkeit einordnen.',
       sum: [
         'Einweisung planen: Zielgruppe, Ziele, Inhalte, Ort und Zeit, Methode und Medien, Unterlagen, Erfolgskontrolle.',
@@ -746,7 +800,16 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
 <li>Vorbehalte (zum Beispiel wegen einer Vertragsstrafe)</li>
 <li>übergebene Unterlagen</li>
 <li><b>Ergebnis:</b> abgenommen, abgenommen mit Mängeln, nicht abgenommen</li>
-<li><b>Unterschriften</b> beider Seiten</li></ul>`,
+<li><b>Unterschriften</b> beider Seiten</li></ul>
+<div class="bsp"><b>Beispiel für ein kurzes Abnahmeprotokoll:</b><br>
+<b>Auftrag:</b> 2027-018, Einrichtung von 12 Arbeitsplätzen<br>
+<b>Ort, Zeit:</b> Büro Hafenstraße, 28. April, 14:00 Uhr<br>
+<b>Anwesend:</b> Frau Berger (Kundin), Herr Demir (IT-Firma)<br>
+<b>Geprüft:</b> Anmeldung an allen 12 PCs: in Ordnung. Drucken: in Ordnung. Netzlaufwerk: in Ordnung.<br>
+<b>Mängel:</b> 1. Eine Maus fehlt (Minderlieferung), Nachlieferung bis 2. Mai. 2. Monitor an Platz 7 flackert (Schlechtleistung), Austausch bis 4. Mai.<br>
+<b>Übergeben:</b> Netzplan, Seriennummernliste, Kurzanleitung<br>
+<b>Ergebnis:</b> abgenommen mit Mängeln<br>
+<b>Unterschriften:</b> beide Seiten</div>`,
           check: {
             type: 'multi',
             q: 'Welche rechtlichen Folgen hat die Abnahme bei einem Werkvertrag? (mehrere Antworten)',
@@ -792,7 +855,7 @@ Abgeleitete Ziele: Kundenzufriedenheit über 90 % (ökonomisch), Stromverbrauch 
       id: 'l10',
       tk: 7,
       title: 'Soll-Ist-Vergleich, Nachkalkulation, Lessons Learned und Folgeaufträge',
-      min: 40,
+      min: 45,
       goal: 'Du kannst eine erbrachte Leistung mit Soll-Ist-Vergleich und Abweichungsanalyse bewerten, eine Nachkalkulation rechnen, Lessons Learned dokumentieren und daraus Nachfolgeaufträge gewinnen.',
       sum: [
         'Soll-Ist-Vergleich: geplante Werte (Kosten, Zeit, Leistung) mit den tatsächlichen vergleichen. Abweichung = Ist − Soll, in Prozent = Abweichung ÷ Soll × 100.',
@@ -843,7 +906,16 @@ Gewinn Ist = 6.000 € − 5.000 € = <b>1.000 €</b> (geplant waren vielleich
 <ul><li>ob der Auftrag <b>Gewinn oder Verlust</b> gebracht hat,</li>
 <li>wo die Kalkulation daneben lag,</li>
 <li>wie man künftige Angebote besser kalkuliert.</li></ul>
-<p>Bei Aufträgen nach Aufwand (Dienstvertrag) ist die Erfassung der Ist-Stunden zugleich die Grundlage für die <b>Rechnung</b>.</p>`,
+<p>Bei Aufträgen nach Aufwand (Dienstvertrag) ist die Erfassung der Ist-Stunden zugleich die Grundlage für die <b>Rechnung</b>.</p>
+<p><b>Vor- und Nachkalkulation nebeneinander:</b></p>
+<table class="t"><thead><tr><th>Position</th><th>Soll</th><th>Ist</th><th>Abweichung</th></tr></thead><tbody>
+<tr><td>Material</td><td>2.800 €</td><td>2.900 €</td><td>+100 €</td></tr>
+<tr><td>Arbeit (65 €/h)</td><td>26 h = 1.690 €</td><td>30 h = 1.950 €</td><td>+260 €</td></tr>
+<tr><td>Fahrt</td><td>110 €</td><td>150 €</td><td>+40 €</td></tr>
+<tr><td><b>Selbstkosten</b></td><td><b>4.600 €</b></td><td><b>5.000 €</b></td><td><b>+400 €</b></td></tr>
+<tr><td>Preis netto</td><td>6.000 €</td><td>6.000 €</td><td>0 €</td></tr>
+<tr><td><b>Gewinn</b></td><td><b>1.400 €</b></td><td><b>1.000 €</b></td><td><b>−400 €</b></td></tr></tbody></table>
+<p><b>Auswertung:</b> Der größte Teil der Abweichung kommt von den 4 Mehrstunden. Hier fragt man zuerst nach der Ursache.</p>`,
           check: {
             type: 'num',
             q: 'Ein Auftrag wurde zum Festpreis von 4.800 € netto verkauft. Tatsächliche Kosten: Material 1.900 €, 28 Stunden zu je 70 €, Fahrtkosten 120 €. Wie hoch ist der tatsächliche Gewinn in Euro?',
@@ -1833,6 +1905,134 @@ Gewinn Ist = 6.000 € − 5.000 € = <b>1.000 €</b> (geplant waren vielleich
       answer: 0,
       explain: 'Vorher planen, nachher prüfen. Der Vergleich zeigt, ob die Kalkulation gestimmt hat.',
     },
+    {
+      id: 'qx1',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Angebot gilt bis 10. Mai. Der Kunde bestellt am 14. Mai. Was gilt?',
+      options: [
+        'Der Vertrag ist geschlossen',
+        'Die Bestellung ist ein neuer Antrag, den der Händler annehmen kann',
+        'Der Händler muss zum alten Preis liefern',
+        'Der Kunde muss eine Strafe zahlen',
+      ],
+      answer: 1,
+      explain:
+        'Eine verspätete Annahme gilt als neuer Antrag (§ 150 BGB). Der Händler kann ihn annehmen oder ablehnen.',
+    },
+    {
+      id: 'qx2',
+      tk: 1,
+      lv: 3,
+      type: 'mc',
+      q: 'Servicezeit Mo–Fr 8–17 Uhr, Reaktionszeit 4 Stunden. Eine Störung wird am Donnerstag um 16 Uhr gemeldet. Bis wann muss spätestens reagiert werden?',
+      options: ['Donnerstag 20 Uhr', 'Freitag 8 Uhr', 'Freitag 11 Uhr', 'Freitag 12 Uhr'],
+      answer: 2,
+      explain: 'Donnerstag 16 bis 17 Uhr ist 1 Stunde. Die restlichen 3 Stunden laufen am Freitag von 8 bis 11 Uhr.',
+    },
+    {
+      id: 'qx3',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Welche Leistungsbeschreibung vermeidet Streit bei der Abnahme am besten?',
+      options: [
+        '„Wir richten die IT ordentlich ein.“',
+        '„8 Notebooks mit Windows 11 Pro installieren, VPN einrichten, Test je Gerät, fertig bis 30. April“',
+        '„Alles Nötige wird so bald wie möglich erledigt.“',
+        '„Leistung wie besprochen“',
+      ],
+      answer: 1,
+      explain: 'Menge, Umfang und Termin sind genau genannt und prüfbar.',
+    },
+    {
+      id: 'qx4',
+      tk: 1,
+      lv: 3,
+      type: 'num',
+      q: 'Ein Lieferant liefert trotz Nachfrist nicht. Du kaufst die 8 Monitore woanders für je 215 € statt 190 €. Wie viel Euro Schadensersatz für die Mehrkosten kannst du verlangen, wenn der Lieferant schuld ist?',
+      answer: 200,
+      tol: 0,
+      unit: '€',
+      explain: '215 − 190 = 25 € pro Monitor. 8 × 25 € = 200 €.',
+    },
+    {
+      id: 'qx5',
+      tk: 2,
+      lv: 2,
+      type: 'match',
+      q: 'Ordne die Sätze aus einem Leitbild der Zieldimension zu.',
+      pairs: [
+        ['„Unsere Rechenzentren laufen mit Ökostrom.“', 'ökologisch'],
+        ['„Familie und Beruf passen bei uns zusammen.“', 'sozial'],
+        ['„Wir wollen Marktführer in der Region werden.“', 'ökonomisch'],
+      ],
+      explain: 'Umwelt = ökologisch, Menschen = sozial, Geld und Markt = ökonomisch.',
+    },
+    {
+      id: 'qx6',
+      tk: 3,
+      lv: 2,
+      type: 'mc',
+      q: 'Beispielmatrix der Lektion: Eine ganze Abteilung kann dringend benötigte Aufträge nicht buchen (Dringlichkeit hoch). Welche Priorität ergibt sich?',
+      options: ['P1', 'P2', 'P3', 'P4'],
+      answer: 1,
+      explain: 'Zeile „eine Abteilung“, Spalte „hoch“: P2.',
+    },
+    {
+      id: 'qx7',
+      tk: 4,
+      lv: 2,
+      type: 'mc',
+      q: 'Eine Auszubildende verschickt einen Brief mit einem Termin, den ihre Chefin entschieden hat. Wie unterschreibt sie?',
+      options: ['ppa.', 'i. V.', 'i. A.', 'ohne Zusatz als Geschäftsführerin'],
+      answer: 2,
+      explain:
+        'i. A. heißt „im Auftrag“: Sie übermittelt nur eine Entscheidung. i. V. und ppa. brauchen eine Vollmacht.',
+    },
+    {
+      id: 'qx8',
+      tk: 5,
+      lv: 3,
+      type: 'mc',
+      q: 'Eine Kollegin sagt: „Beim letzten Systemwechsel waren alle Daten weg.“ Welche Reaktion passt am besten zur Ursache?',
+      options: [
+        '„Das ist lange her, vergessen Sie es.“',
+        '„Das verstehe ich. Diesmal testen wir mit einer Kopie und sichern vorher alles. Wollen Sie mitprüfen?“',
+        '„Wer nicht mitmacht, bekommt eine Abmahnung.“',
+        '„Dafür ist die IT nicht zuständig.“',
+      ],
+      answer: 1,
+      explain:
+        'Die Ursache ist die persönliche Historie. Sicherheit entsteht durch Verständnis, einen Test mit Kopien und einen sichtbaren Unterschied zum letzten Mal.',
+    },
+    {
+      id: 'qx9',
+      tk: 6,
+      lv: 2,
+      type: 'mc',
+      q: 'Bei der Abnahme fehlt eine von 12 Mäusen, sonst funktioniert alles. Was steht im Protokoll?',
+      options: [
+        'Nicht abgenommen',
+        'Abgenommen mit Mangel: 1 Maus fehlt (Minderlieferung), Nachlieferung mit Frist',
+        'Abgenommen ohne Mängel',
+        'Gar nichts, das klärt man mündlich',
+      ],
+      answer: 1,
+      explain: 'Der Mangel ist unwesentlich. Man nimmt ab und hält Mangel, Art und Frist fest.',
+    },
+    {
+      id: 'qx10',
+      tk: 7,
+      lv: 3,
+      type: 'num',
+      q: 'Soll: Material 3.000 €, 20 h zu 60 €. Ist: Material 2.850 €, 26 h zu 60 €. Um wie viel Euro liegen die Ist-Kosten über den Soll-Kosten?',
+      answer: 210,
+      tol: 0,
+      unit: '€',
+      explain: 'Soll: 3.000 + 1.200 = 4.200 €. Ist: 2.850 + 1.560 = 4.410 €. Abweichung: 210 €.',
+    },
   ],
   cards: [
     {
@@ -2123,18 +2323,42 @@ Gewinn Ist = 6.000 € − 5.000 € = <b>1.000 €</b> (geplant waren vielleich
       f: 'Nachfolgeaufträge generieren?',
       b: 'Wartungsvertrag, Erweiterung, Schulung, Erneuerung. Bedarf bei Übergabe ansprechen, im Abschlussbericht empfehlen, Kontakt halten.',
     },
+    {
+      id: 'cx1',
+      tk: 1,
+      f: 'Verspätete Annahme eines Angebots?',
+      b: 'Sie gilt als neuer Antrag. Der Vertrag entsteht erst, wenn der Anbieter zustimmt.',
+    },
+    {
+      id: 'cx2',
+      tk: 1,
+      f: 'Reaktionszeit und Servicezeit?',
+      b: 'Die Uhr läuft nur während der Servicezeit. Freitag 15 Uhr plus 4 h bei Mo–Fr 8–17 Uhr ergibt Montag 10 Uhr.',
+    },
+    {
+      id: 'cx3',
+      tk: 1,
+      f: 'Beweislast beim Kauf durch Verbraucher?',
+      b: 'In den ersten 12 Monaten wird vermutet, dass der Mangel schon bei der Übergabe da war (§ 477 BGB).',
+    },
+    {
+      id: 'cx4',
+      tk: 3,
+      f: 'Wie entsteht die Priorität eines Tickets?',
+      b: 'Aus Auswirkung (wie viele betroffen?) und Dringlichkeit (wie schnell nötig?). Ganze Firma und dringend = P1.',
+    },
   ],
   map: {
-    l1: ['c1', 'c2', 'c3', 'c4', 'c5', 'q1', 'q2', 'q3', 'q4', 'q5'],
-    l2: ['c6', 'c7', 'c8', 'c9', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11'],
-    l3: ['c10', 'c11', 'c12', 'c13', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17'],
-    l4: ['c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'q18', 'q19', 'q20', 'q21', 'q22', 'q23'],
-    l5: ['c20', 'c21', 'c22', 'c23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30'],
-    l6: ['c24', 'c25', 'c26', 'c27', 'c28', 'q31', 'q32', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38'],
-    l7: ['c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'q39', 'q40', 'q41', 'q42', 'q43', 'q44', 'q45'],
-    l8: ['c35', 'c36', 'c37', 'c38', 'c39', 'q46', 'q47', 'q48', 'q49', 'q50', 'q51', 'q52'],
-    l9: ['c40', 'c41', 'c42', 'c43', 'c44', 'q53', 'q54', 'q55', 'q56', 'q57', 'q58'],
-    l10: ['c45', 'c46', 'c47', 'c48', 'q59', 'q60', 'q61', 'q62', 'q63', 'q64', 'q65', 'q66', 'q67'],
+    l1: ['c1', 'c2', 'c3', 'c4', 'c5', 'q1', 'q2', 'q3', 'q4', 'q5', 'qx1', 'cx1'],
+    l2: ['c6', 'c7', 'c8', 'c9', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'qx2', 'cx2'],
+    l3: ['c10', 'c11', 'c12', 'c13', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'qx3'],
+    l4: ['c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'q18', 'q19', 'q20', 'q21', 'q22', 'q23', 'qx4', 'cx3'],
+    l5: ['c20', 'c21', 'c22', 'c23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'qx5'],
+    l6: ['c24', 'c25', 'c26', 'c27', 'c28', 'q31', 'q32', 'q33', 'q34', 'q35', 'q36', 'q37', 'q38', 'qx6', 'cx4'],
+    l7: ['c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'q39', 'q40', 'q41', 'q42', 'q43', 'q44', 'q45', 'qx7'],
+    l8: ['c35', 'c36', 'c37', 'c38', 'c39', 'q46', 'q47', 'q48', 'q49', 'q50', 'q51', 'q52', 'qx8'],
+    l9: ['c40', 'c41', 'c42', 'c43', 'c44', 'q53', 'q54', 'q55', 'q56', 'q57', 'q58', 'qx9'],
+    l10: ['c45', 'c46', 'c47', 'c48', 'q59', 'q60', 'q61', 'q62', 'q63', 'q64', 'q65', 'q66', 'q67', 'qx10'],
   },
 };
 

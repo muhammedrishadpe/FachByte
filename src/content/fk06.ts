@@ -19,7 +19,7 @@ const fk06: FkContent = {
       id: 'l1',
       tk: 1,
       title: 'Schutzziele und Bedrohungen',
-      min: 30,
+      min: 36,
       goal: 'Du kannst die Schutzziele Vertraulichkeit, Integrität und Verfügbarkeit erklären, Beispiele zuordnen und typische Bedrohungen wie Schadsoftware, Phishing und Social Engineering unterscheiden.',
       sum: [
         'Die drei Grundwerte (Schutzziele) der Informationssicherheit: Vertraulichkeit, Integrität, Verfügbarkeit (englisch CIA: Confidentiality, Integrity, Availability).',
@@ -43,7 +43,8 @@ const fk06: FkContent = {
 <p>Dazu kommen oft:</p>
 <ul><li><b>Authentizität:</b> Die Information oder Person ist echt, der Absender ist der, der er vorgibt zu sein.</li>
 <li><b>Verbindlichkeit</b> (Nichtabstreitbarkeit): Jemand kann später nicht abstreiten, eine Nachricht gesendet oder etwas getan zu haben.</li></ul>
-<div class="tipp"><b>Eselsbrücke:</b> <b>V</b>ertraulichkeit, <b>I</b>ntegrität, <b>V</b>erfügbarkeit: „VIV“, englisch „CIA“.</div>`,
+<div class="tipp"><b>Eselsbrücke:</b> <b>V</b>ertraulichkeit, <b>I</b>ntegrität, <b>V</b>erfügbarkeit: „VIV“, englisch „CIA“.</div>
+<div class="bsp"><b>Ein Vorfall kann mehrere Ziele verletzen:</b> Ein unverschlüsseltes Notebook wird gestohlen. Der Dieb kann die Daten lesen: <b>Vertraulichkeit</b>. Die Mitarbeiterin kann nicht arbeiten, und nicht gesicherte Dateien fehlen: <b>Verfügbarkeit</b>. Die Integrität ist nur betroffen, wenn jemand Daten verändert. Begründe in der Prüfung jedes Ziel einzeln.</div>`,
           check: {
             type: 'match',
             q: 'Welches Schutzziel ist verletzt?',
@@ -84,7 +85,14 @@ const fk06: FkContent = {
 <tr><td><b>Social Engineering</b></td><td>Manipulation von Menschen, zum Beispiel falscher „IT-Support“ am Telefon, der nach dem Passwort fragt</td></tr>
 <tr><td><b>DoS / DDoS</b></td><td>Überlastung eines Dienstes durch sehr viele Anfragen, von einem bzw. vielen Rechnern</td></tr>
 <tr><td><b>höhere Gewalt, technisches Versagen, Fehlbedienung</b></td><td>Feuer, Wasser, Blitz, defekte Festplatte, versehentlich gelöschte Dateien</td></tr></tbody></table>
-<div class="merke"><b>Merke:</b> Der Mensch ist oft das schwächste Glied. Deshalb gehören Schulungen (Sicherheitsbewusstsein) zu jedem Sicherheitskonzept.</div>`,
+<div class="merke"><b>Merke:</b> Der Mensch ist oft das schwächste Glied. Deshalb gehören Schulungen (Sicherheitsbewusstsein) zu jedem Sicherheitskonzept.</div>
+<p><b>Phishing erkennen, worauf du achtest:</b></p>
+<ul><li>Die Absenderadresse sieht fast richtig aus, zum Beispiel <code>support@flrma.example</code> statt <code>support@firma.example</code>.</li>
+<li>Es wird Druck gemacht: „Ihr Konto wird in 2 Stunden gesperrt.“</li>
+<li>Du sollst Passwort, PIN oder Zahlungsdaten eingeben.</li>
+<li>Der Link führt woanders hin als der Text sagt. Mit der Maus darüberfahren, ohne zu klicken, dann siehst du das echte Ziel.</li>
+<li>Ein unerwarteter Anhang, zum Beispiel eine angebliche Rechnung als ZIP-Datei.</li></ul>
+<p><b>Richtig reagieren:</b> nicht klicken, nicht antworten, der IT melden. Im Zweifel den Absender über eine Telefonnummer anrufen, die du schon kennst.</p>`,
           check: {
             type: 'mc',
             q: 'Ein Anrufer gibt sich als IT-Support aus und bittet eine Mitarbeiterin, ihm ihr Passwort zu nennen. Wie heißt diese Angriffsart?',
@@ -100,7 +108,7 @@ const fk06: FkContent = {
       id: 'l2',
       tk: 1,
       title: 'Maßnahmen, TOM, Beauftragte und Sicherheitsrichtlinien',
-      min: 40,
+      min: 46,
       goal: 'Du kannst technische, organisatorische, personelle und infrastrukturelle Maßnahmen unterscheiden, IT-Sicherheitsbeauftragten und Datenschutzbeauftragten abgrenzen, eine Passwort-Policy erklären und den Aufbau des BSI IT-Grundschutz-Kompendiums beschreiben.',
       sum: [
         'TOM = technische und organisatorische Maßnahmen. Die DSGVO (Art. 32) verlangt sie zum Schutz personenbezogener Daten.',
@@ -168,7 +176,11 @@ const fk06: FkContent = {
 <li><b>Zwei-Faktor-Authentifizierung</b> für wichtige Zugänge, zum Beispiel Fernzugriff und Administration.</li>
 <li><b>Umgang:</b> Passwort nicht weitergeben, nicht aufschreiben und an den Monitor kleben, nie per E-Mail schicken. Kein echter Support fragt nach deinem Passwort.</li>
 <li><b>Technik:</b> Sperre nach mehreren Fehlversuchen, Passwörter nur als Hash speichern, Standardpasswörter von Geräten sofort ändern.</li></ul>
-<p>Weitere typische Richtlinien: <b>Clean Desk</b> (keine Unterlagen offen liegen lassen), <b>Bildschirmsperre</b> beim Verlassen (Windows + L), Nutzung privater Geräte (BYOD), Umgang mit USB-Sticks, E-Mail und Internet.</p>`,
+<p>Weitere typische Richtlinien: <b>Clean Desk</b> (keine Unterlagen offen liegen lassen), <b>Bildschirmsperre</b> beim Verlassen (Windows + L), Nutzung privater Geräte (BYOD), Umgang mit USB-Sticks, E-Mail und Internet.</p>
+<p><b>Warum hilft Länge so viel?</b> Rechnen wir nur mit Kleinbuchstaben (26 Zeichen):</p>
+<ul><li>8 Zeichen: 26<sup>8</sup> ≈ 209 Milliarden Möglichkeiten</li><li>12 Zeichen: 26<sup>12</sup> ≈ 95 Billiarden Möglichkeiten, also rund 457.000-mal so viele</li></ul>
+<p>Jedes weitere Zeichen macht das Ausprobieren 26-mal so aufwendig.</p>
+<p><b>Virenschutz richtig betreiben:</b> Echtzeitschutz einschalten, Signaturen automatisch aktualisieren, regelmäßig ganz prüfen und Meldungen zentral auswerten. Ein Virenschutz findet nicht jede neue Schadsoftware. Er ersetzt also weder Updates noch Vorsicht.</p>`,
           check: {
             type: 'mc',
             q: 'Welche Regel entspricht den aktuellen Empfehlungen des BSI für Passwörter?',
@@ -199,7 +211,8 @@ const fk06: FkContent = {
 <tr><td>INF</td><td>Infrastruktur</td><td>INF.7 Büroarbeitsplatz</td></tr>
 <tr><td>IND</td><td>Industrielle IT</td><td>IND.2.1 Allgemeine ICS-Komponente</td></tr></tbody></table>
 <p>Die Anforderungen sind gestuft: <b>Basis-Anforderungen</b> (immer zuerst umsetzen), <b>Standard-Anforderungen</b> (für normalen Schutzbedarf) und <b>Anforderungen bei erhöhtem Schutzbedarf</b>.</p>
-<div class="bsp"><b>Auszug, sinngemäß aus SYS.2.1 Allgemeiner Client:</b> Benutzer authentisieren sich, Updates werden zeitnah eingespielt, ein Schutz vor Schadprogrammen ist aktiv, nicht benötigte Dienste und Schnittstellen sind deaktiviert, Daten werden regelmäßig gesichert.</div>`,
+<div class="bsp"><b>Auszug, sinngemäß aus SYS.2.1 Allgemeiner Client:</b> Benutzer authentisieren sich, Updates werden zeitnah eingespielt, ein Schutz vor Schadprogrammen ist aktiv, nicht benötigte Dienste und Schnittstellen sind deaktiviert, Daten werden regelmäßig gesichert.</div>
+<div class="tipp"><b>Gut zu wissen:</b> Seit 2026 gibt es zusätzlich den Nachfolger <b>Grundschutz++</b> (BSI-Standard 300-1). Das Kompendium mit seinen Bausteinen wird in einer Übergangszeit weiter genutzt. Für die Prüfung lernst du die Bausteine, die Schutzbedarfskategorien und das Vorgehen aus dieser Lektion.</div>`,
           check: {
             type: 'mc',
             q: 'Was enthält ein Baustein im BSI IT-Grundschutz-Kompendium?',
@@ -221,7 +234,7 @@ const fk06: FkContent = {
       id: 'l3',
       tk: 1,
       title: 'Datenschutz: DSGVO, BDSG und personenbezogene Daten',
-      min: 35,
+      min: 42,
       goal: 'Du kannst erklären, was personenbezogene Daten sind, die Grundsätze der DSGVO nennen und sagen, wann eine Verarbeitung erlaubt ist.',
       sum: [
         'Die DSGVO gilt in der ganzen EU, das BDSG ergänzt sie in Deutschland.',
@@ -291,10 +304,19 @@ const fk06: FkContent = {
 <p><b>Verbot mit Erlaubnisvorbehalt:</b> Grundsätzlich ist die Verarbeitung verboten, außer es gibt eine <b>Rechtsgrundlage nach Art. 6</b>:</p>
 <ol type="a"><li><b>Einwilligung</b> der betroffenen Person</li>
 <li><b>Vertrag</b> oder vorvertragliche Maßnahmen (Lieferadresse für eine Bestellung)</li>
-<li><b>rechtliche Verpflichtung</b> (Rechnungen 10 Jahre aufbewahren)</li>
+<li><b>rechtliche Verpflichtung</b> (Rechnungen 8 Jahre aufbewahren)</li>
 <li><b>lebenswichtige Interessen</b></li>
 <li><b>öffentliche Aufgabe</b></li>
-<li><b>berechtigtes Interesse</b>, wenn die Interessen der Person nicht überwiegen (Videoüberwachung des Lagers gegen Diebstahl, mit Hinweisschild)</li></ol>`,
+<li><b>berechtigtes Interesse</b>, wenn die Interessen der Person nicht überwiegen (Videoüberwachung des Lagers gegen Diebstahl, mit Hinweisschild)</li></ol>
+<div class="bsp"><b>Einen Fall prüfen:</b> Eine Firma will die Geburtstage aller Mitarbeitenden im Intranet zeigen.<br>
+1. Personenbezogen? <b>Ja</b>, Name und Geburtstag.<br>
+2. Rechtsgrundlage? Für den Arbeitsvertrag ist die Anzeige nicht nötig. Also braucht es eine freiwillige <b>Einwilligung</b>.<br>
+3. Datenminimierung? Tag und Monat reichen, das Geburtsjahr weglassen.<br>
+4. Speicherbegrenzung? Beim Ausscheiden löschen.</div>
+<p><b>Wichtige Pflichten im Betrieb:</b></p>
+<ul><li><b>Verzeichnis von Verarbeitungstätigkeiten</b> (Art. 30): Liste, welche Daten wozu verarbeitet werden, wer sie bekommt und wann sie gelöscht werden.</li>
+<li><b>Auftragsverarbeitungsvertrag</b> (AVV, Art. 28): nötig, wenn ein Dienstleister Daten in unserem Auftrag verarbeitet, zum Beispiel ein Cloud-Anbieter.</li>
+<li><b>Datenschutz-Folgenabschätzung</b> (Art. 35): Prüfung vorab, wenn ein hohes Risiko für die Menschen besteht.</li></ul>`,
           check: {
             type: 'mc',
             q: 'Ein Onlineshop fragt bei der Bestellung auch nach Geburtsdatum und Religion, obwohl er sie nicht braucht. Gegen welchen Grundsatz verstößt er vor allem?',
@@ -310,7 +332,7 @@ const fk06: FkContent = {
       id: 'l4',
       tk: 1,
       title: 'Betroffenenrechte, Einwilligung, Anonymisierung und Pseudonymisierung',
-      min: 35,
+      min: 40,
       goal: 'Du kannst die Rechte der Betroffenen nennen, die Anforderungen und Folgen einer Einwilligung erklären, die Konsequenzen von Verstößen kennen und Anonymisierung von Pseudonymisierung unterscheiden.',
       sum: [
         'Rechte der Betroffenen: Information, Auskunft, Berichtigung, Löschung („Recht auf Vergessenwerden“), Einschränkung, Datenübertragbarkeit, Widerspruch.',
@@ -334,7 +356,9 @@ const fk06: FkContent = {
 <tr><td>Einschränkung</td><td>Art. 18</td><td>Daten sperren statt löschen, zum Beispiel während strittig ist, ob sie stimmen</td></tr>
 <tr><td>Datenübertragbarkeit</td><td>Art. 20</td><td>Daten in einem gängigen, maschinenlesbaren Format bekommen, um den Anbieter zu wechseln</td></tr>
 <tr><td>Widerspruch</td><td>Art. 21</td><td>der Verarbeitung widersprechen, zum Beispiel bei Direktwerbung</td></tr></tbody></table>
-<p>Das Unternehmen muss in der Regel <b>innerhalb eines Monats</b> antworten (Art. 12). In schwierigen Fällen kann die Frist um zwei Monate verlängert werden, mit Begründung.</p>`,
+<p>Das Unternehmen muss in der Regel <b>innerhalb eines Monats</b> antworten (Art. 12). In schwierigen Fällen kann die Frist um zwei Monate verlängert werden, mit Begründung.</p>
+<div class="bsp"><b>Eine Auskunftsanfrage bearbeiten:</b> Ein Kunde fragt per E-Mail, welche Daten gespeichert sind.<br>1. Eingang mit Datum festhalten, die Frist von einem Monat läuft.<br>2. An den Datenschutzbeauftragten oder die zuständige Stelle geben.<br>3. Prüfen, ob der Absender wirklich dieser Kunde ist.<br>4. Daten aus allen Systemen zusammenstellen.<br>5. Verständlich, kostenlos und auf sicherem Weg antworten, dann dokumentieren.</div>
+<div class="fehler"><b>Typischer Fehler:</b> „Der Kunde will gelöscht werden, also löschen wir alles.“ Rechnungen müssen wegen des Steuerrechts 8 Jahre aufbewahrt werden. Sie werden bis dahin <b>gesperrt</b> und erst danach gelöscht. Werbedaten löscht man sofort.</div>`,
           check: {
             type: 'match',
             q: 'Ordne das Betroffenenrecht dem Wunsch zu.',
@@ -399,7 +423,7 @@ const fk06: FkContent = {
       id: 'l5',
       tk: 2,
       title: 'Schutzbedarfsanalyse nach BSI IT-Grundschutz',
-      min: 40,
+      min: 46,
       goal: 'Du kannst für Anwendungen, IT-Systeme, Räume und Kommunikationsverbindungen den Schutzbedarf feststellen, ihn mit Schadensszenarien begründen und das Maximumprinzip, den Kumulations- und den Verteilungseffekt anwenden.',
       sum: [
         'Vorgehen nach BSI-Standard 200-2: Strukturanalyse, Schutzbedarfsfeststellung, Modellierung, IT-Grundschutz-Check, Risikoanalyse, Umsetzung.',
@@ -476,7 +500,13 @@ const fk06: FkContent = {
 <ul><li><b>Maximumprinzip:</b> Ein Objekt übernimmt den <b>höchsten</b> Schutzbedarf der Anwendungen, die es nutzen.</li>
 <li><b>Kumulationseffekt:</b> Laufen <b>viele</b> Anwendungen mit normalem Bedarf auf einem Server, kann der Gesamtschaden bei Ausfall beträchtlich werden. Der Bedarf steigt dann auf hoch.</li>
 <li><b>Verteilungseffekt:</b> Ist eine Anwendung auf <b>mehrere redundante</b> Systeme verteilt, kann der Bedarf an Verfügbarkeit für das einzelne System niedriger sein.</li></ul>
-<p>Jede Einstufung wird <b>schriftlich begründet</b>.</p>`,
+<p>Jede Einstufung wird <b>schriftlich begründet</b>.</p>
+<div class="bsp"><b>Schritt für Schritt vererben:</b> Auf Server S1 laufen drei Anwendungen. Bewertet wird die Verfügbarkeit.<br>
+Zeiterfassung: <b>normal</b>. Onlineshop: <b>hoch</b>. Archiv: <b>normal</b>.<br>
+1. Maximumprinzip: Der höchste Wert ist hoch, also ist S1 <b>hoch</b>.<br>
+2. S1 steht im Serverraum. Der Raum erbt ebenfalls <b>hoch</b>.<br>
+3. Die Leitung zwischen Shop und Internet: Fällt sie aus, ist der Shop nicht erreichbar, also <b>hoch</b>.<br>
+4. Jetzt wird ein zweiter gleichwertiger Server S2 aufgebaut, der sofort übernehmen kann. Durch den Verteilungseffekt kann der Bedarf für S1 allein auf <b>normal</b> sinken. Das gilt nur für die Verfügbarkeit. Vertraulichkeit und Integrität bleiben gleich.</div>`,
           check: {
             type: 'match',
             q: 'Ordne den Begriff der Beschreibung zu.',
@@ -495,7 +525,7 @@ const fk06: FkContent = {
       id: 'l6',
       tk: 3,
       title: 'Sicherheitskonzept modellieren: Bausteine, Risikomatrix, ISMS',
-      min: 40,
+      min: 45,
       goal: 'Du kannst einem Arbeitsplatz passende Bausteine zuordnen, Schutzbedarfskategorien ableiten und begründen, Risiken mit einer Matrix klassifizieren und erklären, was ein ISMS ist.',
       sum: [
         'Modellierung: Jedem Objekt (Arbeitsplatz-PC, Raum, Anwendung, Netz) werden die passenden Bausteine zugeordnet.',
@@ -570,7 +600,13 @@ const fk06: FkContent = {
 <ul><li><b>vermeiden:</b> die riskante Tätigkeit nicht machen (zum Beispiel keine privaten USB-Sticks)</li>
 <li><b>reduzieren:</b> zusätzliche Maßnahmen (Backup, Schulung, Verschlüsselung)</li>
 <li><b>übertragen:</b> an eine Versicherung oder einen Dienstleister (Cyberversicherung, Rechenzentrum)</li>
-<li><b>akzeptieren:</b> bewusst tragen, wenn es gering ist. Die Leitung entscheidet und unterschreibt.</li></ul>`,
+<li><b>akzeptieren:</b> bewusst tragen, wenn es gering ist. Die Leitung entscheidet und unterschreibt.</li></ul>
+<div class="bsp"><b>Ein Risiko komplett bearbeiten:</b><br>
+<b>Gefährdung:</b> Ein Außendienst-Notebook wird gestohlen.<br>
+<b>Bewertung:</b> Häufigkeit „mittel“, Schaden „beträchtlich“ (Kundendaten) → Risiko <b>mittel</b>.<br>
+<b>Maßnahme:</b> Festplatte verschlüsseln, Bildschirmsperre, tägliche Sicherung.<br>
+<b>Neue Bewertung:</b> Der Diebstahl ist genauso häufig, aber der Dieb kann nichts lesen. Schaden jetzt „begrenzt“ → Risiko <b>gering</b>.<br>
+<b>Restrisiko:</b> Das Gerät selbst ist weg. Die Leitung akzeptiert das.</div>`,
           check: {
             type: 'mc',
             q: 'Laut obiger Beispielmatrix: Eine Gefährdung tritt häufig auf und hat beträchtliche Auswirkungen. Welche Risikoklasse ergibt sich?',
@@ -608,7 +644,7 @@ const fk06: FkContent = {
       id: 'l7',
       tk: 4,
       title: 'Sicherheitsbewusstsein, Security by Design und Härtung',
-      min: 35,
+      min: 40,
       goal: 'Du kannst erklären, wie man Sicherheitsbewusstsein schafft, was Security by Design und by Default bedeutet, Schutzmaßnahmen nach Art zuordnen und ein Betriebssystem härten.',
       sum: [
         'Sicherheitsbewusstsein (Awareness): Schulungen, Phishing-Übungen, klare Meldewege, Vorbild der Leitung.',
@@ -628,7 +664,10 @@ const fk06: FkContent = {
 <li><b>Phishing-Simulationen</b> mit Rückmeldung statt Bestrafung</li>
 <li>klare <b>Meldewege</b>: Wen rufe ich an, wenn ich auf einen Link geklickt habe? Melden ist erwünscht, keine Schuldzuweisung.</li>
 <li><b>Vorbild</b> der Leitung, Merkblätter, Plakate, kurze Hinweise im Intranet</li>
-<li>Unterschrift auf den Richtlinien (Verpflichtung)</li></ul>`,
+<li>Unterschrift auf den Richtlinien (Verpflichtung)</li></ul>
+<p><b>Was tun bei einem Sicherheitsvorfall?</b> Ein PC zeigt plötzlich eine Lösegeldforderung:</p>
+<ol><li>Netzwerkkabel ziehen und WLAN aus, damit sich die Schadsoftware nicht ausbreitet.</li><li>Den PC nicht ausschalten und nichts löschen. Spuren im Arbeitsspeicher gehen sonst verloren.</li><li>Sofort die IT oder den IT-Sicherheitsbeauftragten anrufen.</li><li>Aufschreiben: Was, wann, was wurde vorher geöffnet?</li><li>Nicht selbst zahlen oder mit den Erpressern schreiben.</li></ol>
+<p>Sind personenbezogene Daten betroffen, prüft der Betrieb die Meldung an die Aufsichtsbehörde (72 Stunden).</p>`,
           check: {
             type: 'mc',
             q: 'Eine Mitarbeiterin hat versehentlich auf einen Phishing-Link geklickt. Wie sollte eine gute Sicherheitskultur reagieren?',
@@ -696,7 +735,7 @@ const fk06: FkContent = {
       id: 'l8',
       tk: 4,
       title: 'Datensicherung und Verfügbarkeit: Backup, RAID, NAS, USV',
-      min: 45,
+      min: 52,
       goal: 'Du kannst Voll-, inkrementelle und differenzielle Sicherung unterscheiden, die Wiederherstellung planen, die 3-2-1-Regel und das Generationenprinzip anwenden und Maßnahmen zur Sicherung der Verfügbarkeit wie RAID, NAS und USV bewerten.',
       sum: [
         'Vollsicherung: alles. Inkrementell: alles seit der letzten Sicherung (egal welcher Art). Differenziell: alles seit der letzten Vollsicherung.',
@@ -720,7 +759,16 @@ const fk06: FkContent = {
 <div class="bsp"><b>Beispiel:</b> Sonntag Vollsicherung, Montag bis Freitag täglich eine weitere Sicherung. Am Freitagmittag fällt der Server aus.<br>
 Inkrementell: Vollsicherung Sonntag + Mo + Di + Mi + Do = <b>5 Sicherungen</b> einspielen.<br>
 Differenziell: Vollsicherung Sonntag + Do = <b>2 Sicherungen</b> einspielen.</div>
-<p>Weitere Begriffe: <b>Image-Sicherung</b> (ganzes System als Abbild, schnelle Wiederherstellung eines PCs), <b>Spiegelung/Synchronisation</b> (Löschungen werden mitgespiegelt, deshalb kein Ersatz für ein Backup), <b>Archivierung</b> (Daten langfristig und unveränderbar aufbewahren, zum Beispiel wegen Aufbewahrungspflichten).</p>`,
+<p>Weitere Begriffe: <b>Image-Sicherung</b> (ganzes System als Abbild, schnelle Wiederherstellung eines PCs), <b>Spiegelung/Synchronisation</b> (Löschungen werden mitgespiegelt, deshalb kein Ersatz für ein Backup), <b>Archivierung</b> (Daten langfristig und unveränderbar aufbewahren, zum Beispiel wegen Aufbewahrungspflichten).</p>
+<p><b>Dieselbe Woche in Zahlen:</b> Am Sonntag sind 500 GB vorhanden. Jeden Tag ändern sich 10 GB, immer andere Dateien.</p>
+<table class="t"><thead><tr><th>Tag</th><th>inkrementell</th><th>differenziell</th></tr></thead><tbody>
+<tr><td>So (Vollsicherung)</td><td>500 GB</td><td>500 GB</td></tr>
+<tr><td>Mo</td><td>10 GB</td><td>10 GB</td></tr>
+<tr><td>Di</td><td>10 GB</td><td>20 GB</td></tr>
+<tr><td>Mi</td><td>10 GB</td><td>30 GB</td></tr>
+<tr><td>Do</td><td>10 GB</td><td>40 GB</td></tr>
+<tr><td><b>Summe</b></td><td><b>540 GB</b></td><td><b>600 GB</b></td></tr></tbody></table>
+<p>Inkrementell spart Speicherplatz. Differenziell ist schneller wiederhergestellt. Beides sind mögliche Begründungen, je nachdem, was dem Kunden wichtig ist.</p>`,
           check: {
             type: 'mc',
             q: 'Welche Sicherungsart speichert nur die Daten, die sich seit der letzten Vollsicherung geändert haben?',
@@ -741,7 +789,11 @@ Differenziell: Vollsicherung Sonntag + Do = <b>2 Sicherungen</b> einspielen.</di
 <li><b>Vater:</b> wöchentliche Sicherungen, werden nach einem Monat überschrieben</li>
 <li><b>Großvater:</b> monatliche Sicherungen, werden länger (zum Beispiel ein Jahr) aufbewahrt</li></ul>
 <p>So kann man auch einen Fehler zurückholen, der erst nach Wochen bemerkt wird.</p>
-<p>Das <b>Datensicherungskonzept</b> (BSI-Baustein CON.3) legt fest: was, wann, wie oft, wohin, wie lange, wer ist verantwortlich, wie wird wiederhergestellt. Und: <b>Regelmäßig eine Test-Wiederherstellung machen.</b> Ein Backup, das man nicht zurückspielen kann, ist wertlos.</p>`,
+<p>Das <b>Datensicherungskonzept</b> (BSI-Baustein CON.3) legt fest: was, wann, wie oft, wohin, wie lange, wer ist verantwortlich, wie wird wiederhergestellt. Und: <b>Regelmäßig eine Test-Wiederherstellung machen.</b> Ein Backup, das man nicht zurückspielen kann, ist wertlos.</p>
+<p><b>Zwei Fragen bestimmen, wie oft und wie gesichert wird:</b></p>
+<ul><li><b>RPO</b> (Recovery Point Objective): Wie viele Daten dürfen höchstens verloren gehen? RPO 4 Stunden heißt: mindestens alle 4 Stunden sichern.</li>
+<li><b>RTO</b> (Recovery Time Objective): Wie lange darf die Wiederherstellung höchstens dauern?</li></ul>
+<div class="bsp"><b>3-2-1 für ein kleines Büro:</b> Original auf dem Server, 1. Kopie jede Nacht auf ein NAS, 2. Kopie jede Woche auf eine verschlüsselte USB-Festplatte, die außer Haus liegt. Das sind 3 Kopien, 2 Medienarten, 1 davon außer Haus. Die USB-Festplatte ist außerdem offline und damit für Ransomware nicht erreichbar.</div>`,
           check: {
             type: 'mc',
             q: 'Was besagt die 3-2-1-Regel der Datensicherung?',
@@ -785,7 +837,7 @@ Differenziell: Vollsicherung Sonntag + Do = <b>2 Sicherungen</b> einspielen.</di
       id: 'l9',
       tk: 4,
       title: 'Zugangs- und Zugriffskontrolle, Authentifizierung, Personal Firewall',
-      min: 35,
+      min: 42,
       goal: 'Du kannst Zutritts-, Zugangs- und Zugriffskontrolle unterscheiden, Authentifizierungsfaktoren und Zwei-Faktor-Verfahren erklären, eine Passwort-Policy bewerten und eine Personal Firewall anpassen.',
       sum: [
         'Zutrittskontrolle: Wer darf in den Raum? Zugangskontrolle: Wer darf das System benutzen? Zugriffskontrolle: Wer darf welche Daten lesen oder ändern?',
@@ -806,7 +858,12 @@ Differenziell: Vollsicherung Sonntag + Do = <b>2 Sicherungen</b> einspielen.</di
 <tr><td><b>Zugangskontrolle</b></td><td>Wer darf ein <b>IT-System benutzen</b>?</td><td>Anmeldung mit Benutzername und Passwort, 2FA, Bildschirmsperre, Sperre nach Fehlversuchen</td></tr>
 <tr><td><b>Zugriffskontrolle</b></td><td>Wer darf welche <b>Daten</b> lesen, ändern, löschen?</td><td>NTFS- und Freigaberechte, Rollen und Gruppen, Verschlüsselung einzelner Ordner, Protokollierung</td></tr></tbody></table>
 <p><b>Berechtigungskonzept:</b> Rechte werden nach dem <b>Prinzip der minimalen Rechte</b> (least privilege, need to know) vergeben. Am besten über <b>Rollen bzw. Gruppen</b> (zum Beispiel AD-Gruppe „Buchhaltung“) statt an einzelne Personen. Beim Abteilungswechsel oder Ausscheiden werden Rechte sofort angepasst bzw. das Konto gesperrt. Rechte werden regelmäßig überprüft.</p>
-<div class="tipp"><b>Eselsbrücke:</b> Zu<b>tritt</b> mit den Füßen (Raum), Zu<b>gang</b> zum Gerät, Zu<b>griff</b> mit den Fingern auf die Daten.</div>`,
+<div class="tipp"><b>Eselsbrücke:</b> Zu<b>tritt</b> mit den Füßen (Raum), Zu<b>gang</b> zum Gerät, Zu<b>griff</b> mit den Fingern auf die Daten.</div>
+<p><b>Berechtigungsmatrix:</b> So hält man fest, welche Rolle was darf.</p>
+<table class="t"><thead><tr><th>Rolle</th><th>Ordner Rechnungen</th><th>Ordner Personal</th><th>Ordner Vorlagen</th></tr></thead><tbody>
+<tr><td>Buchhaltung</td><td>lesen, ändern</td><td>kein Zugriff</td><td>lesen</td></tr>
+<tr><td>Personal</td><td>kein Zugriff</td><td>lesen, ändern</td><td>lesen</td></tr>
+<tr><td>Azubi im Vertrieb</td><td>kein Zugriff</td><td>kein Zugriff</td><td>lesen</td></tr></tbody></table>`,
           check: {
             type: 'match',
             q: 'Ordne die Maßnahme der Kontrollart zu.',
@@ -827,7 +884,13 @@ Differenziell: Vollsicherung Sonntag + Do = <b>2 Sicherungen</b> einspielen.</di
 <tr><td><b>Inhärenz</b> (etwas, das ich bin)</td><td>Fingerabdruck, Gesichtserkennung, Iris</td></tr></tbody></table>
 <p><b>Zwei-Faktor-Authentifizierung (2FA)</b> bzw. <b>Mehr-Faktor (MFA)</b> nutzt Faktoren aus <b>verschiedenen</b> Kategorien. Wird das Passwort gestohlen, fehlt dem Angreifer trotzdem der zweite Faktor.</p>
 <p>Varianten des zweiten Faktors, von schwächer nach stärker: SMS-Code (kann abgefangen werden), App mit Einmalcode (TOTP), Push-Bestätigung mit Zahlenabgleich, Hardware-Schlüssel (FIDO2/Passkey, phishing-resistent).</p>
-<p><b>Passwort-Policy bewerten:</b> Prüfe, ob sie lange Passwörter verlangt, Wiederverwendung verbietet, bekannte geleakte Passwörter blockiert, eine Sperre nach Fehlversuchen hat, für kritische Zugänge 2FA fordert und keine sinnlosen Zwangswechsel vorschreibt.</p>`,
+<p><b>Passwort-Policy bewerten:</b> Prüfe, ob sie lange Passwörter verlangt, Wiederverwendung verbietet, bekannte geleakte Passwörter blockiert, eine Sperre nach Fehlversuchen hat, für kritische Zugänge 2FA fordert und keine sinnlosen Zwangswechsel vorschreibt.</p>
+<div class="bsp"><b>Eine Policy bewerten, Musterlösung:</b> „6 Zeichen, Wechsel alle 60 Tage, Passwörter dürfen im Team geteilt werden, keine Sperre.“<br>
+<b>6 Zeichen:</b> zu kurz, schnell durchprobiert. Besser mindestens 8 bis 12 Zeichen mit vier Zeichenarten oder eine lange Passphrase.<br>
+<b>Wechsel alle 60 Tage:</b> führt zu Mustern wie „Haus1“, „Haus2“. Besser nur bei Verdacht.<br>
+<b>Teilen:</b> Man weiß nicht mehr, wer etwas getan hat. Jede Person braucht ein eigenes Konto.<br>
+<b>Keine Sperre:</b> Ein Angreifer kann beliebig oft raten. Besser nach zum Beispiel 5 Fehlversuchen sperren.<br>
+<b>Es fehlt:</b> Zwei-Faktor-Anmeldung für wichtige Zugänge.</div>`,
           check: {
             type: 'mc',
             q: 'Welche Kombination ist eine echte Zwei-Faktor-Authentifizierung?',
@@ -876,7 +939,7 @@ Im Unternehmen verteilt man solche Regeln zentral per <b>Gruppenrichtlinie</b>, 
       id: 'l10',
       tk: 4,
       title: 'Verschlüsselung: symmetrisch, asymmetrisch, hybrid',
-      min: 35,
+      min: 40,
       goal: 'Du kannst symmetrische, asymmetrische und hybride Verschlüsselung erklären, Vor- und Nachteile nennen, die Anzahl der nötigen Schlüssel berechnen und Beispiele aus dem Alltag zuordnen.',
       sum: [
         'Symmetrisch: ein gemeinsamer geheimer Schlüssel zum Ver- und Entschlüsseln (zum Beispiel AES). Schnell, aber der Schlüssel muss sicher ausgetauscht werden.',
@@ -943,7 +1006,12 @@ Im Unternehmen verteilt man solche Regeln zentral per <b>Gruppenrichtlinie</b>, 
 <table class="t"><thead><tr><th>Verfahren</th><th>schnell</th><th>sicherer Schlüsselaustausch</th><th>Beispiel</th></tr></thead><tbody>
 <tr><td>symmetrisch</td><td>ja</td><td>nein</td><td>BitLocker, WPA2/WPA3, verschlüsseltes ZIP</td></tr>
 <tr><td>asymmetrisch</td><td>nein</td><td>ja</td><td>Schlüsselaustausch, digitale Signatur</td></tr>
-<tr><td><b>hybrid</b></td><td><b>ja</b></td><td><b>ja</b></td><td><b>HTTPS (TLS)</b>, E-Mail mit S/MIME oder PGP, VPN</td></tr></tbody></table>`,
+<tr><td><b>hybrid</b></td><td><b>ja</b></td><td><b>ja</b></td><td><b>HTTPS (TLS)</b>, E-Mail mit S/MIME oder PGP, VPN</td></tr></tbody></table>
+<div class="bsp"><b>Welches Verfahren passt?</b><br>
+Notebook-Festplatte verschlüsseln → <b>symmetrisch</b>: viele Daten, kein Austausch nötig.<br>
+Vertrauliche E-Mail an einen neuen Kunden → <b>hybrid</b>: Es gibt noch keinen gemeinsamen Schlüssel, der Anhang ist groß.<br>
+Beweisen, dass ein Update vom Hersteller kommt → <b>asymmetrisch</b>: digitale Signatur.</div>
+<p><b>Verschlüsselt speichern und verschlüsselt übertragen</b> sind zwei Dinge. BitLocker schützt nur, was auf der Festplatte liegt. Schickst du die Datei per E-Mail, ist sie dadurch nicht geschützt. Dafür brauchst du zum Beispiel TLS oder S/MIME.</p>`,
           check: {
             type: 'mc',
             q: 'Warum nutzt HTTPS ein hybrides Verfahren?',
@@ -965,7 +1033,7 @@ Im Unternehmen verteilt man solche Regeln zentral per <b>Gruppenrichtlinie</b>, 
       id: 'l11',
       tk: 4,
       title: 'Hashwerte, Zertifikate und digitale Signaturen',
-      min: 35,
+      min: 40,
       goal: 'Du kannst erklären, was ein Hashwert ist und wofür man ihn nutzt, wie Zertifikate und eine PKI Vertrauen schaffen und wie eine digitale Signatur erstellt und geprüft wird.',
       sum: [
         'Hashfunktion: macht aus beliebigen Daten einen Wert fester Länge (zum Beispiel SHA-256: 256 Bit). Einweg, kleinste Änderung ändert den Hash komplett, Kollisionen praktisch unmöglich.',
@@ -1019,7 +1087,12 @@ Im Unternehmen verteilt man solche Regeln zentral per <b>Gruppenrichtlinie</b>, 
 <li>die <b>digitale Signatur der CA</b></li></ul>
 <p>Die <b>PKI</b> (Public-Key-Infrastruktur) ist das System aus CAs, Registrierungsstellen, Zertifikaten und Sperrlisten. Es gibt eine <b>Vertrauenskette</b>: Root-CA (im Browser bzw. Betriebssystem vorinstalliert) → Zwischen-CA → Zertifikat der Website. Der Browser prüft jedes Glied.</p>
 <p>Ist ein Zertifikat abgelaufen, gesperrt, für eine andere Domain oder von einer unbekannten CA, zeigt der Browser eine <b>Warnung</b>. Diese Warnung niemals einfach wegklicken.</p>
-<p>Verwendung: HTTPS, signierte und verschlüsselte E-Mails (S/MIME), Code-Signatur von Software, VPN, Anmeldung mit Smartcard.</p>`,
+<p>Verwendung: HTTPS, signierte und verschlüsselte E-Mails (S/MIME), Code-Signatur von Software, VPN, Anmeldung mit Smartcard.</p>
+<table class="t"><thead><tr><th>Warnung im Browser</th><th>Bedeutung</th><th>Lösung für die eigene Website</th></tr></thead><tbody>
+<tr><td>Zertifikat abgelaufen</td><td>Gültigkeit vorbei, oder die Uhr des PCs geht falsch</td><td>rechtzeitig erneuern, am besten automatisch</td></tr>
+<tr><td>falscher Name</td><td>Zertifikat gehört zu einer anderen Domain</td><td>Zertifikat für den richtigen Namen ausstellen lassen</td></tr>
+<tr><td>unbekannter Aussteller</td><td>selbst signiert oder CA nicht vertrauenswürdig</td><td>Zertifikat einer anerkannten CA verwenden</td></tr></tbody></table>
+<div class="fehler"><b>Typischer Fehler:</b> „Schloss im Browser heißt seriöse Seite.“ Es heißt nur: Die Verbindung ist verschlüsselt und gehört zu dieser Domain. Auch Betrüger können für ihre eigene Domain ein Zertifikat bekommen.</div>`,
           check: {
             type: 'mc',
             q: 'Was bestätigt ein von einer Zertifizierungsstelle ausgestelltes Zertifikat für eine Website?',
@@ -2059,6 +2132,161 @@ Im Unternehmen verteilt man solche Regeln zentral per <b>Gruppenrichtlinie</b>, 
       unit: 'TB',
       explain: 'RAID 10: n ÷ 2 × Größe = 8 ÷ 2 × 4 TB = 16 TB.',
     },
+    {
+      id: 'qx1',
+      tk: 1,
+      lv: 2,
+      type: 'multi',
+      q: 'Woran kannst du eine Phishing-E-Mail erkennen? (mehrere Antworten)',
+      options: [
+        'Die Absenderadresse ist leicht verändert',
+        'Es wird mit einer Sperre in wenigen Stunden gedroht',
+        'Der Link führt zu einer anderen Adresse als angezeigt',
+        'Die E-Mail hat eine Betreffzeile',
+      ],
+      answer: [0, 1, 2],
+      explain:
+        'Falscher Absender, Druck und die Frage nach Zugangsdaten sind Warnzeichen. Eine persönliche Anrede allein beweist nichts.',
+    },
+    {
+      id: 'qx2',
+      tk: 1,
+      lv: 3,
+      type: 'mc',
+      q: 'Ein Kunde verlangt die Löschung aller Daten. Von ihm gibt es eine Rechnung aus dem letzten Jahr. Was ist richtig?',
+      options: [
+        'Alles sofort löschen, auch die Rechnung',
+        'Werbedaten löschen, die Rechnung bis zum Ende der Aufbewahrungsfrist gesperrt behalten',
+        'Nichts löschen, weil es eine Rechnung gibt',
+        'Alle Daten behalten und den Namen ausblenden',
+      ],
+      answer: 1,
+      explain:
+        'Die gesetzliche Aufbewahrungspflicht geht für die Rechnung vor (8 Jahre). Alles ohne Rechtsgrundlage, zum Beispiel Werbedaten, wird gelöscht.',
+    },
+    {
+      id: 'qx3',
+      tk: 1,
+      lv: 2,
+      type: 'mc',
+      q: 'Deine Firma speichert Kundendaten bei einem Cloud-Anbieter, der sie nur im Auftrag verarbeitet. Was braucht ihr nach Art. 28 DSGVO?',
+      options: [
+        'Einen Auftragsverarbeitungsvertrag (AVV)',
+        'Eine Prokura',
+        'Eine Einwilligung des Cloud-Anbieters',
+        'Nichts, die Cloud ist immer sicher',
+      ],
+      answer: 0,
+      explain:
+        'Verarbeitet ein Dienstleister personenbezogene Daten im Auftrag, ist ein Auftragsverarbeitungsvertrag (AVV) Pflicht.',
+    },
+    {
+      id: 'qx4',
+      tk: 2,
+      lv: 3,
+      type: 'mc',
+      q: 'Ein zweiter Server übernimmt sofort, wenn der erste ausfällt. Der Schutzbedarf für die Vertraulichkeit war hoch. Wie ist er jetzt?',
+      options: [
+        'normal, wegen des Verteilungseffekts',
+        'weiterhin hoch, der Verteilungseffekt gilt nur für die Verfügbarkeit',
+        'sehr hoch, wegen des Maximumprinzips',
+        'kein Schutzbedarf mehr',
+      ],
+      answer: 1,
+      explain:
+        'Redundanz hilft nur der Verfügbarkeit. Die vertraulichen Daten liegen jetzt sogar auf zwei Servern und müssen auf beiden geschützt werden.',
+    },
+    {
+      id: 'qx5',
+      tk: 4,
+      lv: 2,
+      type: 'order',
+      q: 'Auf deinem PC erscheint eine Lösegeldforderung. Bringe die Schritte in eine sinnvolle Reihenfolge.',
+      items: [
+        'PC vom Netzwerk trennen',
+        'IT oder IT-Sicherheitsbeauftragten anrufen',
+        'Beobachtungen aufschreiben',
+        'System bereinigen oder neu installieren',
+        'Daten aus einer sauberen Sicherung zurückholen',
+      ],
+      explain:
+        'Erst die Ausbreitung stoppen, dann melden, dann dokumentieren. Die Wiederherstellung kommt nach der Bereinigung.',
+    },
+    {
+      id: 'qx6',
+      tk: 4,
+      lv: 3,
+      type: 'num',
+      q: 'Vollsicherung am Sonntag: 400 GB. Montag bis Freitag ändern sich täglich 20 GB, immer andere Dateien. Wie viele GB belegen Vollsicherung und fünf differenzielle Sicherungen zusammen?',
+      answer: 700,
+      tol: 0,
+      unit: 'GB',
+      explain: 'Differenziell wächst: 20 + 40 + 60 + 80 + 100 = 300 GB. Mit der Vollsicherung: 400 + 300 = 700 GB.',
+    },
+    {
+      id: 'qx7',
+      tk: 4,
+      lv: 2,
+      type: 'mc',
+      q: 'Ein Kunde sagt: „Wir dürfen höchstens 2 Stunden Arbeit verlieren.“ Was folgt daraus für die Datensicherung?',
+      options: [
+        'Mindestens alle 2 Stunden sichern',
+        'Einmal pro Woche sichern reicht',
+        'Die Wiederherstellung darf 2 Tage dauern',
+        'Zwei Festplatten kaufen reicht',
+      ],
+      answer: 0,
+      explain:
+        'Das ist das RPO (Recovery Point Objective). Der Abstand zwischen zwei Sicherungen darf höchstens 2 Stunden sein.',
+    },
+    {
+      id: 'qx8',
+      tk: 4,
+      lv: 3,
+      type: 'mc',
+      q: 'Warum ist ein gemeinsames Konto „Lager“ für fünf Personen ein Problem?',
+      options: [
+        'Weil man nicht nachvollziehen kann, wer etwas getan hat',
+        'Weil Windows nur vier Personen erlaubt',
+        'Weil das Konto dann langsamer ist',
+        'Weil Lagerdaten nie gespeichert werden dürfen',
+      ],
+      answer: 0,
+      explain:
+        'Im Protokoll steht nur „Lager“. Man kann niemandem etwas zuordnen, und beim Ausscheiden einer Person muss das Passwort für alle geändert werden.',
+    },
+    {
+      id: 'qx9',
+      tk: 4,
+      lv: 2,
+      type: 'mc',
+      q: 'Eine Datei liegt auf einem mit BitLocker verschlüsselten Notebook. Du schickst sie als normalen E-Mail-Anhang. Ist sie beim Empfänger noch durch BitLocker geschützt?',
+      options: [
+        'Ja, die Verschlüsselung bleibt an der Datei',
+        'Nein, BitLocker schützt nur die Daten auf dem Datenträger',
+        'Ja, aber nur bei PDF-Dateien',
+        'Ja, wenn der Empfänger auch BitLocker hat',
+      ],
+      answer: 1,
+      explain:
+        'BitLocker schützt nur gespeicherte Daten auf dem Datenträger. Für den Versand braucht man eine eigene Verschlüsselung.',
+    },
+    {
+      id: 'qx10',
+      tk: 4,
+      lv: 2,
+      type: 'mc',
+      q: 'Was sagt das Schloss-Symbol im Browser aus?',
+      options: [
+        'Die Seite ist garantiert seriös',
+        'Die Verbindung ist verschlüsselt und das Zertifikat passt zur Domain',
+        'Die Seite hat keine Viren',
+        'Die Seite speichert keine Daten',
+      ],
+      answer: 1,
+      explain:
+        'Es bedeutet: verschlüsselte Verbindung und gültiges Zertifikat für diese Domain. Ob der Betreiber ehrlich ist, sagt es nicht.',
+    },
   ],
   cards: [
     {
@@ -2349,13 +2577,60 @@ Im Unternehmen verteilt man solche Regeln zentral per <b>Gruppenrichtlinie</b>, 
       f: 'Digitale Signatur?',
       b: 'Hash mit privatem Schlüssel des Absenders verschlüsseln. Prüfen mit dessen öffentlichem Schlüssel. Integrität, Authentizität, Nichtabstreitbarkeit.',
     },
+    {
+      id: 'cx1',
+      tk: 1,
+      f: 'Phishing: Warnzeichen?',
+      b: 'Veränderte Absenderadresse, Zeitdruck, Frage nach Zugangsdaten, Link mit anderem Ziel, unerwarteter Anhang.',
+    },
+    {
+      id: 'cx2',
+      tk: 1,
+      f: 'AVV?',
+      b: 'Auftragsverarbeitungsvertrag (Art. 28 DSGVO). Pflicht, wenn ein Dienstleister personenbezogene Daten im Auftrag verarbeitet.',
+    },
+    {
+      id: 'cx3',
+      tk: 1,
+      f: 'Löschwunsch und Aufbewahrungspflicht?',
+      b: 'Rechnungen bleiben bis zum Ende der Frist (8 Jahre) gesperrt gespeichert. Alles andere ohne Rechtsgrundlage wird gelöscht.',
+    },
+    {
+      id: 'cx4',
+      tk: 4,
+      f: 'Ransomware: erste Schritte?',
+      b: 'Vom Netz trennen, nicht ausschalten, IT anrufen, aufschreiben, nicht zahlen.',
+    },
+    {
+      id: 'cx5',
+      tk: 4,
+      f: 'RPO und RTO?',
+      b: 'RPO: höchstens erlaubter Datenverlust (Abstand der Sicherungen). RTO: höchstens erlaubte Dauer der Wiederherstellung.',
+    },
   ],
   map: {
-    l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3'],
+    l1: ['c1', 'c2', 'c3', 'c4', 'q1', 'q2', 'q3', 'qx1', 'cx1'],
     l2: ['c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'],
-    l3: ['c11', 'c12', 'c13', 'c14', 'c15', 'q11', 'q12', 'q13', 'q14'],
-    l4: ['c16', 'c17', 'c18', 'c19', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20', 'q21'],
-    l5: ['c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30'],
+    l3: ['c11', 'c12', 'c13', 'c14', 'c15', 'q11', 'q12', 'q13', 'q14', 'qx3', 'cx2'],
+    l4: ['c16', 'c17', 'c18', 'c19', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20', 'q21', 'qx2', 'cx3'],
+    l5: [
+      'c20',
+      'c21',
+      'c22',
+      'c23',
+      'c24',
+      'c25',
+      'q22',
+      'q23',
+      'q24',
+      'q25',
+      'q26',
+      'q27',
+      'q28',
+      'q29',
+      'q30',
+      'qx4',
+    ],
     l6: [
       'c26',
       'c27',
@@ -2374,11 +2649,30 @@ Im Unternehmen verteilt man solche Regeln zentral per <b>Gruppenrichtlinie</b>, 
       'q39',
       'q40',
     ],
-    l7: ['c32', 'c33', 'q41', 'q42', 'q43'],
-    l8: ['c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'q44', 'q45', 'q46', 'q47', 'q48', 'q49', 'q50', 'q51', 'q72'],
-    l9: ['c40', 'c41', 'c42', 'q52', 'q53', 'q54', 'q55', 'q56', 'q71'],
-    l10: ['c43', 'c44', 'c45', 'q57', 'q58', 'q59', 'q60', 'q61', 'q70'],
-    l11: ['c46', 'c47', 'c48', 'q62', 'q63', 'q64', 'q65', 'q66', 'q67', 'q68', 'q69'],
+    l7: ['c32', 'c33', 'q41', 'q42', 'q43', 'qx5', 'cx4'],
+    l8: [
+      'c34',
+      'c35',
+      'c36',
+      'c37',
+      'c38',
+      'c39',
+      'q44',
+      'q45',
+      'q46',
+      'q47',
+      'q48',
+      'q49',
+      'q50',
+      'q51',
+      'q72',
+      'qx6',
+      'qx7',
+      'cx5',
+    ],
+    l9: ['c40', 'c41', 'c42', 'q52', 'q53', 'q54', 'q55', 'q56', 'q71', 'qx8'],
+    l10: ['c43', 'c44', 'c45', 'q57', 'q58', 'q59', 'q60', 'q61', 'q70', 'qx9'],
+    l11: ['c46', 'c47', 'c48', 'q62', 'q63', 'q64', 'q65', 'q66', 'q67', 'q68', 'q69', 'qx10'],
   },
 };
 

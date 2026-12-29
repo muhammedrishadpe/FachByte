@@ -43,15 +43,20 @@ export const recap03: FkRecap = {
     [
       '<b>Netzteil:</b> 230 V Wechselspannung → 12, 5 und 3,3 V Gleichspannung. Leistung = Summe der Teile + 20 bis 30 % Reserve. <b>80 PLUS</b> zeigt den Wirkungsgrad.',
       '<b>Grafik:</b> integriert reicht fürs Büro, dediziert mit eigenem VRAM für CAD, Video, Spiele, KI.',
+      'Netzteil = Summe aller Teile × Reserve, z. B. 420 W × 1,25 = 525 W → 550 W.',
     ],
     [
       '<b>Eingabe:</b> Tastatur, Maus, Scanner. <b>Ausgabe:</b> Monitor, Drucker. <b>Beides:</b> Touchscreen, Headset, Multifunktionsgerät. <b>Sensoren</b> erfassen Messwerte (IoT).',
       'Monitor: Zoll, Auflösung (Full HD, WQHD, 4K), Panel (IPS, VA, TN, OLED), Hz, Reaktionszeit.',
       'USB 2.0: 480 Mbit/s. USB 3.2: 5, 10 oder 20 Gbit/s. USB4 und Thunderbolt 4: 40 Gbit/s. 1 Byte = 8 Bit.',
+      '<b>Laser:</b> viel Text. <b>Tinte:</b> Fotos. <b>Thermo:</b> Etiketten, Bons. <b>Nadel:</b> Durchschläge.',
+      '<b>USB-C</b> ist nur die Steckerform. Datenrate, Bild und Laden stehen im Datenblatt.',
     ],
     [
       '<b>Hub</b> (Schicht 1): sendet alles an alle, veraltet. <b>Switch</b> (2): im Netz, nach MAC-Adresse. <b>Access Point</b> (2): WLAN ins Kabelnetz.',
       '<b>Router</b> (3): zwischen Netzen, nach IP-Adresse. <b>Gateway</b> (3 bis 7): Übergang zwischen Netzen, oft mit Protokollübersetzung. Ein Layer-3-Switch kann auch routen.',
+      '<b>Modem:</b> wandelt das Leitungssignal um. <b>Firewall:</b> filtert nach Regeln. <b>Repeater:</b> verstärkt das Signal.',
+      '<b>MAC-Adresse:</b> 48 Bit, fest an der Netzwerkkarte, nur im eigenen Netz. <b>IP-Adresse:</b> hängt vom Netz ab.',
     ],
   ],
   l3: [
@@ -68,12 +73,14 @@ export const recap03: FkRecap = {
       'IEEE 802.11: <b>n</b> = Wi-Fi 4, <b>ac</b> = Wi-Fi 5, <b>ax</b> = Wi-Fi 6/6E, <b>be</b> = Wi-Fi 7.',
       '2,4 GHz: mehr Reichweite, mehr Störungen. 5 und 6 GHz: schneller, weniger Reichweite.',
       'WPA2, besser <b>WPA3</b>. Privat: PSK (ein Passwort). Firma: Enterprise mit <b>RADIUS</b> (802.1X). Netto kommt nur ein Drittel bis die Hälfte an.',
+      'Bei 2,4 GHz überlappen sich nur die Kanäle <b>1, 6 und 11</b> nicht. <b>SSID</b> = Name des WLANs.',
     ],
   ],
   l4: [
     [
       'Videokonferenz, Chat, <b>VoIP</b> (Telefonie über IP). Dafür: Webcam, Headset, genug Upload, Datenschutz.',
       '<b>MDM:</b> mobile Geräte zentral verwalten, sperren, löschen. <b>BYOD:</b> private Geräte, günstig, aber schwer abzusichern. Firmengeräte: mehr Kontrolle, teurer.',
+      '<b>Social Media:</b> öffentlich. Persönliche Daten von Kunden nur privat klären.',
     ],
     [
       '<b>Client-Server:</b> Server bietet Dienste, Clients fragen an. Zentral verwaltet und gut skalierbar, aber <b>Single Point of Failure</b>.',
@@ -91,6 +98,8 @@ export const recap03: FkRecap = {
       '<b>TCP/IP</b> hat 4 Schichten: Anwendung (OSI 5 bis 7), Transport (4), Internet (3), Netzzugang (1 und 2).',
       '<b>TCP:</b> Verbindung (Drei-Wege-Handshake), zuverlässig. <b>UDP:</b> ohne Bestätigung, schnell, z. B. für Video und DNS.',
       'Ports: HTTP 80, HTTPS 443, DNS 53, DHCP 67/68, SSH 22, SMTP 25/587, IMAP 143, POP3 110, FTP 20/21, RDP 3389.',
+      '<b>DNS:</b> eigener Cache → DNS-Server → weitere DNS-Server → IP-Adresse.',
+      'Sicher statt offen: HTTPS 443, IMAPS 993, POP3S 995, SFTP und SSH 22.',
     ],
   ],
   l5: [
@@ -103,11 +112,13 @@ export const recap03: FkRecap = {
       '<b>IaaS:</b> Server und Speicher. <b>PaaS:</b> Plattform für eigene Apps. <b>SaaS:</b> fertige Anwendung. <b>DaaS:</b> ganzer Desktop.',
       '<b>Public</b> (für alle), <b>Private</b> (ein Unternehmen), <b>Hybrid</b> (Mischung).',
       'Vorteile: skalierbar, Pay-per-Use, keine eigene Hardware. Nachteile: Internet nötig, Vendor-Lock-in, laufende Kosten, DSGVO und AVV prüfen.',
+      'Updates des Betriebssystems: bei IaaS du selbst, bei PaaS und SaaS der Anbieter. Für eigene Daten und Rechte bist immer du verantwortlich.',
     ],
     [
       '<b>Virtueller Desktop:</b> läuft auf dem Server, der <b>Thin Client</b> zeigt ihn nur an. Lokal als VDI oder in der Cloud als DaaS.',
       'Vorteile: zentrale Updates, Daten bleiben im Rechenzentrum. Nachteile: ohne Netz geht nichts, starker Server nötig.',
       '<b>KI-Software</b> prüfen: Wohin gehen die Eingaben, stimmt das Ergebnis (Halluzinationen), Kosten und Lizenz, EU-KI-Verordnung.',
+      '<b>AI Act:</b> verboten, hohes Risiko (strenge Pflichten), begrenzt (KI kennzeichnen), minimal.',
     ],
   ],
   l6: [
@@ -115,6 +126,7 @@ export const recap03: FkRecap = {
       '<b>Firmware</b> startet zuerst, prüft die Hardware und startet das Betriebssystem.',
       '<b>BIOS:</b> alt, MBR, bis 2 TiB. <b>UEFI:</b> heute, GPT, große Laufwerke, schneller, <b>Secure Boot</b> (nur signierte Bootloader).',
       'Einstellungen: Bootreihenfolge, TPM (Windows 11, BitLocker), Virtualisierung, RAM-Profil. CSM ahmt das alte BIOS nach und muss für Secure Boot aus sein.',
+      'Start: Strom → Selbsttest <b>POST</b> → Bootreihenfolge → Bootloader → Betriebssystem.',
     ],
     [
       '<b>Partitionieren:</b> Datenträger aufteilen. <b>Formatieren:</b> Dateisystem anlegen. Erst partitionieren, dann formatieren.',
@@ -134,6 +146,7 @@ export const recap03: FkRecap = {
     [
       'Übertragungszeit = Datenmenge in Bit ÷ Datenrate in Bit/s',
       'Erst alles in Bit umrechnen (Byte × 8), dann teilen. Beispiel: 2 GB bei 100 Mbit/s = 160 s.',
+      'Mit Overhead: Nettodatenrate = Bruttodatenrate × nutzbarer Anteil. GiB zuerst mit 1.024³ in Byte umrechnen.',
     ],
     [
       'Bildgröße in Bit = Breite × Höhe × Farbtiefe. Danach ÷ 8 für Byte.',
@@ -158,6 +171,7 @@ export const recap03: FkRecap = {
     [
       '<b>EU-Energielabel</b> (A bis G, Pflicht z. B. bei Monitoren), <b>Blauer Engel</b> (Umwelt), <b>TCO Certified</b> (Umwelt, Ergonomie, Soziales), <b>Energy Star</b>, <b>EPEAT</b>, <b>80 PLUS</b> (Netzteile).',
       '<b>CE</b> ist kein Gütesiegel, sondern eine Erklärung des Herstellers zu EU-Vorschriften.',
+      'Smartphones und Tablets haben seit Juni 2025 ein EU-Energielabel, auch mit Akku und Reparierbarkeit.',
     ],
   ],
   l9: [
@@ -165,6 +179,7 @@ export const recap03: FkRecap = {
       'Anschaffungs-, Betriebs-, Lizenz- und Finanzierungskosten. <b>Fix:</b> unabhängig von der Menge. <b>Variabel:</b> steigt mit der Menge.',
       'Gesamtkosten = Fixkosten + variable Kosten pro Stück × Menge',
       'Lineare Abschreibung pro Jahr = Anschaffungskosten ÷ Nutzungsdauer',
+      'Finanzierungskosten für ein Jahr = Kreditbetrag × Zinssatz.',
     ],
     [
       'Kritische Menge = (Fix A − Fix B) ÷ (variabel B − variabel A)',
@@ -177,6 +192,7 @@ export const recap03: FkRecap = {
     [
       '<b>Quantitativ:</b> Listenpreis − Rabatt − Skonto + Bezugskosten = Bezugspreis. Skonto nach dem Rabatt.',
       '<b>Qualitativ:</b> Lieferzeit, Garantie, Service, Zuverlässigkeit, Umwelt. Dazu das Preis-Leistungs-Verhältnis.',
+      '<b>Preis-Leistung</b> = Preis ÷ Leistung, z. B. € pro TB. Kleiner ist besser.',
     ],
     [
       '<b>Nutzwertanalyse:</b> Kriterien, Gewichte (100 %), Punkte × Gewicht, Summe. Der höchste Wert gewinnt.',
