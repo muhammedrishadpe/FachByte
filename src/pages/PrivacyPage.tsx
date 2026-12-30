@@ -13,8 +13,8 @@ export function PrivacyPage() {
 
         <h2>Verantwortlich</h2>
         <p>
-          Verantwortlich für diese private, nicht kommerzielle Lernseite ist <span translate="no">Rishad</span> (GitHub:{' '}
-          <span translate="no">muhammedrishadpe</span>).
+          Verantwortlich für diese private, nicht kommerzielle Lernseite ist <span translate="no">Muhammed Rishad</span>{' '}
+          (GitHub: <span translate="no">muhammedrishadpe</span>).
         </p>
         <p>
           E-Mail:{' '}
