@@ -2,6 +2,7 @@
 import { Link } from 'react-router';
 import { Bar } from '@/components/Bar';
 import { RecapPoints } from '@/components/RecapPoints';
+import { useStartPractice } from '@/components/useStartPractice';
 import { recapOf } from '@/content/recap';
 import { weeklyIcs } from '@/lib/calendar';
 import { formatLong, isIsoDate, today, WEEKDAYS } from '@/lib/dates';
@@ -10,7 +11,6 @@ import { settingsOf } from '@/state/selectors';
 import { useData } from '@/state/store';
 import { REVIEW_OFF } from '@/state/types';
 import { weeklyItems, weeklyMinutes, weeklyReview, type WeeklyReview } from '@/state/weekly';
-import { useStartPractice } from './HomePage';
 
 /** Montag zuerst, wie im Kalender üblich */
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];

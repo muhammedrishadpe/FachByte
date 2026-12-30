@@ -1,7 +1,7 @@
 // Wiederholungstag: einmal pro Woche alle abgeschlossenen Lektionen auffrischen.
 // Als wiederholt zählt nur, was in dieser Übung dran war, nicht das normale Lernen und Üben.
 // Der Stand wird je Lektion gespeichert. So kann man jederzeit unterbrechen.
-import { readyFks, type Fragenkomplex } from '@/content/catalog';
+import { FRAGENKOMPLEXE, type Fragenkomplex } from '@/content/catalog';
 import { recapOf } from '@/content/recap';
 import type { Lesson } from '@/content/types';
 import { addDays, parseIso, today, type IsoDate } from '@/lib/dates';
@@ -46,7 +46,7 @@ const lastSeen = (s: LearnState, i: StudyItem): IsoDate | '' => {
 };
 
 function itemsOfLesson(fk: Fragenkomplex, lesson: Lesson): StudyItem[] {
-  const ids = fk.data?.map[lesson.id] ?? [];
+  const ids = fk.data.map[lesson.id] ?? [];
   const { questions, cards } = itemsOf(fk.id);
   return [...questions, ...cards].filter((i) => ids.includes(i.id));
 }
@@ -55,7 +55,7 @@ export function weeklyReview(s: LearnState, now: IsoDate = today()): WeeklyRevie
   const day = s.review.day ?? DEFAULT_DAY;
   const off = day === REVIEW_OFF;
   const since = off ? now : addDays(now, -((parseIso(now).getDay() - day + 7) % 7));
-  const learned = readyFks().flatMap((fk) =>
+  const learned = FRAGENKOMPLEXE.flatMap((fk) =>
     fk.data.lessons.flatMap((lesson) => {
       const done = lessonProgress(s, fk.id, lesson.id).done;
       if (!done) return [];

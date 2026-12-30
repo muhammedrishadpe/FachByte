@@ -2,58 +2,19 @@
 import { Link, Navigate, useParams } from 'react-router';
 import { Bits } from '@/components/Bits';
 import { FkIcon } from '@/components/FkIcon';
-import { Check } from '@/components/Icons';
+import { LessonList } from '@/components/LessonList';
 import { TopicList } from '@/components/TopicList';
+import { useStartPractice } from '@/components/useStartPractice';
 import { getFk } from '@/content/catalog';
-import type { Lesson } from '@/content/types';
-import { isLater, isLessonDone, laterLessonKey, lessonProgress, nextLesson, topicStats } from '@/state/selectors';
-import type { LessonProgress } from '@/state/types';
+import { isLessonDone, nextLesson, topicStats } from '@/state/selectors';
 import { useData } from '@/state/store';
-import { useStartPractice } from './HomePage';
-
-interface ListProps {
-  fk: string;
-  lessons: Lesson[];
-  current?: string;
-  progress(lesson: string): LessonProgress;
-  withTopic?: Record<number, string>;
-}
-
-export function LessonList({ fk, lessons, current, progress, withTopic }: ListProps) {
-  const data = useData();
-  return (
-    <ol className="lessons">
-      {lessons.map((l, i) => {
-        const p = progress(l.id);
-        const cur = current === l.id;
-        const state = p.done ? 'done' : cur ? 'cur' : p.sec ? 'part' : '';
-        return (
-          <li key={l.id} className={state}>
-            <Link to={`/lernen/${fk}/${l.id}`}>
-              <span className="no">{p.done ? <Check /> : i + 1}</span>
-              <span className="tt">
-                <b>{l.title}</b>
-                <span>
-                  Themenkreis {l.tk}
-                  {withTopic ? `: ${withTopic[l.tk]}` : ''} · ca. {l.min} min
-                  {isLater(data, laterLessonKey(fk, l.id)) && <b className="later-tag"> · vorgemerkt</b>}
-                </span>
-              </span>
-              <span className="st">{p.done ? 'erledigt' : cur ? 'Als Nächstes' : p.sec ? 'begonnen' : ''}</span>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 export function FkPage() {
   const { fk = '' } = useParams();
   const data = useData();
   const startPractice = useStartPractice();
   const f = getFk(fk);
-  if (!f?.data) return <Navigate to="/lernen" replace />;
+  if (!f) return <Navigate to="/lernen" replace />;
   const d = f.data;
   const open = d.lessons.filter((l) => !isLessonDone(data, fk, l.id));
   const nextOpen = nextLesson(data, [f])?.lesson.id;
@@ -95,7 +56,7 @@ export function FkPage() {
       </section>
       <section className="band">
         <h2>Lektionen</h2>
-        <LessonList fk={fk} lessons={d.lessons} progress={(l) => lessonProgress(data, fk, l)} withTopic={d.tks} />
+        <LessonList fk={fk} lessons={d.lessons} withTopic={d.tks} />
       </section>
       <section className="band">
         <h2>Themenkreise</h2>

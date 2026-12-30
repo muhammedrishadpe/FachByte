@@ -1,11 +1,11 @@
 // Üben: Auswahl der Übungsart. Geübt wird nur, was in abgeschlossenen Lektionen gelernt wurde.
 import { Link } from 'react-router';
 import { PracticeIcon } from '@/components/Icons';
+import { useStartPractice } from '@/components/useStartPractice';
 import { allItems, dueItems, isLearned, laterList, scoreOf } from '@/state/selectors';
 import type { PracticeMode } from '@/state/session';
 import { useData } from '@/state/store';
 import { weeklyReview } from '@/state/weekly';
-import { useStartPractice } from './HomePage';
 
 export function PracticePage() {
   const data = useData();

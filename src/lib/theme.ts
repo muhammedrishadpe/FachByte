@@ -14,7 +14,7 @@ function load(): Theme {
 }
 
 /** Setzt das Farbschema auf der Seite. Die Farben selbst stehen in app.css (Schalter --light und --dark). */
-export function applyTheme(theme: Theme) {
+function applyTheme(theme: Theme) {
   if (theme === 'auto') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
 }

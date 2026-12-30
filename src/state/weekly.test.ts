@@ -6,7 +6,7 @@ import { blankState, sanitize, type LearnState } from './types';
 import { weeklyItems, weeklyReview } from './weekly';
 
 const SUNDAY = '2027-01-03';
-const all = FRAGENKOMPLEXE.flatMap((f) => f.data!.lessons.map((l) => lessonKey(f.id, l.id)));
+const all = FRAGENKOMPLEXE.flatMap((f) => f.data.lessons.map((l) => lessonKey(f.id, l.id)));
 const learned = (keys: string[], done = '2026-12-30'): LearnState => ({
   ...blankState(),
   lessons: Object.fromEntries(keys.map((k) => [k, { sec: 1, done }])),

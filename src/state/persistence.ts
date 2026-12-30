@@ -10,7 +10,7 @@ const LOCAL_KEY = 'ap1-state-v1';
 /** Geräte-Code und Kopie des früheren Live-Abgleichs. Wird nicht mehr gebraucht und beim Start gelöscht. */
 const OLD_SYNC_KEY = 'fachbyte-sync-v1';
 
-export function readLocal(): LearnState | null {
+function readLocal(): LearnState | null {
   try {
     const raw = localStorage.getItem(LOCAL_KEY);
     return raw ? sanitize(JSON.parse(raw)) : null;
@@ -19,7 +19,7 @@ export function readLocal(): LearnState | null {
   }
 }
 
-export function writeLocal(state: LearnState): boolean {
+function writeLocal(state: LearnState): boolean {
   try {
     localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
     return true;
@@ -36,7 +36,7 @@ function removeOldSync() {
   }
 }
 
-export function removeLocal() {
+function removeLocal() {
   try {
     localStorage.removeItem(LOCAL_KEY);
   } catch {

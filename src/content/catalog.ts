@@ -1,5 +1,5 @@
 // Aufbau nach dem IHK-Prüfungskatalog AP1 (AO 2020), Teil 1 „Einrichten eines IT-gestützten Arbeitsplatzes“.
-// Ein neuer Fragenkomplex: Datei in src/content anlegen, hier importieren und bei `data` eintragen.
+// Die Inhalte jedes Fragenkomplexes stehen in einer eigenen Datei und werden hier bei `data` eingetragen.
 import fk01 from './fk01';
 import fk02 from './fk02';
 import fk03 from './fk03';
@@ -18,9 +18,7 @@ export interface Fragenkomplex {
   lf: string;
   /** Farbton für die Farbcodierung (0–360) */
   hue: number;
-  /** geschätzte Lernminuten, solange es noch keine Inhalte gibt */
-  estimate: number;
-  data?: FkContent;
+  data: FkContent;
 }
 
 export const FRAGENKOMPLEXE: Fragenkomplex[] = [
@@ -31,7 +29,6 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Planen, Vorbereiten und Durchführen von Arbeitsaufgaben',
     lf: 'LF 1, 2, 3, 5, 6',
     hue: 28,
-    estimate: 200,
     data: fk01,
   },
   {
@@ -41,7 +38,6 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Informieren und Beraten von Kunden und Kundinnen',
     lf: 'LF 1, 2',
     hue: 330,
-    estimate: 150,
     data: fk02,
   },
   {
@@ -51,7 +47,6 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Beurteilen marktgängiger IT-Systeme und kundenspezifischer Lösungen',
     lf: 'LF 2, 3',
     hue: 222,
-    estimate: 300,
     data: fk03,
   },
   {
@@ -61,7 +56,6 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Entwickeln, Erstellen und Betreuen von IT-Lösungen',
     lf: 'LF 5',
     hue: 262,
-    estimate: 500,
     data: fk04,
   },
   {
@@ -71,7 +65,6 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Durchführen und Dokumentieren von qualitätssichernden Maßnahmen',
     lf: 'LF 3, 5, 6',
     hue: 170,
-    estimate: 215,
     data: fk05,
   },
   {
@@ -81,7 +74,6 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Umsetzen, Integrieren und Prüfen von Maßnahmen zur IT-Sicherheit und zum Datenschutz',
     lf: 'LF 4',
     hue: 0,
-    estimate: 405,
     data: fk06,
   },
   {
@@ -91,16 +83,8 @@ export const FRAGENKOMPLEXE: Fragenkomplex[] = [
     full: 'Erbringen der Leistungen und Auftragsabschluss',
     lf: 'LF 2, 3, 6, 7',
     hue: 45,
-    estimate: 355,
     data: fk07,
   },
 ];
 
 export const getFk = (id: string) => FRAGENKOMPLEXE.find((f) => f.id === id);
-
-/** Fragenkomplexe, deren Inhalte schon fertig sind */
-export const readyFks = () => FRAGENKOMPLEXE.filter((f): f is Fragenkomplex & { data: FkContent } => !!f.data);
-
-/** Lernminuten eines Fragenkomplexes (aus den Lektionen oder geschätzt) */
-export const fkMinutes = (f: Fragenkomplex) =>
-  f.data ? f.data.lessons.reduce((sum, l) => sum + l.min, 0) : f.estimate;

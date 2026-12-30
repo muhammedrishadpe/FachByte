@@ -135,14 +135,14 @@ function visit(node: Node, inHtml: boolean) {
 }
 
 /** Alles unterhalb von root übersetzen (nur wenn eine Übersetzung aktiv ist) */
-export function translateTree(root: Node) {
+function translateTree(root: Node) {
   if (!active()) return;
   const el = root.nodeType === Node.ELEMENT_NODE ? (root as Element) : root.parentElement;
   visit(root, !!el?.closest('[data-html]'));
 }
 
 /** Zurück zum deutschen Original */
-export function restoreOriginal() {
+function restoreOriginal() {
   generation++;
   for (const [node, { src, out }] of textNodes) if (node.nodeValue === out) node.nodeValue = src;
   for (const [el, { original, out }] of blocks) {

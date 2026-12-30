@@ -1,5 +1,5 @@
 // Abgeleitete Werte aus dem Lernstand: Fortschritt, fällige Aufgaben, Stärken, Lernplan.
-import { FRAGENKOMPLEXE, fkMinutes, getFk, readyFks, type Fragenkomplex } from '@/content/catalog';
+import { FRAGENKOMPLEXE, getFk, type Fragenkomplex } from '@/content/catalog';
 import { CALC, type CalcKind } from '@/content/calc';
 import type { Flashcard, Lesson, PoolQuestion } from '@/content/types';
 import { addDays, isIsoDate, today } from '@/lib/dates';
@@ -37,14 +37,14 @@ export function itemsOf(fkId: string): {
 }
 
 export const allItems = (): StudyItem[] =>
-  readyFks().flatMap((f) => {
+  FRAGENKOMPLEXE.flatMap((f) => {
     const { questions, cards } = itemsOf(f.id);
     return [...questions, ...cards];
   });
 
 /** Lektion, zu der eine Aufgabe oder Karte gehört */
 export function lessonOfItem(fkId: string, itemId: string): string | null {
-  const map = getFk(fkId)?.data?.map ?? {};
+  const map = getFk(fkId)?.data.map ?? {};
   return Object.keys(map).find((l) => map[l].includes(itemId)) ?? null;
 }
 
@@ -58,14 +58,13 @@ export function isLearned(s: LearnState, item: StudyItem): boolean {
   return lesson ? isLessonDone(s, item.fk, lesson) : false;
 }
 
-/** Fester Gesamtpunktestand über alle vorhandenen Lektionen und Aufgaben */
+/** Fester Gesamtpunktestand über alle Lektionen und Aufgaben */
 export function catalogScore(s: LearnState) {
-  const fks = readyFks();
-  const lessons = fks.flatMap((f) => f.data.lessons.map((l) => ({ done: isLessonDone(s, f.id, l.id) })));
-  const tasks = fks.flatMap((f) =>
+  const lessons = FRAGENKOMPLEXE.flatMap((f) => f.data.lessons.map((l) => ({ done: isLessonDone(s, f.id, l.id) })));
+  const tasks = FRAGENKOMPLEXE.flatMap((f) =>
     itemsOf(f.id).questions.map((q) => ({ lv: q.lv, solved: !!s.answers[q.key]?.h.includes(1) })),
   );
-  return { ...catalogPoints(lessons, tasks), fksReady: fks.length, fksTotal: FRAGENKOMPLEXE.length };
+  return catalogPoints(lessons, tasks);
 }
 
 export const dueItems = (s: LearnState) => allItems().filter((i) => isDue(s.srs[i.key]));
@@ -81,7 +80,7 @@ export interface TopicStats {
 }
 
 export function topicStats(s: LearnState): TopicStats[] {
-  return readyFks().flatMap((f) =>
+  return FRAGENKOMPLEXE.flatMap((f) =>
     Object.entries(f.data.tks).map(([tk, name]) => {
       const scores = itemsOf(f.id)
         .questions.filter((q) => q.tk === +tk)
@@ -113,7 +112,7 @@ export interface LaterList {
 
 /** Alles Vorgemerkte in Katalog-Reihenfolge. Einträge ohne passenden Inhalt werden übergangen. */
 export function laterList(s: LearnState): LaterList {
-  const lessons = readyFks().flatMap((f) =>
+  const lessons = FRAGENKOMPLEXE.flatMap((f) =>
     f.data.lessons
       .map((lesson) => ({ key: laterLessonKey(f.id, lesson.id), fk: f, lesson }))
       .filter((x) => isLater(s, x.key)),
@@ -129,7 +128,7 @@ export function laterList(s: LearnState): LaterList {
  */
 export function nextLesson(s: LearnState, fks: Fragenkomplex[] = FRAGENKOMPLEXE) {
   const open = fks.flatMap((fk) =>
-    (fk.data?.lessons ?? []).filter((l) => !isLessonDone(s, fk.id, l.id)).map((lesson) => ({ fk, lesson })),
+    fk.data.lessons.filter((l) => !isLessonDone(s, fk.id, l.id)).map((lesson) => ({ fk, lesson })),
   );
   return open.find((x) => !isLater(s, laterLessonKey(x.fk.id, x.lesson.id))) ?? open[0] ?? null;
 }
@@ -157,9 +156,7 @@ export function openMinutes(s: LearnState): Record<string, number> {
   return Object.fromEntries(
     FRAGENKOMPLEXE.map((f) => [
       f.id,
-      f.data
-        ? f.data.lessons.filter((l) => !isLessonDone(s, f.id, l.id)).reduce((sum, l) => sum + l.min, 0)
-        : fkMinutes(f),
+      f.data.lessons.filter((l) => !isLessonDone(s, f.id, l.id)).reduce((sum, l) => sum + l.min, 0),
     ]),
   );
 }

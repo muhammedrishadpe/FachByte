@@ -3,7 +3,7 @@
 // Ausgangssprache ist immer Deutsch, denn die Prüfung ist auf Deutsch.
 import { create } from 'zustand';
 
-export const SOURCE_LANG = 'de';
+const SOURCE_LANG = 'de';
 
 /** Sprachen in der Auswahl. Ob eine davon direkt geht, entscheidet der Browser. */
 export const LANGUAGES = [
@@ -167,7 +167,7 @@ async function translateNow(text: string): Promise<string> {
  * Gibt die Übersetzung zurück, wenn sie schon da ist, sonst den deutschen Text.
  * Fehlende Übersetzungen werden im Hintergrund geholt (nacheinander, wie es die API verlangt).
  */
-export function translateText(text: string, onReady?: () => void): string {
+function translateText(text: string, onReady?: () => void): string {
   if (useI18n.getState().status !== 'on' || !/\p{L}{2,}/u.test(text)) return text;
   const hit = cache.get(text);
   if (hit !== undefined) return hit;

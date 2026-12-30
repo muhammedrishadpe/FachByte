@@ -1,12 +1,13 @@
 // Startseite: Countdown zur Prüfung, was heute dran ist, Fortschritt, Stärken und Schwächen
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { Bits } from '@/components/Bits';
 import { Bar } from '@/components/Bar';
 import { Countdown } from '@/components/Countdown';
 import { HeroArt, Ring, WeekChart } from '@/components/Dashboard';
 import { FkIcon } from '@/components/FkIcon';
 import { TopicList } from '@/components/TopicList';
-import { FRAGENKOMPLEXE, readyFks } from '@/content/catalog';
+import { useStartPractice } from '@/components/useStartPractice';
+import { FRAGENKOMPLEXE } from '@/content/catalog';
 import { formatDate, formatLong, formatShort, today, WEEKDAYS } from '@/lib/dates';
 import { isLearnDay } from '@/lib/plan';
 import { streak, XP } from '@/lib/progress';
@@ -21,24 +22,9 @@ import {
   settingsOf,
   topicStats,
 } from '@/state/selectors';
-import { buildSession, useSession, type PracticeMode } from '@/state/session';
-import { useData, useStore } from '@/state/store';
+import { useData } from '@/state/store';
 import { useUi } from '@/state/ui';
 import { weeklyReview, type WeeklyReview } from '@/state/weekly';
-
-/** Übung starten und zur Übungsseite wechseln */
-export function useStartPractice() {
-  const navigate = useNavigate();
-  return (mode: PracticeMode, fk?: string, lesson?: string) => {
-    const session = buildSession(mode, fk, lesson);
-    if (!session)
-      return useStore
-        .getState()
-        .toast(mode === 'due' ? 'Gerade ist nichts fällig.' : 'Schließe zuerst eine Lektion ab.');
-    useSession.setState({ session });
-    navigate('/ueben/sitzung');
-  };
-}
 
 export function HomePage() {
   const data = useData();
@@ -66,11 +52,10 @@ export function HomePage() {
     .reverse()
     .filter((x) => x.value! >= 0.8);
   const editSettings = () => useUi.getState().openDialog('settings');
-  const lessons = readyFks().flatMap((f) => f.data.lessons.map((l) => isLessonDone(data, f.id, l.id)));
+  const lessons = FRAGENKOMPLEXE.flatMap((f) => f.data.lessons.map((l) => isLessonDone(data, f.id, l.id)));
   const lessonsDone = lessons.filter(Boolean).length;
   const score = catalogScore(data);
-  const status = (p: number, ready: boolean) =>
-    !ready ? ['soon', 'bald'] : p >= 1 ? ['done', 'erledigt'] : p > 0 ? ['run', 'läuft'] : ['open', 'offen'];
+  const status = (p: number) => (p >= 1 ? ['done', 'erledigt'] : p > 0 ? ['run', 'läuft'] : ['open', 'offen']);
 
   return (
     <>
@@ -155,8 +140,8 @@ export function HomePage() {
             </Link>
           ) : (
             <div className="task">
-              <b>Alle verfügbaren Lektionen erledigt.</b>
-              <span className="m">Übe und wiederhole, bis neue Inhalte da sind.</span>
+              <b>Alle Lektionen erledigt.</b>
+              <span className="m">Übe und wiederhole jetzt bis zur Prüfung.</span>
             </div>
           )}
           {review.open.length > 0 && !reviewFirst && <WeeklyTask week={review} />}
@@ -199,9 +184,9 @@ export function HomePage() {
         </p>
         <div className="board">
           {FRAGENKOMPLEXE.map((f) => {
-            const [key, label] = status(fkProgress(data, f.id), !!f.data);
+            const [key, label] = status(fkProgress(data, f.id));
             return (
-              <Link key={f.id} className="lane" to={f.data ? `/lernen/${f.id}` : '/lernen'}>
+              <Link key={f.id} className="lane" to={`/lernen/${f.id}`}>
                 <FkIcon fk={f.id} hue={f.hue} size="sm" />
                 <span className="nm">
                   <span className="nr">{f.nr}</span> {f.title}

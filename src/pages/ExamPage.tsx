@@ -1,7 +1,7 @@
 // Prüfung: Auswahl der Mini-Prüfungen und bisherige Ergebnisse
 import { useNavigate } from 'react-router';
 import { FkIcon } from '@/components/FkIcon';
-import { readyFks } from '@/content/catalog';
+import { FRAGENKOMPLEXE } from '@/content/catalog';
 import { formatDate } from '@/lib/dates';
 import { EXAM_MINUTES, EXAM_QUESTIONS } from '@/lib/exam';
 import { ihkGrade } from '@/lib/progress';
@@ -21,7 +21,7 @@ export function ExamPage() {
           sind eigene Übungsaufgaben im IHK-Stil.
         </p>
         <div className="tiles">
-          {readyFks().map((f) => (
+          {FRAGENKOMPLEXE.map((f) => (
             <button key={f.id} type="button" className="tile" onClick={() => navigate(`/pruefung/${f.id}`)}>
               <FkIcon fk={f.id} hue={f.hue} />
               <b>
@@ -33,11 +33,6 @@ export function ExamPage() {
               <span className="n">Bestanden ab 50 %</span>
             </button>
           ))}
-          <div className="tile off" aria-disabled="true">
-            <b>Gesamtsimulation AP1</b>
-            <span>90 Minuten, alle 7 Fragenkomplexe</span>
-            <span className="n">Wird freigeschaltet, sobald alle Fragenkomplexe fertig sind</span>
-          </div>
         </div>
       </section>
       {results.length > 0 && (

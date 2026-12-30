@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function Bits({ data, fk, next, fresh }: Props) {
-  const lessons = fk.data?.lessons ?? [];
+  const lessons = fk.data.lessons;
   const done = lessons.filter((l) => lessonProgress(data, fk.id, l.id).done).length;
   return (
     <span className="bits" role="img" aria-label={`${done} von ${lessons.length} Lektionen erledigt`}>

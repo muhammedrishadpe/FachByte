@@ -4,7 +4,7 @@ import type { TopicStats } from '@/state/selectors';
 
 const pillClass = { offen: '', schwach: 'w', mittel: 'm', stark: 'g' } as const;
 
-export function TopicRow({ t }: { t: TopicStats }) {
+function TopicRow({ t }: { t: TopicStats }) {
   const label = strengthOf(t.value);
   return (
     <li>

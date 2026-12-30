@@ -7,7 +7,6 @@ import { Html } from '@/components/Html';
 import { QuestionCard } from '@/components/QuestionCard';
 import { ScorePanel } from '@/components/ScorePanel';
 import { getFk, type Fragenkomplex } from '@/content/catalog';
-import type { FkContent } from '@/content/types';
 import { today } from '@/lib/dates';
 import { EXAM_MINUTES, pickExamQuestions } from '@/lib/exam';
 import { solutionText } from '@/lib/grading';
@@ -17,16 +16,14 @@ import { saveExamResult } from '@/state/actions';
 import { itemsOf } from '@/state/selectors';
 import type { ExamResult } from '@/state/types';
 
-type ReadyFk = Fragenkomplex & { data: FkContent };
-
 export function ExamRun() {
   const { fk = '' } = useParams();
   const f = getFk(fk);
-  if (!f?.data) return <Navigate to="/pruefung" replace />;
-  return <Exam key={fk} f={f as ReadyFk} />;
+  if (!f) return <Navigate to="/pruefung" replace />;
+  return <Exam key={fk} f={f} />;
 }
 
-function Exam({ f }: { f: ReadyFk }) {
+function Exam({ f }: { f: Fragenkomplex }) {
   const [items] = useState(() => pickExamQuestions(itemsOf(f.id).questions));
   const [end] = useState(() => Date.now() + EXAM_MINUTES * 60_000);
   const [index, setIndex] = useState(0);
@@ -181,7 +178,7 @@ function Exam({ f }: { f: ReadyFk }) {
 }
 
 interface ResultProps {
-  f: ReadyFk;
+  f: Fragenkomplex;
   name: string;
   result: ExamResult;
   items: ReturnType<typeof itemsOf>['questions'];

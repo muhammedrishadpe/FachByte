@@ -16,8 +16,7 @@ import { weeklyReview } from '@/state/weekly';
 
 export function PlanPage() {
   const data = useData();
-  // Nur was hier gerade getippt wird und noch ungültig ist. Sonst gilt immer der gespeicherte Stand,
-  // damit eine Änderung von einem anderen Gerät ankommt und nicht wieder überschrieben wird.
+  // Nur Eingaben, die noch ungültig sind. Gültige werden sofort gespeichert, dann gilt der gespeicherte Stand.
   const [draft, setDraft] = useState<Settings | null>(null);
   const [savedAt, setSavedAt] = useState(0);
   const value = draft ?? settingsOf(data);
