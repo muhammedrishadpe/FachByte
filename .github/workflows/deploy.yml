@@ -3,7 +3,7 @@ name: Testen und veröffentlichen
 
 on:
   push:
-    branches: [main, react-app]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -24,10 +24,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm run format:check
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - name: Browser-Test (alle Seiten und Aufgaben)
+      - name: Browser-Tests (alle Seiten und Aufgaben)
         run: npm run test:e2e
         env:
           CHROME_PATH: /usr/bin/google-chrome
