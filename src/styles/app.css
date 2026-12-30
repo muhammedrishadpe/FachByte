@@ -1276,8 +1276,7 @@
       z-index: 20;
     }
     .brand,
-    .save,
-    .legal-link {
+    .save {
       display: none;
     }
     .nav {
@@ -2215,12 +2214,28 @@
     color: var(--acc);
     text-decoration: underline;
   }
-  .legal-link {
-    display: block;
-    margin-top: 6px;
+  .legal address {
+    margin-bottom: 1em;
+    font-style: normal;
+    line-height: 1.6;
+  }
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 6px 0 0;
     font-size: 12px;
     color: var(--ink2);
+  }
+  .legal-links a {
+    color: inherit;
     text-decoration: underline;
+  }
+  .dlg .legal-links {
+    margin-top: 20px;
+  }
+  .legal-links.page-end {
+    display: none;
   }
 }
 
@@ -2253,7 +2268,7 @@
     color: #4b23a8;
   }
   .side .save,
-  .side .legal-link {
+  .side .legal-links {
     color: var(--onside);
   }
   .side select {
@@ -2639,9 +2654,14 @@
 /* Handy: sieben Menüpunkte nebeneinander, ohne Überlappung */
 @layer components {
   @media (max-width: 900px) {
-    .side .legal-link,
+    .side .legal-links,
     .side .theme-switch {
       display: none;
+    }
+    .legal-links.page-end {
+      display: flex;
+      padding: 24px 16px;
+      font-size: 14px;
     }
     .nav {
       gap: 0;

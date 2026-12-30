@@ -6,6 +6,7 @@ import { useUi } from '@/state/ui';
 import { Logo, NavIcon } from './Icons';
 import { LanguageDialog } from './LanguageDialog';
 import { LanguagePicker } from './LanguagePicker';
+import { isLegalPage, LegalLinks } from './LegalLinks';
 import { ThemeSwitch, ThemeToggle } from './ThemeSwitch';
 import { ScoreBadge } from './ScoreBadge';
 import { SettingsDialog } from './SettingsDialog';
@@ -30,8 +31,9 @@ const SAVE_TEXT = {
 
 export function Layout() {
   const where = useStore((s) => s.where);
-  const dialog = useUi((s) => s.dialog);
   const { pathname } = useLocation();
+  const openDialog = useUi((s) => s.dialog);
+  const dialog = isLegalPage(pathname) ? null : openDialog;
   const main = useRef<HTMLElement>(null);
 
   // Bei Seitenwechsel nach oben und Fokus auf den Inhalt (für Tastatur und Screenreader)
@@ -71,12 +73,11 @@ export function Layout() {
             {SAVE_TEXT[where]}
           </span>
         </Link>
-        <Link className="legal-link" to="/datenschutz">
-          Datenschutz und Lizenzen
-        </Link>
+        <LegalLinks />
       </aside>
       <main id="inhalt" className="main" ref={main} tabIndex={-1}>
         <Outlet />
+        <LegalLinks className="page-end" />
       </main>
       <Toasts />
       {dialog === 'language' && <LanguageDialog />}

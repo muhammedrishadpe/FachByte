@@ -5,6 +5,7 @@ import { settingsError, settingsOf } from '@/state/selectors';
 import { useData } from '@/state/store';
 import { useUi } from '@/state/ui';
 import { Dialog } from './Dialog';
+import { LegalLinks } from './LegalLinks';
 import { PlanSummary, SettingsFields } from './SettingsForm';
 
 export function SettingsDialog() {
@@ -41,6 +42,7 @@ export function SettingsDialog() {
           )}
         </div>
       </form>
+      <LegalLinks />
     </Dialog>
   );
 }

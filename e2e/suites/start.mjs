@@ -11,6 +11,13 @@ export default async function ({ newPage, check }) {
     const box = await p.$eval('dialog[open]', (e) => e.getBoundingClientRect().toJSON());
     check(Math.abs(box.x + box.width / 2 - 640) < 2 && box.y > 100, 'Fenster steht mittig auf dem Bildschirm');
     check((await p.$$eval('dialog[open] option', (o) => o.length)) >= 40, 'mindestens 40 Sprachen auswählbar');
+    await clickText(p, 'Impressum', 'dialog[open]');
+    check(
+      (await text(p, '.main h1')) === 'Impressum' && !(await p.$('dialog[open]')),
+      'Impressum ist schon vor der ersten Einstellung lesbar',
+    );
+    await go(p, '/');
+    check(!!(await p.$('dialog[open]')), 'danach erscheint das Sprachfenster wieder');
     await p.select('dialog[open] select', 'de');
     await clickText(p, 'Weiter · Continue');
     await sleep(150);

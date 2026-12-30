@@ -31,7 +31,7 @@ Sicherheitslücken bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 **Konventionen:** Bezeichner im Code sind auf Englisch, Fachbegriffe der Prüfung, Kommentare und Texte in der App auf Deutsch. Fachlogik gehört nach `src/lib` und bekommt einen Unit-Test. Ändern sich Aufbau, Speicherung oder Sicherheit, passe auch die Architekturdokumentation an.
 
-**Eigene Kopie veröffentlichen?** Passe die Datenschutzseite an (`src/pages/PrivacyPage.tsx`), denn für deine Kopie bist du verantwortlich.
+**Eigene Kopie veröffentlichen?** Ersetze die Angaben im Impressum (`src/pages/ImprintPage.tsx`) und auf der Datenschutzseite (`src/pages/PrivacyPage.tsx`) durch deine eigenen, denn für deine Kopie bist du verantwortlich.
 
 ## Urheberrecht
 
