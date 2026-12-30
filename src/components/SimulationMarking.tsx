@@ -28,11 +28,11 @@ export function SimulationMarking({ sim, attempt }: { sim: Simulation; attempt: 
 
   return (
     <section className="band sess">
+      <h1>{simName(sim)} bewerten</h1>
       <div className="sbar sim-bar">
-        <b>Bewerten</b>
-        <span aria-live="polite">
+        <b aria-live="polite">
           {total} / {simMax(sim)} Punkte
-        </span>
+        </b>
         <button type="button" className="btn sm" onClick={finish}>
           Ergebnis anzeigen
         </button>
@@ -42,7 +42,7 @@ export function SimulationMarking({ sim, attempt }: { sim: Simulation; attempt: 
           </p>
         )}
       </div>
-      <p className="lead">
+      <p className="lead mt-4">
         Vergleiche deine Antworten mit der Musterlösung und vergib die Punkte. Sei streng: Punkte gibt es nur für das,
         was du wirklich aufgeschrieben hast. Andere richtige Antworten zählen auch.
       </p>

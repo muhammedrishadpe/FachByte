@@ -3503,6 +3503,9 @@
       font-size: 16px;
     }
   }
+  h1 + .sim-bar {
+    margin-top: 0;
+  }
   @media (max-width: 600px) {
     .sim-word {
       position: absolute;
