@@ -13,8 +13,18 @@ export function PrivacyPage() {
 
         <h2>Verantwortlich</h2>
         <p>
-          Betreiber dieser privaten, nicht kommerziellen Lernseite ist der Inhaber des GitHub-Kontos{' '}
-          <span translate="no">muhammedrishadpe</span>. Kontakt über GitHub.
+          Verantwortlich für diese private, nicht kommerzielle Lernseite ist <span translate="no">Rishad</span> (GitHub:{' '}
+          <span translate="no">muhammedrishadpe</span>).
+        </p>
+        <p>
+          E-Mail:{' '}
+          <a href="mailto:m.rishad.pe@gmail.com" translate="no">
+            m.rishad.pe@gmail.com
+          </a>
+        </p>
+        <p>
+          Schreibst du eine E-Mail, wird deine Nachricht nur verwendet, um dir zu antworten (Art. 6 Abs. 1 lit. f
+          DSGVO), und danach gelöscht. Das Postfach liegt bei Gmail (Google).
         </p>
 
         <h2>Hosting bei GitHub Pages</h2>
@@ -70,9 +80,9 @@ export function PrivacyPage() {
         <h2>Deine Rechte</h2>
         <p>
           Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch (Art.
-          15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Der Betreiber
-          speichert keine Daten über dich. Du kannst deinen Lernstand selbst einsehen (Profil → Meine Daten anzeigen)
-          und löschen.
+          15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Außer einer
+          E-Mail, die du selbst schickst, erhält der Betreiber keine Daten über dich. Du kannst deinen Lernstand selbst
+          einsehen (Profil → Meine Daten anzeigen) und löschen.
         </p>
       </section>
 
