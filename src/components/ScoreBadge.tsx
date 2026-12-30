@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import { today } from '@/lib/dates';
 import { streak, XP } from '@/lib/progress';
 import { catalogScore } from '@/state/selectors';
-import { useData } from '@/state/store';
+import { useData, useStore } from '@/state/store';
 import { Bar } from './Bar';
 
 /** Wie lange „+N“ nach neuen Punkten sichtbar bleibt */
@@ -17,7 +17,10 @@ export function ScoreBadge() {
   const xpToday = data.xpDay[today()] ?? 0;
   const days = streak(data.days);
   const score = catalogScore(data);
-  const gain = useGain(score.earned);
+  const gain = useGain(
+    score.earned,
+    useStore((s) => s.ready),
+  );
   const goalReached = xpToday >= XP.dailyGoal;
   const fmt = (n: number) => n.toLocaleString('de-DE');
 
@@ -39,11 +42,6 @@ export function ScoreBadge() {
         )}
       </span>
       <Bar className="sb-total" value={score.max ? score.earned / score.max : 0} label="Gesamtpunkte" />
-      {score.fksReady < score.fksTotal && (
-        <span className="sb-note">
-          aus {score.fksReady} von {score.fksTotal} Fragenkomplexen, wächst mit neuen Inhalten
-        </span>
-      )}
       <span className="sb-goal">
         <span className="sb-row">
           <span>Heute</span>
@@ -63,17 +61,18 @@ export function ScoreBadge() {
   );
 }
 
-/** Merkt sich, um wie viel die Punkte zuletzt gestiegen sind, für kurze Zeit */
-function useGain(xp: number) {
-  const last = useRef(xp);
+/** Um wie viel die Punkte gerade gestiegen sind, für kurze Zeit. Das Laden des Lernstands zählt nicht. */
+function useGain(points: number, ready: boolean) {
+  const last = useRef<number | null>(null);
   const [gain, setGain] = useState(0);
   useEffect(() => {
-    const diff = xp - last.current;
-    last.current = xp;
+    if (!ready) return;
+    const diff = points - (last.current ?? points);
+    last.current = points;
     if (diff <= 0) return;
     setGain(diff);
     const timer = setTimeout(() => setGain(0), GAIN_MS);
     return () => clearTimeout(timer);
-  }, [xp]);
+  }, [points, ready]);
   return gain;
 }

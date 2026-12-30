@@ -1,19 +1,29 @@
 {
   "name": "fachbyte",
-  "private": true,
-  "license": "(MIT AND CC-BY-SA-4.0)",
   "version": "2.0.0",
-  "type": "module",
+  "private": true,
   "description": "Lernplattform für die IHK-Abschlussprüfung Teil 1 (AP1) der IT-Berufe",
+  "homepage": "https://muhammedrishadpe.github.io/FachByte/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhammedrishadpe/FachByte.git"
+  },
+  "bugs": "https://github.com/muhammedrishadpe/FachByte/issues",
+  "license": "(MIT AND CC-BY-SA-4.0)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "node scripts/licenses.mjs && tsc -b && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:e2e": "node e2e/run.mjs",
     "build:artifact": "node scripts/licenses.mjs && tsc -b && ARTIFACT=1 vite build --outDir dist-artifact",
+    "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "node e2e/run.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -36,7 +36,7 @@ export function LanguagePicker() {
   );
 }
 
-export function LanguageStatus() {
+function LanguageStatus() {
   const { lang, status, progress } = useI18n();
   if (status === 'off') return null;
   return (

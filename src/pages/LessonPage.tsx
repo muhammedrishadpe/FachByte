@@ -7,22 +7,22 @@ import { Html } from '@/components/Html';
 import { LaterButton } from '@/components/LaterButton';
 import { LessonBody } from '@/components/LessonBody';
 import { QuestionCard } from '@/components/QuestionCard';
+import { useStartPractice } from '@/components/useStartPractice';
 import { getFk, type Fragenkomplex } from '@/content/catalog';
-import type { FkContent, Lesson } from '@/content/types';
+import type { Lesson } from '@/content/types';
 import { answerSectionCheck, completeLesson, unlockSection } from '@/state/actions';
 import { laterLessonKey, lessonProgress } from '@/state/selectors';
 import { useData, useStore } from '@/state/store';
-import { useStartPractice } from './HomePage';
 
 export function LessonPage() {
   const { fk = '', lesson = '' } = useParams();
   const f = getFk(fk);
-  const l = f?.data?.lessons.find((x) => x.id === lesson);
-  if (!f?.data || !l) return <Navigate to={f?.data ? `/lernen/${fk}` : '/lernen'} replace />;
-  return <LessonView key={`${fk}/${lesson}`} f={f as Fragenkomplex & { data: FkContent }} l={l} />;
+  const l = f?.data.lessons.find((x) => x.id === lesson);
+  if (!f || !l) return <Navigate to={f ? `/lernen/${fk}` : '/lernen'} replace />;
+  return <LessonView key={`${fk}/${lesson}`} f={f} l={l} />;
 }
 
-function LessonView({ f, l }: { f: Fragenkomplex & { data: FkContent }; l: Lesson }) {
+function LessonView({ f, l }: { f: Fragenkomplex; l: Lesson }) {
   const data = useData();
   const progress = lessonProgress(data, f.id, l.id);
   const n = l.sections.length;
@@ -43,7 +43,7 @@ function LessonView({ f, l }: { f: Fragenkomplex & { data: FkContent }; l: Lesso
   }, [open]);
 
   const onCheck = (i: number, ok: boolean) => {
-    const repeat = i < open && !answered[i] ? true : false;
+    const repeat = i < open && !answered[i];
     answerSectionCheck(ok, repeat);
     if (!repeat) setAnswered((a) => ({ ...a, [i]: true }));
   };

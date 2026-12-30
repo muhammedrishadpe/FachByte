@@ -2,10 +2,10 @@
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { Bookmark } from '@/components/Icons';
+import { useStartPractice } from '@/components/useStartPractice';
 import { toggleLater } from '@/state/actions';
 import { laterList } from '@/state/selectors';
 import { useData } from '@/state/store';
-import { useStartPractice } from './HomePage';
 
 /** Aufgabentext ohne Formatierung, für die kurze Vorschau. Der Inhalt stammt aus den eigenen Lerninhalten. */
 function plainText(html: string): string {

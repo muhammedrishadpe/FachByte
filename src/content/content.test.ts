@@ -1,6 +1,6 @@
 // Prüft alle Lerninhalte auf Fehler: Lösungen gültig, jede Aufgabe einer Lektion zugeordnet, nichts doppelt.
 import { describe, expect, it } from 'vitest';
-import { readyFks } from './catalog';
+import { FRAGENKOMPLEXE } from './catalog';
 import { recapOf } from './recap';
 import type { Question } from './types';
 
@@ -22,7 +22,7 @@ function validQuestion(q: Question): string | null {
   }
 }
 
-for (const f of readyFks()) {
+for (const f of FRAGENKOMPLEXE) {
   describe(`Inhalte ${f.id}`, () => {
     const d = f.data;
     it('Aufgaben und Kontrollfragen sind gültig', () => {
@@ -69,7 +69,7 @@ for (const f of readyFks()) {
 
 describe('Inhalte aller Fragenkomplexe', () => {
   it('Jeder Aufgabentext kommt nur einmal vor (sonst sind Aufgaben nicht unterscheidbar)', () => {
-    const texts = readyFks().flatMap((f) => [
+    const texts = FRAGENKOMPLEXE.flatMap((f) => [
       ...f.data.questions.map((q) => q.q),
       ...f.data.lessons.flatMap((l) => l.sections.flatMap((s) => (s.check ? [s.check.q] : []))),
     ]);

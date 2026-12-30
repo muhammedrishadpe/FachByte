@@ -1,8 +1,8 @@
 // Punkte für Aufgaben, wie in der Prüfung: schwerere Aufgaben bringen mehr Punkte.
 // Richtig = volle Punktzahl, falsch = 0 Punkte. Karteikarten zählen 1 Punkt, wenn gewusst.
 
-export const POINTS_BY_LEVEL: Record<number, number> = { 1: 1, 2: 2, 3: 3 };
-export const CARD_POINTS = 1;
+const POINTS_BY_LEVEL: Record<number, number> = { 1: 1, 2: 2, 3: 3 };
+const CARD_POINTS = 1;
 
 /** Höchstpunktzahl einer Aufgabe (mit Niveau lv) oder Karteikarte (ohne Niveau) */
 export function maxPoints(item: object): number {

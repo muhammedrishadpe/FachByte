@@ -31,7 +31,7 @@ export interface PracticeSession {
   answeredKey?: string;
 }
 
-export const PRACTICE_TITLES: Record<PracticeMode, string> = {
+const PRACTICE_TITLES: Record<PracticeMode, string> = {
   due: 'Wiederholung',
   mix: 'Aufgabenmix',
   cards: 'Karteikarten',
@@ -90,7 +90,7 @@ export function buildSession(mode: PracticeMode, fk?: string, lesson?: string): 
       );
       break;
     case 'lesson': {
-      const ids = (fk && lesson && getFk(fk)?.data?.map[lesson]) || [];
+      const ids = (fk && lesson && getFk(fk)?.data.map[lesson]) || [];
       items = shuffle(pool.filter((i) => i.kind === 'q' && ids.includes(i.id))).sort((a, b) => lv(a) - lv(b));
       break;
     }

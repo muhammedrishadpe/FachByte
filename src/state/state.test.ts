@@ -70,7 +70,7 @@ describe('Merkliste', () => {
     const later = { [laterLessonKey(fk.id, l1.id)]: D };
     expect(nextLesson({ ...blankState(), later })?.lesson.id).toBe(l2.id);
     const lessons = Object.fromEntries(
-      FRAGENKOMPLEXE.flatMap((f) => f.data!.lessons.map((l) => [lessonKey(f.id, l.id), { sec: 1, done: D }])),
+      FRAGENKOMPLEXE.flatMap((f) => f.data.lessons.map((l) => [lessonKey(f.id, l.id), { sec: 1, done: D }])),
     );
     delete lessons[lessonKey(fk.id, l1.id)];
     expect(nextLesson({ ...blankState(), later, lessons })?.lesson.id).toBe(l1.id);

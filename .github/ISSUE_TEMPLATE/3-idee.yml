@@ -1,0 +1,14 @@
+name: Idee
+description: Ein Vorschlag für FachByte.
+title: 'Idee: '
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Was wünschst du dir?
+    validations:
+      required: true
+  - type: textarea
+    id: nutzen
+    attributes:
+      label: Wobei hilft es beim Lernen?

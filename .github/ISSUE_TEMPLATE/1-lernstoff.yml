@@ -1,0 +1,25 @@
+name: Fehler im Lernstoff
+description: Eine Erklärung, Aufgabe oder Lösung ist falsch oder missverständlich.
+title: 'Lernstoff: '
+body:
+  - type: markdown
+    attributes:
+      value: Issues sind öffentlich. Bitte keine persönlichen Daten und keine Original-Prüfungsaufgaben eintragen.
+  - type: input
+    id: ort
+    attributes:
+      label: Wo?
+      description: Lektion oder Aufgabe, am besten der Titel oder der genaue Text
+    validations:
+      required: true
+  - type: textarea
+    id: fehler
+    attributes:
+      label: Was ist falsch, und was wäre richtig?
+    validations:
+      required: true
+  - type: input
+    id: quelle
+    attributes:
+      label: Quelle
+      description: Zum Beispiel ein Gesetz, eine Norm oder die Seite des Herstellers

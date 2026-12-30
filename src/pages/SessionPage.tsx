@@ -7,7 +7,7 @@ import { LaterButton } from '@/components/LaterButton';
 import { QuestionCard } from '@/components/QuestionCard';
 import { RecapPoints } from '@/components/RecapPoints';
 import { ScorePanel } from '@/components/ScorePanel';
-import { getFk, readyFks } from '@/content/catalog';
+import { FRAGENKOMPLEXE, getFk } from '@/content/catalog';
 import { recapOf } from '@/content/recap';
 import { earnedPoints, totalPoints } from '@/lib/points';
 import type { Grade } from '@/lib/srs';
@@ -95,13 +95,7 @@ export function SessionPage() {
         {mode === 'weekly' && <MissedLessons items={missed} />}
         <div className="row">
           {mode === 'weekly' && missed.length > 0 && (
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                startRetry(missed);
-              }}
-            >
+            <button type="button" className="btn" onClick={() => startRetry(missed)}>
               {missed.length === 1 ? 'Den Fehler noch einmal üben' : `${missed.length} Fehler noch einmal üben`}
             </button>
           )}
@@ -192,7 +186,7 @@ export function SessionPage() {
 function Recap({ lessonKey, last, onNext }: { lessonKey: string; last: boolean; onNext(): void }) {
   const [fkId, lessonId] = lessonKey.split(':');
   const fk = getFk(fkId)!;
-  const lesson = fk.data!.lessons.find((l) => l.id === lessonId)!;
+  const lesson = fk.data.lessons.find((l) => l.id === lessonId)!;
   const recap = recapOf(lessonKey);
   const [open, setOpen] = useState(0);
   const done = open >= lesson.sections.length;
@@ -248,7 +242,7 @@ function Recap({ lessonKey, last, onNext }: { lessonKey: string; last: boolean; 
 
 /** Nach dem Wiederholungstag: Welche Lektionen sitzen noch nicht? */
 function MissedLessons({ items }: { items: StudyItem[] }) {
-  const lessons = readyFks().flatMap((fk) =>
+  const lessons = FRAGENKOMPLEXE.flatMap((fk) =>
     fk.data.lessons
       .filter((l) => items.some((i) => i.fk === fk.id && lessonOfItem(fk.id, i.id) === l.id))
       .map((lesson) => ({ fk, lesson })),
@@ -274,7 +268,7 @@ function Meta({ item }: { item: StudyItem }) {
   const f = getFk(item.fk)!;
   return (
     <p className="meta">
-      {f.nr}.{item.tk} · {f.data?.tks[item.tk]}
+      {f.nr}.{item.tk} · {f.data.tks[item.tk]}
     </p>
   );
 }
