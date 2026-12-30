@@ -1,8 +1,10 @@
 // Alle Änderungen am Lernstand an einem Ort. Komponenten rufen nur diese Funktionen auf.
 import { getFk } from '@/content/catalog';
+import type { Simulation } from '@/content/types';
 import { today } from '@/lib/dates';
 import { XP, withAnswer } from '@/lib/progress';
 import { review, type Grade } from '@/lib/srs';
+import { closeAttempt, resultOf, useAttempt } from './attempt';
 import { lessonKey, type Settings } from './selectors';
 import { useStore } from './store';
 import type { ExamResult, LearnState, ReviewSettings } from './types';
@@ -83,6 +85,14 @@ export function saveExamResult(result: ExamResult, answers: Record<string, boole
     s.exams = [...s.exams, result].slice(-60);
     addXp(s, Math.round(result.pct / 2));
   });
+}
+
+/** Bewertung der Simulation abschließen und das Ergebnis genau einmal speichern */
+export function saveSimulation(sim: Simulation) {
+  const { attempt } = useAttempt.getState();
+  if (attempt?.phase !== 'mark') return;
+  closeAttempt();
+  saveExamResult(resultOf(sim, attempt), {});
 }
 
 export function saveSettings(c: Settings) {

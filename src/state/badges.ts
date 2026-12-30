@@ -69,13 +69,13 @@ export const BADGES: Badge[] = [
   {
     id: 'pass',
     name: 'Bestanden',
-    text: 'Mini-Prüfung mit mindestens 50 %',
+    text: 'Prüfung mit mindestens 50 %',
     test: (s) => s.exams.some((e) => e.pct >= 50),
   },
   {
     id: 'top',
     name: 'Prüfungsreif',
-    text: 'Mini-Prüfung mit mindestens 81 % (Note gut)',
+    text: 'Prüfung mit mindestens 81 % (Note gut)',
     test: (s) => s.exams.some((e) => e.pct >= 81),
   },
 ];
