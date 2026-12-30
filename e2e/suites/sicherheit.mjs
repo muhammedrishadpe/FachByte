@@ -9,6 +9,8 @@ export default async function ({ newPage, check }) {
     await go(s, '/');
     const csp = await s.$eval('meta[http-equiv="Content-Security-Policy"]', (e) => e.content).catch(() => '');
     check(csp.includes("script-src 'self'") && csp.includes("object-src 'none'"), 'Content-Security-Policy aktiv');
+    const robots = await s.$eval('meta[name=robots]', (e) => e.content).catch(() => '');
+    check(robots.includes('noindex'), 'Suchmaschinen sollen die Seite nicht auflisten');
     const blocked = await s.evaluate(async () => {
       try {
         await fetch('https://example.com/');

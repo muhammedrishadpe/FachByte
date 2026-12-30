@@ -220,6 +220,8 @@ Das Farbschema gilt nur für das jeweilige Gerät und liegt getrennt unter `fach
 | Angriff über die Lieferkette          | GitHub-Aktionen sind auf Commits festgelegt, `npm ci` nutzt feste Versionen und führt mit `--ignore-scripts` keine Paketskripte aus         |
 | Weitergabe der Herkunftsadresse       | `no-referrer` für alle Links                                                                                                                |
 
+**Suchmaschinen:** Das Meta-Tag `robots` mit `noindex` bittet Suchmaschinen, die Seite nicht aufzulisten. Es ist kein Zugriffsschutz, mit dem Link kann jeder die App öffnen.
+
 **Datenschutz:** Der Lernstand enthält weder Namen noch E-Mail-Adresse. Er lässt sich im Profil ansehen, als Datei sichern und vollständig löschen. Die Übersetzung nutzt die Funktion des Browsers, die App sendet dafür keine Texte an einen Server. Beim Aufruf der Seite verarbeitet GitHub als Hoster technisch notwendige Daten wie die IP-Adresse.
 
 Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](../SECURITY.md).
