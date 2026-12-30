@@ -2,6 +2,7 @@
 // 1. Bei Claude (als Artifact): privater Bereich data/users/<id>/state, nur für das eigene Konto lesbar.
 // 2. Sonst (GitHub Pages, lokal): nur im Browser (localStorage).
 import { blankState, sanitize, type LearnState } from './types';
+import { clearAttempt } from './attempt';
 import { useTheme } from '@/lib/theme';
 
 export type StorageWhere = 'loading' | 'cloud' | 'local' | 'none';
@@ -122,6 +123,7 @@ async function flush() {
 
 export async function deleteAll() {
   removeLocal();
+  clearAttempt();
   useTheme.getState().setTheme('auto');
   pending = null;
   clearTimeout(timer);

@@ -1,7 +1,8 @@
 // Laufende Mini-Prüfung mit Timer. Rückmeldung erst nach der Abgabe, wie in der echten Prüfung.
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { Bar } from '@/components/Bar';
+import { Clock, useTimeLeft } from '@/components/Clock';
 import { LaterButton } from '@/components/LaterButton';
 import { Html } from '@/components/Html';
 import { QuestionCard } from '@/components/QuestionCard';
@@ -31,7 +32,6 @@ function Exam({ f }: { f: Fragenkomplex }) {
   const [justAnswered, setJustAnswered] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [result, setResult] = useState<ExamResult | null>(null);
-  const [now, setNow] = useState(Date.now());
   const saved = useRef(false);
   const name = `Mini-Prüfung ${f.nr}`;
 
@@ -60,23 +60,12 @@ function Exam({ f }: { f: Fragenkomplex }) {
     setResult(r);
     window.scrollTo(0, 0);
   };
-  const finishRef = useRef(finish);
-  finishRef.current = finish;
-
-  // Uhr: jede Sekunde, bei 0 automatisch abgeben
-  useEffect(() => {
-    if (result) return;
-    const id = setInterval(() => {
-      setNow(Date.now());
-      if (Date.now() >= end) finishRef.current();
-    }, 1000);
-    return () => clearInterval(id);
-  }, [end, result]);
+  // Uhr: bei 0 automatisch abgeben
+  const left = useTimeLeft(end, finish, !result);
 
   if (result) return <ExamResultView f={f} name={name} result={result} items={items} answers={answers} />;
 
   const item = items[index];
-  const left = Math.max(0, end - now);
   const open = items.length - Object.keys(answers).length;
   const goNext = () => {
     setJustAnswered(false);
@@ -94,9 +83,7 @@ function Exam({ f }: { f: Fragenkomplex }) {
         <span>
           Aufgabe {index + 1} von {items.length}
         </span>
-        <span className={`clock ${left < 5 * 60_000 ? 'late' : ''}`} role="timer" aria-label="verbleibende Zeit">
-          {Math.floor(left / 60_000)}:{String(Math.floor((left % 60_000) / 1000)).padStart(2, '0')}
-        </span>
+        <Clock left={left} />
         <button type="button" className="btn sec sm" onClick={() => setConfirm(true)}>
           Abgeben
         </button>

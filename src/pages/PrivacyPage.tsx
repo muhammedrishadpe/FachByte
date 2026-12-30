@@ -37,6 +37,11 @@ export function PrivacyPage() {
           die Browserdaten.
         </p>
         <p>
+          Deine Antworten in einer Prüfungssimulation liegen ebenfalls nur im Speicher deines Browsers, damit beim
+          Neuladen nichts verloren geht. Sie sind nicht in der Sicherungskopie enthalten und werden ersetzt, sobald du
+          eine neue Simulation startest.
+        </p>
+        <p>
           Nutzt du die App innerhalb von Claude (claude.ai), wird der Lernstand stattdessen im privaten Speicherbereich
           deines Claude-Kontos gespeichert. Dafür gilt die Datenschutzerklärung von Anthropic.
         </p>

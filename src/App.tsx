@@ -16,6 +16,7 @@ import { PlanPage } from './pages/PlanPage';
 import { PracticePage } from './pages/PracticePage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SessionPage } from './pages/SessionPage';
+import { SimulationPage } from './pages/SimulationPage';
 import { WeeklyPage } from './pages/WeeklyPage';
 import { settingsOf } from './state/selectors';
 import { useStore } from './state/store';
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="wiederholungstag" element={<WeeklyPage />} />
           <Route path="pruefung" element={<ExamPage />} />
           <Route path="pruefung/:fk" element={<ExamRun />} />
+          <Route path="pruefung/simulation/:id" element={<SimulationPage />} />
           <Route path="rechnen" element={<CalcListPage />} />
           <Route path="rechnen/:id" element={<CalcDetailPage />} />
           <Route path="plan" element={<PlanPage />} />

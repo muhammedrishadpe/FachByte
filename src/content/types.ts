@@ -66,3 +66,41 @@ export interface FkContent {
 
 /** Schnelldurchgang: je Lektion ein Eintrag pro Abschnitt, darin die Stichpunkte (HTML wie bei den Lektionen) */
 export type FkRecap = Record<string, string[][]>;
+
+// ---- Prüfungssimulation: offene Aufgaben wie in der AP1, Bewertung mit Musterlösung und Punkteraster ----
+
+/** Eine Zeile im Punkteraster */
+export interface Criterion {
+  t: string;
+  /** Punkte je Treffer */
+  p: number;
+  /** höchstens so oft vergeben, z. B. 3 bei „Nenne drei …“ (Standard: 1) */
+  n?: number;
+}
+
+export interface SimPart {
+  /** Lektion, in der das Thema erklärt wird, z. B. "fk01:l3". Bestimmt auch den Fragenkomplex. */
+  lesson: string;
+  q: string;
+  /** Rechenaufgabe: Endergebnis, wird automatisch geprüft */
+  num?: { answer: number; tol?: number; unit: string };
+  /** Musterlösung */
+  solution: string;
+  marks: Criterion[];
+}
+
+export interface SimTask {
+  title: string;
+  /** Ausgangslage, Tabellen und Material */
+  intro: string;
+  parts: SimPart[];
+}
+
+/** Vollständige Übungsprüfung: 4 Aufgaben mit je 25 Punkten */
+export interface Simulation {
+  id: string;
+  title: string;
+  /** Unternehmen und Auftrag, gilt für alle Aufgaben */
+  scenario: string;
+  tasks: SimTask[];
+}

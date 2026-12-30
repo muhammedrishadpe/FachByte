@@ -78,6 +78,7 @@ Antworten und Paare mischt die App selbst.
 - **Jede neue Aufgabe und Karte** gehört in `map` zu genau einer Lektion.
 - **Jeder Abschnitt** braucht Stichpunkte in `recap/`, in derselben Reihenfolge wie in der Lektion.
 - **Jeder Aufgabentext** kommt nur einmal vor.
+- **Simulationen.** Vollständige Prüfungen stehen in `src/content/simulations/`: 4 Aufgaben mit je 25 Punkten über alle sieben Fragenkomplexe. Jede Teilaufgabe hat eine Musterlösung, ein Punkteraster und die Lektion, in der das Thema erklärt wird. Unternehmen und Zahlen sind erfunden.
 - **Eigene Worte.** Keine Original-Prüfungsaufgaben und keine Texte aus Büchern oder Katalogen, siehe [Urheberrecht](../CONTRIBUTING.md#urheberrecht).
 - **Einfaches Deutsch.** Fachbegriffe beim ersten Vorkommen erklären, am besten mit einem Beispiel aus dem Betrieb.
 
