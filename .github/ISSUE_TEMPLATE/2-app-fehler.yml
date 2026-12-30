@@ -1,0 +1,27 @@
+name: Fehler in der App
+description: Etwas funktioniert nicht oder sieht falsch aus.
+title: 'App: '
+body:
+  - type: markdown
+    attributes:
+      value: Issues sind öffentlich. Bitte keine persönlichen Daten eintragen, auch nicht auf Screenshots.
+  - type: textarea
+    id: fehler
+    attributes:
+      label: Was passiert, und was hast du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      placeholder: |
+        1. Seite … öffnen
+        2. Auf … tippen
+    validations:
+      required: true
+  - type: input
+    id: geraet
+    attributes:
+      label: Browser und Gerät
+      placeholder: 'z. B. Safari auf iPhone 12 mini, iOS 17'

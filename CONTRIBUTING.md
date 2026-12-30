@@ -4,22 +4,32 @@ Danke für dein Interesse! FachByte ist ein privates Projekt neben der Ausbildun
 
 ## Fehler oder Idee melden
 
-Öffne ein [Issue](https://github.com/muhammedrishadpe/FachByte/issues). Bei einem Fehler im Lernstoff helfen diese Angaben:
-
-- Lektion oder Aufgabe (am besten der Titel oder der genaue Text)
-- Was ist falsch, und was ist richtig?
-- Eine Quelle, zum Beispiel ein Gesetz, eine Norm oder die Seite des Herstellers
+Öffne ein [Issue](https://github.com/muhammedrishadpe/FachByte/issues/new/choose) und wähle die passende Vorlage. Bei einem Fehler im Lernstoff hilft eine Quelle, zum Beispiel ein Gesetz, eine Norm oder die Seite des Herstellers.
 
 Issues sind öffentlich. Bitte keine persönlichen Daten hineinschreiben, auch nicht auf Screenshots.
 
-**Sicherheitslücke gefunden?** Bitte nicht als Issue melden, sondern vertraulich über [„Report a vulnerability“](https://github.com/muhammedrishadpe/FachByte/security/advisories/new).
+Sicherheitslücken bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 ## Etwas ändern
 
 1. Bei größeren Änderungen zuerst ein Issue öffnen, damit niemand umsonst arbeitet.
-2. Repository forken, Branch anlegen, ändern.
-3. Prüfen: `npm run lint`, `npm test`, `npm run build`, `npm run test:e2e`. Die Befehle erklärt die [README](README.md#entwicklung).
-4. Pull Request öffnen und kurz beschreiben, was sich ändert und warum.
+2. Repository forken und einen Branch anlegen. Die Einrichtung erklärt die [README](README.md#entwicklung).
+3. Ändern. Für Lektionen, Aufgaben und Karteikarten gilt [Lerninhalte schreiben](docs/INHALTE.md), für den Code die [Architektur](docs/ARCHITECTURE.md).
+4. Prüfen:
+
+   ```bash
+   npm run format
+   npm run lint
+   npm test
+   npm run build
+   npm run test:e2e
+   ```
+
+   Der Browser-Test sucht Chrome unter `/usr/bin/google-chrome`. Liegt Chrome woanders, setze die Umgebungsvariable `CHROME_PATH`. Einzelne Bereiche testest du mit `npm run test:e2e -- merkliste rechnen`.
+
+5. Pull Request öffnen und kurz beschreiben, was sich ändert und warum.
+
+**Konventionen:** Bezeichner im Code sind auf Englisch, Fachbegriffe der Prüfung, Kommentare und Texte in der App auf Deutsch. Fachlogik gehört nach `src/lib` und bekommt einen Unit-Test. Ändern sich Aufbau, Speicherung oder Sicherheit, passe auch die Architekturdokumentation an.
 
 **Eigene Kopie veröffentlichen?** Passe die Datenschutzseite an (`src/pages/PrivacyPage.tsx`), denn für deine Kopie bist du verantwortlich.
 

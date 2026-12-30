@@ -1,12 +1,26 @@
 # FachByte
 
-Lernplattform für die Abschlussprüfung Teil 1 (AP1) der Fachinformatiker, Ausbildungsordnung 2020.
+[![Testen und veröffentlichen](https://github.com/muhammedrishadpe/FachByte/actions/workflows/deploy.yml/badge.svg)](https://github.com/muhammedrishadpe/FachByte/actions/workflows/deploy.yml)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-4a23a9)](LICENSE)
+[![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-4a23a9)](LICENSE-INHALTE.txt)
+
+Kostenlose Lernplattform für die Abschlussprüfung Teil 1 (AP1) der Fachinformatiker, Ausbildungsordnung 2020.
 FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den Grundlagen bis zum Prüfungsniveau.
+
+**[FachByte im Browser öffnen](https://muhammedrishadpe.github.io/FachByte/)** – ohne Anmeldung und ohne Installation, am Computer und auf dem Handy.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/startseite-dunkel.webp">
   <img src="docs/startseite-hell.webp" alt="Startseite von FachByte mit Countdown zur Prüfung, nächster Lektion und Lernfortschritt (Beispieldaten)">
 </picture>
+
+**Inhalt:**
+[Funktionen](#funktionen) ·
+[Themen](#themen) ·
+[Datenschutz](#datenschutz) ·
+[Entwicklung](#entwicklung) ·
+[Mitmachen](#mitmachen) ·
+[Lizenz](#lizenz)
 
 ## Funktionen
 
@@ -14,61 +28,61 @@ FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den G
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Lernen**           | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                            |
 | **Üben**             | 473 Aufgaben und 333 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
-| **Wiederholungstag** | Einmal pro Woche alle Themen der gelernten Lektionen schnell durchgehen, mit Kalender-Erinnerung       |
-| **Merkliste**        | Lektionen, Rechenarten und Aufgaben für später vormerken und noch einmal lernen                        |
 | **Rechnen**          | 20 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
 | **Prüfung**          | Mini-Prüfung je Fragenkomplex: 15 Aufgaben, 30 Minuten, Auswertung mit Note                            |
 | **Plan**             | Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit                                        |
-| **Profil**           | Fortschritt, Erfolge und Sicherungskopie als Datei                                                     |
+| **Wiederholungstag** | Einmal pro Woche alle Themen der gelernten Lektionen schnell durchgehen, mit Kalender-Erinnerung       |
+| **Merkliste**        | Lektionen, Rechenarten und Aufgaben für später vormerken                                               |
+| **Profil**           | Fortschritt, Stärken und Schwächen, Erfolge und Sicherungskopie als Datei                              |
 
 Die Inhalte sind auf Deutsch. In Chrome und Edge am Computer kann der Browser sie in andere Sprachen übersetzen.
 
-## Inhalte
+## Themen
 
-| Nr. | Fragenkomplex                                                                        | Lernfelder    |
-| --- | ------------------------------------------------------------------------------------ | ------------- |
-| 01  | Planen, Vorbereiten und Durchführen von Arbeitsaufgaben                              | 1, 2, 3, 5, 6 |
-| 02  | Informieren und Beraten von Kunden und Kundinnen                                     | 1, 2          |
-| 03  | Beurteilen marktgängiger IT-Systeme und kundenspezifischer Lösungen                  | 2, 3          |
-| 04  | Entwickeln, Erstellen und Betreuen von IT-Lösungen                                   | 5             |
-| 05  | Durchführen und Dokumentieren von qualitätssichernden Maßnahmen                      | 3, 5, 6       |
-| 06  | Umsetzen, Integrieren und Prüfen von Maßnahmen zur IT-Sicherheit und zum Datenschutz | 4             |
-| 07  | Erbringen der Leistungen und Auftragsabschluss                                       | 2, 3, 6, 7    |
+| Nr. | Fragenkomplex                                                                        | Lernfelder    | Lektionen |
+| --- | ------------------------------------------------------------------------------------ | ------------- | --------- |
+| 01  | Planen, Vorbereiten und Durchführen von Arbeitsaufgaben                              | 1, 2, 3, 5, 6 | 6         |
+| 02  | Informieren und Beraten von Kunden und Kundinnen                                     | 1, 2          | 8         |
+| 03  | Beurteilen marktgängiger IT-Systeme und kundenspezifischer Lösungen                  | 2, 3          | 9         |
+| 04  | Entwickeln, Erstellen und Betreuen von IT-Lösungen                                   | 5             | 14        |
+| 05  | Durchführen und Dokumentieren von qualitätssichernden Maßnahmen                      | 3, 5, 6       | 7         |
+| 06  | Umsetzen, Integrieren und Prüfen von Maßnahmen zur IT-Sicherheit und zum Datenschutz | 4             | 11        |
+| 07  | Erbringen der Leistungen und Auftragsabschluss                                       | 2, 3, 6, 7    | 10        |
 
-## Datenschutz und Sicherheit
+## Datenschutz
 
 - **Kein Konto, keine Cookies, kein Tracking, keine Werbung.** Der Lernstand bleibt im Speicher des Browsers.
-- **Keine fremden Dienste:** Schriften und alle anderen Dateien liegen in der App. Eine Content-Security-Policy erlaubt nur eigene Dateien.
-- **Keine Datenbank:** Eine Sicherungskopie lässt sich als Datei speichern und wieder laden.
-- **Geprüfte Daten:** Beschädigte, ungültige oder zu große Daten werden beim Laden verworfen.
-- **Kein Einbetten:** In einem Rahmen auf fremden Seiten startet die App nicht (Schutz vor Clickjacking).
-- **Veröffentlichung:** Die GitHub-Aktionen sind auf feste Commits gepinnt, Pakete führen beim Installieren keine Skripte aus.
-- **Hosting:** Beim Aufruf über GitHub Pages verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse.
+- **Keine fremden Dienste.** Schriften und alle anderen Dateien liegen in der App.
+- **Sicherung in deiner Hand.** Wer die Browserdaten löscht, verliert den Lernstand. Unter „Profil“ lässt er sich als Datei sichern und auf einem anderen Gerät laden.
+- **Hosting.** Beim Aufruf verarbeitet GitHub Pages technisch notwendige Daten wie die IP-Adresse.
 
-Alle Einzelheiten stehen in der App unter „Datenschutz“.
+Alle Einzelheiten stehen in der [Datenschutzerklärung](https://muhammedrishadpe.github.io/FachByte/#/datenschutz), die technischen Schutzmaßnahmen in der [Architekturdokumentation](docs/ARCHITECTURE.md#9-sicherheit-und-datenschutz).
 
 ## Entwicklung
 
-Gebaut mit React, TypeScript, Vite, Tailwind CSS und Zustand. Benötigt wird Node.js 22.
+FachByte ist eine reine Browser-App aus React, TypeScript, Vite, Tailwind CSS und Zustand. Benötigt wird [Node.js](https://nodejs.org) ab Version 22.
 
 ```bash
-npm install
+git clone https://github.com/muhammedrishadpe/FachByte.git
+cd FachByte
+npm ci
 npm run dev
 ```
 
-| Befehl             | Zweck                                                                               |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| `npm run dev`      | Entwicklungsserver starten                                                          |
-| `npm run lint`     | Code prüfen                                                                         |
-| `npm test`         | Logik und Lerninhalte testen                                                        |
-| `npm run build`    | Fertige App in `dist/` erstellen                                                    |
-| `npm run test:e2e` | App im Browser testen, inklusive Barrierefreiheit (nach dem Build, benötigt Chrome) |
+| Befehl             | Zweck                                                                             |
+| ------------------ | --------------------------------------------------------------------------------- |
+| `npm run dev`      | Entwicklungsserver starten                                                        |
+| `npm run lint`     | Code-Regeln prüfen                                                                |
+| `npm run format`   | Code einheitlich formatieren                                                      |
+| `npm test`         | Logik und Lerninhalte testen                                                      |
+| `npm run build`    | Fertige App in `dist/` erstellen                                                  |
+| `npm run test:e2e` | Fertige App im Browser testen, auch Barrierefreiheit (nach dem Build, mit Chrome) |
 
 ### Projektstruktur
 
 ```text
 src/
-  content/     Lektionen, Aufgaben und Karteikarten je Fragenkomplex
+  content/     Lektionen, Aufgaben, Karteikarten und Rechenarten
   lib/         Logik ohne Oberfläche: Lernplan, Bewertung, Wiederholung
   state/       Lernstand speichern, ändern und auswerten
   components/  Wiederverwendbare Bausteine
@@ -76,38 +90,40 @@ src/
   pages/       Seiten der App
   i18n/        Übersetzung im Browser
   styles/      Farben, Schriften und Layout
-e2e/           Browser-Test der gesamten App
+e2e/           Browser-Tests, eine Datei je Bereich
+docs/          Architektur und Bilder
 ```
 
-Aufbau, Datenmodell, Sicherheitskonzept und Entwurfsentscheidungen beschreibt die [Architekturdokumentation](docs/ARCHITECTURE.md).
+### Dokumentation
 
-### Inhalte ändern
-
-Jeder Fragenkomplex ist eine Datei in `src/content/` (`fk01.ts` bis `fk07.ts`), eingetragen in `catalog.ts`. Der Schnelldurchgang für den Wiederholungstag steht in `src/content/recap/`: je Abschnitt einer Lektion ein paar Stichpunkte.
-`npm test` prüft, ob die Lösungen gültig sind und jede Aufgabe zu einer Lektion gehört.
-
-### Veröffentlichung
+| Dokument                                 | Inhalt                                                          |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| [Architektur](docs/ARCHITECTURE.md)      | Aufbau, Datenmodell, Sicherheitskonzept, Entwurfsentscheidungen |
+| [Lerninhalte schreiben](docs/INHALTE.md) | Datenformat für Lektionen, Aufgaben und Karteikarten            |
+| [Mitmachen](CONTRIBUTING.md)             | Fehler melden, Änderungen einreichen, Urheberrecht              |
+| [Sicherheit](SECURITY.md)                | Sicherheitslücken vertraulich melden                            |
 
 Jeder Push auf `main` wird von GitHub Actions getestet und danach auf GitHub Pages veröffentlicht.
 
 ## Mitmachen
 
-Fehler gefunden oder eine Idee? So geht es: [CONTRIBUTING.md](CONTRIBUTING.md).
+Fehler im Lernstoff gefunden, eine Idee oder Lust mitzuentwickeln? [Öffne ein Issue](https://github.com/muhammedrishadpe/FachByte/issues/new/choose) oder lies [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Mit KI erstellt
 
-Idee, Anforderungen und Tests stammen von mir. Code und Lerninhalte wurden mit KI (Claude von Anthropic) erstellt.
+Idee, Anforderungen und Tests stammen vom Betreiber des Projekts. Code und Lerninhalte wurden mit KI (Claude von Anthropic) erstellt.
 Die Inhalte können Fehler enthalten. Verbindlich sind immer die Angaben deiner IHK.
 
 ## Lizenz
 
-| Teil                                                                                 | Lizenz                              | In Kurzform                                                                                                                                                                                     |
-| ------------------------------------------------------------------------------------ | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Code                                                                                 | [MIT](LICENSE)                      | Nutzen, ändern und weitergeben erlaubt, der Lizenzhinweis bleibt erhalten                                                                                                                       |
-| Lerninhalte (`src/content/fk01.ts` bis `fk07.ts` und `recap/`) und Bilder in `docs/` | [CC BY-SA 4.0](LICENSE-INHALTE.txt) | Nutzen, ändern und weitergeben erlaubt, mit Namensnennung, Link und unter derselben Lizenz                                                                                                      |
-| Schriften und Bibliotheken                                                           | eigene Lizenzen                     | [Gabarito](public/licenses/gabarito-OFL.txt), [Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt), [Bibliotheken](public/licenses/third-party.txt) |
+| Teil                                                                              | Lizenz                                                                                                                                                                    |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Code                                                                              | [MIT](LICENSE)                                                                                                                                                            |
+| Lerninhalte (`src/content/fk01.ts` bis `fk07.ts`, `recap/`) und Bilder in `docs/` | [CC BY-SA 4.0](LICENSE-INHALTE.txt)                                                                                                                                       |
+| Schriften                                                                         | SIL Open Font License 1.1: [Gabarito](public/licenses/gabarito-OFL.txt), [Inter](public/licenses/inter-OFL.txt), [JetBrains Mono](public/licenses/jetbrains-mono-OFL.txt) |
+| Bibliotheken                                                                      | [Lizenzhinweise](public/licenses/third-party.txt)                                                                                                                         |
 
-Namensnennung für die Lerninhalte: „FachByte von muhammedrishadpe, CC BY-SA 4.0“ mit Link zu diesem Repository. Änderungen bitte kennzeichnen.
+Alles darf genutzt, geändert und weitergegeben werden. Beim Code bleibt der Lizenzhinweis erhalten. Die Lerninhalte brauchen eine Namensnennung („FachByte von muhammedrishadpe, CC BY-SA 4.0“ mit Link zu diesem Repository), Änderungen werden gekennzeichnet und bleiben unter derselben Lizenz.
 
 ## Rechtliches
 

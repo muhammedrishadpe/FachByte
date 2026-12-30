@@ -74,7 +74,7 @@ Nach dem Laden der Seite laufen Bewertung, Planung und Speicherung vollständig 
 | Ziel             | Ansatz                                                                                         |
 | ---------------- | ---------------------------------------------------------------------------------------------- |
 | Datenschutz      | Reine Client-Anwendung, Lernstand im `localStorage`, alle Dateien vom eigenen Ursprung         |
-| Korrektheit      | Fachlogik getrennt von der Oberfläche, typisierte Inhalte, Unit-Tests und Browser-Test         |
+| Korrektheit      | Fachlogik getrennt von der Oberfläche, typisierte Inhalte, Unit-Tests und Browser-Tests        |
 | Wartbarkeit      | Schichten mit klarer Abhängigkeitsrichtung, ein zentraler Zustand, eine Datei je Fragenkomplex |
 | Barrierefreiheit | Automatische Prüfung mit axe-core in der Pipeline                                              |
 | Geringe Kosten   | Statischer Build, Hosting und Pipeline bei GitHub                                              |
@@ -103,16 +103,16 @@ flowchart TD
 
 Abhängigkeiten zeigen nur nach unten. Obere Schichten dürfen `lib` und `content` auch direkt nutzen. `lib` und `content` kennen weder den Lernstand-Speicher noch Seiten oder Komponenten.
 
-| Verzeichnis                           | Verantwortung                                       | Wichtige Dateien                                                       |
-| ------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------- |
-| [`src/pages`](../src/pages)           | Eine Seite je Route, die Routen stehen in `App.tsx` | `LessonPage.tsx`, `SessionPage.tsx`, `ExamRun.tsx`, `PlanPage.tsx`     |
-| [`src/components`](../src/components) | Bausteine, die mehrere Seiten nutzen                | `QuestionCard.tsx`, `LessonBody.tsx`, `Layout.tsx`                     |
-| [`src/widgets`](../src/widgets)       | Interaktive Elemente in Lektionen                   | `Netzplan.tsx`, `Gantt.tsx`, `Osi.tsx`                                 |
-| [`src/state`](../src/state)           | Lernstand halten, ändern, auswerten und speichern   | `store.ts`, `actions.ts`, `selectors.ts`, `persistence.ts`, `types.ts` |
-| [`src/lib`](../src/lib)               | Fachlogik ohne Oberfläche                           | `grading.ts`, `srs.ts`, `plan.ts`, `exam.ts`, `points.ts`              |
-| [`src/content`](../src/content)       | Lektionen, Aufgaben, Karteikarten und Rechenarten   | `catalog.ts`, `types.ts`, `fk01.ts` bis `fk07.ts`, `calc.ts`           |
-| [`src/i18n`](../src/i18n)             | Übersetzung der angezeigten Seite                   | `translator.ts`, `translateDom.ts`                                     |
-| [`e2e`](../e2e)                       | Browser-Test der fertigen App                       | `run.mjs`                                                              |
+| Verzeichnis                           | Verantwortung                                         | Wichtige Dateien                                                       |
+| ------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| [`src/pages`](../src/pages)           | Eine Seite je Route, die Routen stehen in `App.tsx`   | `LessonPage.tsx`, `SessionPage.tsx`, `ExamRun.tsx`, `PlanPage.tsx`     |
+| [`src/components`](../src/components) | Bausteine, die mehrere Seiten nutzen                  | `QuestionCard.tsx`, `LessonBody.tsx`, `LessonList.tsx`, `Layout.tsx`   |
+| [`src/widgets`](../src/widgets)       | Interaktive Elemente in Lektionen                     | `Netzplan.tsx`, `Gantt.tsx`, `Osi.tsx`                                 |
+| [`src/state`](../src/state)           | Lernstand halten, ändern, auswerten und speichern     | `store.ts`, `actions.ts`, `selectors.ts`, `persistence.ts`, `types.ts` |
+| [`src/lib`](../src/lib)               | Fachlogik ohne Oberfläche                             | `grading.ts`, `srs.ts`, `plan.ts`, `exam.ts`, `points.ts`              |
+| [`src/content`](../src/content)       | Lektionen, Aufgaben, Karteikarten und Rechenarten     | `catalog.ts`, `types.ts`, `fk01.ts` bis `fk07.ts`, `recap/`, `calc.ts` |
+| [`src/i18n`](../src/i18n)             | Übersetzung der angezeigten Seite                     | `translator.ts`, `translateDom.ts`                                     |
+| [`e2e`](../e2e)                       | Browser-Tests der fertigen App, je Bereich eine Datei | `run.mjs`, `helpers.mjs`, `suites/`                                    |
 
 **Zustand:** Der Store in `store.ts` ist die einzige Quelle für den Lernstand. Seiten und Komponenten lesen ihn über Selektoren und ändern ihn über Aktionen. Jede Änderung läuft durch `update()`: Lernstand kopieren, ändern, Erfolge prüfen, übernehmen, speichern.
 
@@ -171,7 +171,7 @@ erDiagram
   LEKTION ||--o{ KARTEIKARTE : "ordnet zu"
 ```
 
-Die Typen stehen in [`src/content/types.ts`](../src/content/types.ts). Es gibt fünf Aufgabentypen: Einfachauswahl (`mc`), Mehrfachauswahl (`multi`), Zahleneingabe (`num`), Zuordnung (`match`) und Reihenfolge (`order`). Jede Aufgabe hat ein Niveau: 1 Grundlagen, 2 Anwendung, 3 Prüfungsniveau. Für den Wiederholungstag gibt es zu jedem Abschnitt zusätzlich kurze Stichpunkte in `src/content/recap/`. Ein Test prüft, dass kein Abschnitt fehlt.
+Die Typen stehen in [`src/content/types.ts`](../src/content/types.ts), eine Anleitung mit Beispielen in [Lerninhalte schreiben](INHALTE.md). Es gibt fünf Aufgabentypen: Einfachauswahl (`mc`), Mehrfachauswahl (`multi`), Zahleneingabe (`num`), Zuordnung (`match`) und Reihenfolge (`order`). Jede Aufgabe hat ein Niveau: 1 Grundlagen, 2 Anwendung, 3 Prüfungsniveau. Für den Wiederholungstag gibt es zu jedem Abschnitt zusätzlich kurze Stichpunkte in `src/content/recap/`. Ein Test prüft, dass kein Abschnitt fehlt.
 
 ### Lernstand
 
@@ -222,22 +222,24 @@ Das Farbschema gilt nur für das jeweilige Gerät und liegt getrennt unter `fach
 
 **Datenschutz:** Der Lernstand enthält weder Namen noch E-Mail-Adresse. Er lässt sich im Profil ansehen, als Datei sichern und vollständig löschen. Die Übersetzung nutzt die Funktion des Browsers, die App sendet dafür keine Texte an einen Server. Beim Aufruf der Seite verarbeitet GitHub als Hoster technisch notwendige Daten wie die IP-Adresse.
 
-Sicherheitslücken bitte vertraulich melden, siehe [CONTRIBUTING.md](../CONTRIBUTING.md).
+Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](../SECURITY.md).
 
 ## 10 Qualitätssicherung und Auslieferung
 
-| Ebene             | Werkzeug                      | Prüfumfang                                                                                                       |
-| ----------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Statische Prüfung | TypeScript (`strict`), ESLint | Typen, Datenformat der Inhalte, Code-Regeln                                                                      |
-| Unit-Tests        | Vitest                        | Fachlogik, Lernstand, Rechenaufgaben, Gültigkeit und Zuordnung der Lerninhalte                                   |
-| Browser-Test      | Puppeteer und axe-core        | Lektionen, Übungen, Prüfung, Lernplan, Sicherungskopie, Übersetzung, Handy-Ansicht, Barrierefreiheit, Sicherheit |
+| Ebene             | Werkzeug                                | Prüfumfang                                                                                                       |
+| ----------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Statische Prüfung | TypeScript (`strict`), ESLint, Prettier | Typen, Datenformat der Inhalte, Code-Regeln, einheitliches Format                                                |
+| Unit-Tests        | Vitest                                  | Fachlogik, Lernstand, Rechenaufgaben, Gültigkeit und Zuordnung der Lerninhalte                                   |
+| Browser-Tests     | Puppeteer und axe-core                  | Lektionen, Übungen, Prüfung, Lernplan, Sicherungskopie, Übersetzung, Handy-Ansicht, Barrierefreiheit, Sicherheit |
+
+Die Browser-Tests spielen die fertige App durch wie eine echte Person, einschließlich aller Lektionen und Kontrollfragen. Jeder Bereich läuft in einem eigenen, leeren Browser-Profil, mehrere gleichzeitig.
 
 ```mermaid
 flowchart LR
-  change[Push auf main<br/>oder Pull Request] --> lint[Lint]
+  change[Push auf main<br/>oder Pull Request] --> lint[Format und Lint]
   lint --> unit[Unit-Tests]
   unit --> build[Build]
-  build --> e2e[Browser-Test]
+  build --> e2e[Browser-Tests]
   e2e --> main{Branch main?}
   main -->|ja| deploy[GitHub Pages]
   main -->|nein| done[Ergebnis im Pull Request]
@@ -264,6 +266,6 @@ Schlägt ein Schritt fehl, wird nicht veröffentlicht und die bisherige Version 
 
 - **Datenverlust:** Wer die Browserdaten löscht, verliert den Lernstand. Schutz bietet nur eine Sicherungskopie.
 - **Mehrere Tabs:** Offene Tabs gleichen sich nicht ab. Die letzte Änderung überschreibt den gespeicherten Stand.
-- **Ladegröße:** Alle Lerninhalte stecken in einem JavaScript-Paket von rund 330 kB (gzip). Bei weiterem Wachstum bietet sich Nachladen je Fragenkomplex an.
+- **Ladegröße:** Alle Lerninhalte stecken in einem JavaScript-Paket von rund 410 kB (gzip). Bei weiterem Wachstum bietet sich Nachladen je Fragenkomplex an.
 - **Offline:** Eine geöffnete Seite funktioniert ohne Internet weiter, ein neuer Aufruf nicht. Es gibt keinen Service Worker.
 - **Fachliche Fehler:** Tests prüfen die Form der Inhalte, nicht jede fachliche Aussage. Hinweise sind als [Issue](https://github.com/muhammedrishadpe/FachByte/issues) willkommen.
