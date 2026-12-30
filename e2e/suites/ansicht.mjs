@@ -30,6 +30,7 @@ export default async function ({ newPage, check }) {
       '/plan',
       '/profil',
       '/datenschutz',
+      '/impressum',
       '/rechnen',
       '/rechnen/netzplan',
     ];
@@ -57,10 +58,14 @@ export default async function ({ newPage, check }) {
       const spans = [...document.querySelectorAll('.nav a span')].map((e) => e.getBoundingClientRect());
       const fits = [...document.querySelectorAll('.nav a span')].every((e) => e.scrollWidth <= e.clientWidth + 1);
       const apart = spans.every((r, i) => i === 0 || r.left >= spans[i - 1].right - 0.5);
-      const legal = document.querySelector('.side .legal-link');
+      const legal = document.querySelector('.side .legal-links');
       return fits && apart && spans.length === 7 && (!legal || !legal.offsetParent);
     });
     check(navOk, 'Handy: alle 7 Menüpunkte lesbar, nichts überlappt');
+    const imprint = await m
+      .$eval('.page-end a', (e) => !!e.offsetParent && e.textContent === 'Impressum')
+      .catch(() => false);
+    check(imprint, 'Handy: Impressum am Ende der Seite erreichbar');
     await m.screenshot({ path: 'e2e/out/mobile.png' });
     const d = await newPage({ state: START });
     await d.setBypassCSP(true); // nur damit das Prüfwerkzeug axe geladen werden kann

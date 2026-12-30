@@ -7,6 +7,7 @@ import { ExamPage } from './pages/ExamPage';
 import { ExamRun } from './pages/ExamRun';
 import { FkPage } from './pages/FkPage';
 import { HomePage } from './pages/HomePage';
+import { ImprintPage } from './pages/ImprintPage';
 import { LaterPage } from './pages/LaterPage';
 import { LearnPage } from './pages/LearnPage';
 import { LessonPage } from './pages/LessonPage';
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="rechnen/:id" element={<CalcDetailPage />} />
           <Route path="plan" element={<PlanPage />} />
           <Route path="profil" element={<ProfilePage />} />
+          <Route path="impressum" element={<ImprintPage />} />
           <Route path="datenschutz" element={<PrivacyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

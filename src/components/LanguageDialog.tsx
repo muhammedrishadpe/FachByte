@@ -5,6 +5,7 @@ import { settingsOf } from '@/state/selectors';
 import { useStore } from '@/state/store';
 import { useUi } from '@/state/ui';
 import { Dialog } from './Dialog';
+import { LegalLinks } from './LegalLinks';
 import { chooseLanguage, LanguageOptions } from './LanguagePicker';
 
 function guessLanguage(): string {
@@ -42,6 +43,7 @@ export function LanguageDialog() {
           </button>
         </div>
       </form>
+      <LegalLinks />
     </Dialog>
   );
 }
