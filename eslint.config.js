@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-artifact', 'node_modules'] },
+  { ignores: ['dist', 'dist-artifact', 'dist-class', '.wrangler', 'node_modules'] },
   {
     // die App
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

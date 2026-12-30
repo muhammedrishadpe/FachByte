@@ -9,7 +9,7 @@ initTheme();
 const root = document.getElementById('root')!;
 
 // Schutz vor Clickjacking: Eine fremde Seite könnte FachByte unsichtbar einbetten und Klicks abfangen.
-// GitHub Pages kann das nicht per HTTP-Header verbieten, deshalb startet die App in einem fremden Rahmen nicht.
+// GitHub Pages kann das nicht per HTTP-Header verbieten (die Klassen-Seite schon), deshalb startet die App in einem fremden Rahmen nicht.
 if (window.top !== window.self && !__ARTIFACT__) {
   const link = document.createElement('a');
   link.href = location.origin + location.pathname;

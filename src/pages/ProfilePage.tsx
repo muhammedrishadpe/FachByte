@@ -115,9 +115,9 @@ export function ProfilePage() {
           keine E-Mail-Adresse, keine Gerätedaten.
         </p>
         <p>
-          <b>Nicht:</b> Keine Werbung, kein Tracking, keine Cookies, keine Analyse-Tools, keine Weitergabe. Alle
-          Dateien, auch die Schriften, liegen in der App selbst. Es werden keine fremden Server kontaktiert. Die
-          Übersetzung läuft direkt auf deinem Gerät.
+          <b>Nicht:</b> Keine Werbung, kein Tracking, {__CLASS_SITE__ ? 'keine Werbe-Cookies' : 'keine Cookies'}, keine
+          Analyse-Tools, keine Weitergabe. Alle Dateien, auch die Schriften, liegen in der App selbst. Es werden keine
+          fremden Server kontaktiert. Die Übersetzung läuft direkt auf deinem Gerät.
         </p>
         <div className="row">
           <button type="button" className="btn sec" onClick={exportData}>

@@ -69,14 +69,15 @@ npm ci
 npm run dev
 ```
 
-| Befehl             | Zweck                                                                             |
-| ------------------ | --------------------------------------------------------------------------------- |
-| `npm run dev`      | Entwicklungsserver starten                                                        |
-| `npm run lint`     | Code-Regeln prüfen                                                                |
-| `npm run format`   | Code einheitlich formatieren                                                      |
-| `npm test`         | Logik und Lerninhalte testen                                                      |
-| `npm run build`    | Fertige App in `dist/` erstellen                                                  |
-| `npm run test:e2e` | Fertige App im Browser testen, auch Barrierefreiheit (nach dem Build, mit Chrome) |
+| Befehl               | Zweck                                                                             |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `npm run dev`        | Entwicklungsserver starten                                                        |
+| `npm run lint`       | Code-Regeln prüfen                                                                |
+| `npm run format`     | Code einheitlich formatieren                                                      |
+| `npm test`           | Logik und Lerninhalte testen                                                      |
+| `npm run build`      | Fertige App in `dist/` erstellen                                                  |
+| `npm run test:e2e`   | Fertige App im Browser testen, auch Barrierefreiheit (nach dem Build, mit Chrome) |
+| `npm run test:class` | Variante mit Klassenpasswort bauen und testen (mit Chrome)                        |
 
 ### Projektstruktur
 
@@ -90,6 +91,7 @@ src/
   pages/       Seiten der App
   i18n/        Übersetzung im Browser
   styles/      Farben, Schriften und Layout
+worker/        Passwortschutz für die Klassen-Seite (Cloudflare)
 e2e/           Browser-Tests, eine Datei je Bereich
 docs/          Architektur und Bilder
 ```

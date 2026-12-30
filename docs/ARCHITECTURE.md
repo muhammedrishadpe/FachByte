@@ -227,6 +227,30 @@ Das Farbschema gilt nur für das jeweilige Gerät und liegt getrennt unter `fach
 
 **Datenschutz:** Der Lernstand enthält weder Namen noch E-Mail-Adresse. Er lässt sich im Profil ansehen, als Datei sichern und vollständig löschen. Die Übersetzung nutzt die Funktion des Browsers, die App sendet dafür keine Texte an einen Server. Beim Aufruf der Seite verarbeitet GitHub als Hoster technisch notwendige Daten wie die IP-Adresse.
 
+### Klassen-Seite mit Passwort
+
+Für eine geschlossene Klasse gibt es eine zweite Auslieferung bei Cloudflare Workers. Ein kleiner Worker ([`worker/index.ts`](../worker/index.ts)) prüft jede Anfrage, bevor er eine Datei der App herausgibt.
+
+```mermaid
+flowchart LR
+  request[Anfrage] --> cookie{Gültiges<br/>Anmelde-Cookie?}
+  cookie -->|ja| app[Dateien der App]
+  cookie -->|nein| login[Anmeldeseite]
+  login --> limit{Unter 20 Versuchen<br/>pro Minute?}
+  limit -->|nein| wait[Warten]
+  limit -->|ja| password{Passwort richtig?}
+  password -->|nein| login
+  password -->|ja| set[Cookie für 90 Tage] --> app
+```
+
+- **Ein Passwort, keine Konten:** Das Passwort liegt nur als Secret `PASSWORD` bei Cloudflare, nie im Repository. Es braucht mindestens 16 Zeichen. Fehlt es, bleibt die Seite gesperrt.
+- **Cookie:** Es enthält Ablaufzeit und HMAC-Signatur, keine Kennung. Ein neues Passwort meldet alle ab.
+- **Ohne Passwort sichtbar:** nur Anmeldeseite und Datenschutzhinweise ([`worker/pages.ts`](../worker/pages.ts)).
+- **Kostenloses Kontingent:** Ist es aufgebraucht, liefert Cloudflare bis zum nächsten Tag einen Fehler statt der ungeschützten Dateien.
+- **Veröffentlichen:** Cloudflare baut `main` über die eigene GitHub-Verbindung mit [`wrangler.jsonc`](../wrangler.jsonc). `npm run test:class` prüft Sperre und Anmeldung.
+
+Das Passwort schützt die Website, nicht die Inhalte: Der Quellcode mit allen Lektionen ist öffentlich.
+
 Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](../SECURITY.md).
 
 ## 10 Qualitätssicherung und Auslieferung

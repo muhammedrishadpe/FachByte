@@ -1,6 +1,10 @@
 node_modules
 dist
 dist-artifact
+dist-class
+.wrangler
+.dev.vars*
+.env*
 e2e/out
 *.log
 *.tsbuildinfo

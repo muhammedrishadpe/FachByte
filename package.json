@@ -18,12 +18,14 @@
     "dev": "vite",
     "build": "node scripts/licenses.mjs && tsc -b && vite build",
     "build:artifact": "node scripts/licenses.mjs && tsc -b && ARTIFACT=1 vite build --outDir dist-artifact",
+    "build:class": "node scripts/licenses.mjs && tsc -b && CLASS=1 vite build --outDir dist-class",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:e2e": "node e2e/run.mjs"
+    "test:e2e": "node e2e/run.mjs",
+    "test:class": "node e2e/klasse.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -47,6 +49,7 @@
     "typescript": "5.7",
     "typescript-eslint": "^8.77.0",
     "vite": "^6.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

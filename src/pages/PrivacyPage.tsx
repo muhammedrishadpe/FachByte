@@ -7,8 +7,9 @@ export function PrivacyPage() {
       <section className="band legal">
         <h1>Datenschutz</h1>
         <p className="lead">
-          FachByte speichert deinen Lernstand nur auf deinem eigenen Gerät. Es gibt kein Konto, keine Cookies, kein
-          Tracking und keine Werbung.
+          FachByte speichert deinen Lernstand nur auf deinem eigenen Gerät. Es gibt kein Konto, kein Tracking und keine
+          Werbung
+          {__CLASS_SITE__ ? ', nur ein technisch notwendiges Cookie für das Klassenpasswort' : ' und keine Cookies'}.
         </p>
 
         <h2>Verantwortlich</h2>
@@ -27,15 +28,7 @@ export function PrivacyPage() {
           DSGVO), und danach gelöscht. Das Postfach liegt bei Gmail (Google).
         </p>
 
-        <h2>Hosting bei GitHub Pages</h2>
-        <p>
-          Die Seite liegt bei GitHub Pages (GitHub, Inc., USA, ein Unternehmen von Microsoft). Beim Aufruf verarbeitet
-          GitHub technisch notwendige Daten, insbesondere deine <b>IP-Adresse</b>, um die Seite auszuliefern und vor
-          Angriffen zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren Bereitstellung (Art. 6
-          Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. Einzelheiten stehen in der
-          Datenschutzerklärung von GitHub (GitHub General Privacy Statement). Der Betreiber dieser Seite selbst erhält
-          keine Besucherdaten.
-        </p>
+        {__CLASS_SITE__ ? <ClassHosting /> : <PagesHosting />}
 
         <h2>Dein Lernstand</h2>
         <p>
@@ -78,8 +71,8 @@ export function PrivacyPage() {
         <h2>Keine fremden Dienste</h2>
         <p>
           Alle Dateien, auch die Schriften, liegen in der App selbst. Es werden keine Inhalte von fremden Servern
-          geladen, keine Cookies gesetzt und keine Analyse- oder Werbedienste eingebunden. Eine Content-Security-Policy
-          verhindert technisch, dass die Seite andere Server kontaktiert.
+          geladen{__CLASS_SITE__ ? '' : ', keine Cookies gesetzt'} und keine Analyse- oder Werbedienste eingebunden.
+          Eine Content-Security-Policy verhindert technisch, dass die Seite andere Server kontaktiert.
         </p>
 
         <h2>Deine Rechte</h2>
@@ -118,6 +111,51 @@ export function PrivacyPage() {
           </li>
         </ul>
       </section>
+    </>
+  );
+}
+
+function PagesHosting() {
+  return (
+    <>
+      <h2>Hosting bei GitHub Pages</h2>
+      <p>
+        Die Seite liegt bei GitHub Pages (GitHub, Inc., USA, ein Unternehmen von Microsoft). Beim Aufruf verarbeitet
+        GitHub technisch notwendige Daten, insbesondere deine <b>IP-Adresse</b>, um die Seite auszuliefern und vor
+        Angriffen zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren Bereitstellung (Art. 6
+        Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. Einzelheiten stehen in der
+        Datenschutzerklärung von GitHub (GitHub General Privacy Statement). Der Betreiber dieser Seite selbst erhält
+        keine Besucherdaten.
+      </p>
+    </>
+  );
+}
+
+/** Klassen-Seite: Die Kurzfassung für alle ohne Passwort steht in worker/pages.ts. */
+function ClassHosting() {
+  return (
+    <>
+      <h2>Hosting bei Cloudflare</h2>
+      <p>
+        Die Seite liegt bei Cloudflare, Inc. (USA). Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten,
+        insbesondere deine <b>IP-Adresse</b>, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage
+        ist das berechtigte Interesse an einer sicheren Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Grundlage ist der
+        Vertrag zur Auftragsverarbeitung von Cloudflare. Dabei können Daten in die USA übermittelt werden. Dafür nutzt
+        Cloudflare das EU-US Data Privacy Framework und Standardvertragsklauseln. Der Betreiber dieser Seite sieht nur
+        zusammengefasste Zahlen, zum Beispiel die Anzahl der Aufrufe.
+      </p>
+
+      <h2>Klassenpasswort und Cookie</h2>
+      <p>
+        Alle nutzen dasselbe Passwort. Die Anmeldung verrät deshalb nicht, wer du bist. Nach der Anmeldung speichert
+        dein Browser <b>ein technisch notwendiges Cookie</b> (__Host-fachbyte) für 90 Tage, damit du das Passwort nicht
+        jedes Mal eingeben musst. Es enthält nur ein Ablaufdatum und eine Prüfsumme (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst
+        es über die Browserdaten löschen.
+      </p>
+      <p>
+        Gegen das Erraten des Passworts zählt Cloudflare die Anmeldeversuche je IP-Adresse für eine Minute (Art. 6 Abs.
+        1 lit. f DSGVO).
+      </p>
     </>
   );
 }

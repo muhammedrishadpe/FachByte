@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 // ARTIFACT=1: Variante für Claude-Artifacts. Dort setzt Claude eigene Sicherheitsregeln und speichert selbst.
 const forArtifact = process.env.ARTIFACT === '1';
+// CLASS=1: Variante für die Klassen-Seite mit Passwort bei Cloudflare. Nur der Datenschutztext ist anders.
+const forClass = process.env.CLASS === '1';
 
 // Sicherheitsregeln für die fertige App (Content-Security-Policy):
 // nur eigene Dateien, keine fremden Server, kein Inline-Skript, keine Formulare nach außen.
@@ -34,8 +36,8 @@ const securityHeaders = (): Plugin => ({
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), ...(forArtifact ? [] : [securityHeaders()])],
-  define: { __ARTIFACT__: JSON.stringify(forArtifact) },
+  define: { __ARTIFACT__: JSON.stringify(forArtifact), __CLASS_SITE__: JSON.stringify(forClass) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: { target: 'es2022', sourcemap: false, assetsInlineLimit: 0 },
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  test: { environment: 'node', include: ['src/**/*.test.ts', 'worker/**/*.test.ts'] },
 });

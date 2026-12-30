@@ -5,8 +5,11 @@ import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dirs = execSync('npm ls --omit=dev --all --parseable', { encoding: 'utf8' })
+const dirs = execSync('npm ls --omit=dev --all --parseable --long', { encoding: 'utf8' })
   .split('\n')
+  // Optionale Pakete der Entwicklungswerkzeuge meldet npm als überzählig. Sie stecken nicht in der App.
+  .filter((line) => !line.includes(':EXTRANEOUS'))
+  .map((line) => line.replace(/:(@?[^:@]+)@[^:]*(:.*)?$/, ''))
   .filter((d) => d.includes('node_modules'))
   .filter((d, i, all) => all.indexOf(d) === i)
   .sort();
