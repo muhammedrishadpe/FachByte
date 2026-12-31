@@ -169,6 +169,10 @@ export const recap03: FkRecap = {
       '<b>80 PLUS:</b> mindestens 80 % bei 20, 50 und 100 % Last.',
     ],
     [
+      '<b>Amortisationszeit</b> = Mehrpreis ÷ Ersparnis pro Monat, auf volle Monate aufrunden.',
+      'Ersparnis = Kosten Gerät A − Kosten Gerät B. Vorher für beide: P<sub>zu</sub> = P<sub>ab</sub> ÷ η, dann Kosten pro Monat.',
+    ],
+    [
       '<b>EU-Energielabel</b> (A bis G, Pflicht z. B. bei Monitoren), <b>Blauer Engel</b> (Umwelt), <b>TCO Certified</b> (Umwelt, Ergonomie, Soziales), <b>Energy Star</b>, <b>EPEAT</b>, <b>80 PLUS</b> (Netzteile).',
       '<b>CE</b> ist kein Gütesiegel, sondern eine Erklärung des Herstellers zu EU-Vorschriften.',
       'Smartphones und Tablets haben seit Juni 2025 ein EU-Energielabel, auch mit Akku und Reparierbarkeit.',

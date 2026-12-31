@@ -485,6 +485,100 @@ export const CALC: CalcKind[] = [
       };
     },
   },
+  // ------------------------------------------------------------------ Netzteile vergleichen
+  {
+    id: 'netzteilvergleich',
+    title: 'Netzteile vergleichen: Stromkosten und Amortisation',
+    fk: 'FK 03, TK 3',
+    lesson: '/lernen/fk03/l8',
+    short: 'Wirkungsgrad → Watt → Euro pro Monat → Monate bis zur Amortisation',
+    guide: `<p>Zwei PCs sind fast gleich. Einer hat ein besseres Netzteil: Er kostet mehr, braucht aber weniger Strom. Die Frage ist: <b>Ab wann lohnt sich der höhere Preis?</b> Du brauchst dafür immer dieselben 5 Schritte.</p>
+<ol><li><b>Leistung aus dem Stromnetz:</b> benötigte Leistung ÷ Wirkungsgrad. Prozent vorher als Kommazahl schreiben: 90 % = 0,9.</li>
+<li><b>Stunden pro Monat:</b> Stunden pro Tag × Arbeitstage.</li>
+<li><b>Kosten pro Monat:</b> Watt ÷ 1.000 × Stunden × Preis pro kWh. Cent vorher in Euro umrechnen: 35 Cent = 0,35 €.</li>
+<li><b>Ersparnis pro Monat:</b> höhere Kosten − niedrigere Kosten.</li>
+<li><b>Amortisation:</b> Mehrpreis ÷ Ersparnis pro Monat, dann auf volle Monate <b>aufrunden</b>.</li></ol>
+<div class="formel">P<sub>zu</sub> = P<sub>ab</sub> ÷ η</div>
+<div class="formel">Amortisationszeit = Mehrpreis ÷ Ersparnis pro Monat</div>
+<p><b>Amortisiert</b> heißt: Die Ersparnis hat den Mehrpreis wieder hereingeholt.</p>
+<div class="bsp"><b>Beispiel:</b> Beide PCs brauchen 90 W, 8 h am Tag, 21 Arbeitstage im Monat, 35 Cent pro kWh. PC B kostet 45 € mehr.
+<table class="t"><thead><tr><th>Schritt</th><th>PC A (60 %)</th><th>PC B (90 %)</th></tr></thead><tbody>
+<tr><td>1. Leistung</td><td>90 ÷ 0,6 = 150 W</td><td>90 ÷ 0,9 = 100 W</td></tr>
+<tr><td>2. Stunden</td><td>8 × 21 = 168 h</td><td>168 h</td></tr>
+<tr><td>3. Kosten</td><td>0,15 kW × 168 h × 0,35 € = 8,82 €</td><td>0,1 kW × 168 h × 0,35 € = 5,88 €</td></tr></tbody></table>
+4. Ersparnis: 8,82 € − 5,88 € = 2,94 € pro Monat<br>
+5. 45 € ÷ 2,94 € = 15,31, aufgerundet <b>16 Monate</b></div>
+<p><b>Warum aufrunden?</b> Nach 15 Monaten sind erst 15 × 2,94 € = 44,10 € gespart, also noch keine 45 €. Nach 16 Monaten sind es 47,04 €.</p>
+<p><b>Englische Angaben:</b> Efficiency = Wirkungsgrad, useful power output = abgegebene Leistung, total power input = aufgenommene Leistung aus dem Stromnetz.</p>
+<p><b>Schnelle Kontrolle:</b> Die Leistung aus dem Stromnetz muss größer sein als die benötigte. Das Gerät mit dem besseren Wirkungsgrad muss weniger kosten.</p>
+<div class="fehler"><b>Typische Fehler:</b> mit dem Wirkungsgrad malnehmen statt teilen, die ÷ 1.000 vergessen, mit 35 statt 0,35 rechnen oder den Mehrpreis durch die Kosten eines PCs teilen statt durch die <b>Ersparnis</b>.</div>`,
+    make(r = Math.random) {
+      const pab = pick(r, [70, 75, 80, 90, 100, 110, 120]);
+      const etaA = pick(r, [50, 55, 60, 65]);
+      const etaB = pick(r, [82, 85, 88, 90, 92]);
+      const h = pick(r, [8, 10, 12]);
+      const days = pick(r, [19, 21, 22]);
+      const cent = pick(r, [28, 32, 34, 35, 38]);
+      const hours = h * days;
+      const wattA = round(pab / (etaA / 100));
+      const wattB = round(pab / (etaB / 100));
+      const cost = (watt: number) => round((watt / 1000) * hours * (cent / 100));
+      const costA = cost(wattA);
+      const costB = cost(wattB);
+      const save = round(costA - costB);
+      const usage = `Betrieb: <b>${h} h</b> pro Tag an <b>${days} Arbeitstagen</b> im Monat. Eine kWh kostet <b>${cent} Cent</b>.`;
+      const costStep = (watt: number, euro: number) =>
+        `${f(watt)} W ÷ 1.000 × ${hours} h × ${f(cent / 100)} €/kWh = <b>${f(euro)} €</b>`;
+      const kind = int(r, 0, 2);
+
+      if (kind === 0)
+        return {
+          q: `Die Bauteile eines PCs brauchen <b>${pab} W</b>. Das Netzteil hat einen Wirkungsgrad von <b>${etaA} %</b>. ${usage} Wie hoch sind die Energiekosten pro Monat in Euro (auf 2 Stellen)?`,
+          answer: costA,
+          tol: 0.05,
+          unit: '€',
+          steps: [
+            `Leistung aus dem Stromnetz: ${pab} W ÷ ${f(etaA / 100)} = ${f(wattA)} W`,
+            `Stunden pro Monat: ${h} × ${days} = ${hours} h`,
+            costStep(wattA, costA),
+          ],
+        };
+
+      // Mehrpreis so wählen, dass Runden in den Zwischenschritten die Zahl der Monate nicht ändert
+      const price = (months: number) => Math.round(save * (months - 0.5));
+      const isSafe = (euro: number) => Math.ceil(euro / (save + 0.015)) === Math.ceil(euro / (save - 0.015));
+      let months = int(r, 6, 36);
+      while (months > 2 && !isSafe(price(months))) months--;
+      const extra = price(months);
+      const x = Math.ceil(extra / save);
+      const payback = [
+        `Ersparnis pro Monat: ${f(costA)} € − ${f(costB)} € = ${f(save)} €`,
+        `Mehrpreis ÷ Ersparnis: ${extra} € ÷ ${f(save)} € = ${f(extra / save)}`,
+        `aufrunden auf volle Monate: <b>${x} Monate</b>`,
+      ];
+      if (kind === 1)
+        return {
+          q: `PC A verursacht <b>${f(costA)} €</b> Energiekosten pro Monat, PC B nur <b>${f(costB)} €</b>. PC B kostet in der Anschaffung <b>${extra} €</b> mehr. Nach wie vielen vollen Monaten hat sich PC B amortisiert?`,
+          answer: x,
+          tol: 0,
+          unit: 'Monate',
+          steps: payback,
+        };
+      return {
+        q: `Zwei PCs brauchen je <b>${pab} W</b>. Das Netzteil von PC A hat <b>${etaA} %</b> Wirkungsgrad, das von PC B <b>${etaB} %</b>. ${usage} PC B kostet <b>${extra} €</b> mehr. Nach wie vielen vollen Monaten hat sich PC B amortisiert?`,
+        answer: x,
+        tol: 0,
+        unit: 'Monate',
+        steps: [
+          `Leistung A: ${pab} W ÷ ${f(etaA / 100)} = ${f(wattA)} W, Leistung B: ${pab} W ÷ ${f(etaB / 100)} = ${f(wattB)} W`,
+          `Stunden pro Monat: ${h} × ${days} = ${hours} h`,
+          `Kosten A: ${costStep(wattA, costA)}`,
+          `Kosten B: ${costStep(wattB, costB)}`,
+          ...payback,
+        ],
+      };
+    },
+  },
   // ------------------------------------------------------------------ Angebotskalkulation
   {
     id: 'bezugspreis',

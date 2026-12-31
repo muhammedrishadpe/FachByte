@@ -70,4 +70,36 @@ describe('Rechenarten', () => {
       else expect(t.answer, q).toBe(Math.ceil((perDay * mib) / 1024 ** 2));
     }
   });
+
+  it('netzteilvergleich: gerundet und ungerundet gerechnet kommt dasselbe heraus', () => {
+    const kind = CALC.find((c) => c.id === 'netzteilvergleich')!;
+    const num = (text: string, re: RegExp) => Number(re.exec(text)![1].replace(/\./g, '').replace(',', '.'));
+    const r = seeded(11);
+    const seen = { cost: 0, payback: 0, full: 0 };
+    for (let i = 0; i < 3000; i++) {
+      const t = kind.make(r);
+      const q = t.q.replace(/<\/?b>/g, '');
+      if (q.startsWith('PC A verursacht')) {
+        const save = num(q, /verursacht ([\d,]+) €/) - num(q, /nur ([\d,]+) €/);
+        expect(t.answer, q).toBe(Math.ceil(num(q, /Anschaffung (\d+) €/) / save));
+        seen.payback++;
+        continue;
+      }
+      const cost = (eta: number) =>
+        ((num(q, /(\d+) W/) / (eta / 100) / 1000) *
+          num(q, /(\d+) h/) *
+          num(q, /(\d+) Arbeitstagen/) *
+          num(q, /(\d+) Cent/)) /
+        100;
+      const a = cost(num(q, /(\d+) %/));
+      if (t.unit === '€') {
+        expect(Math.abs(t.answer - a), q).toBeLessThan(0.01);
+        seen.cost++;
+      } else {
+        expect(t.answer, q).toBe(Math.ceil(num(q, /kostet (\d+) € mehr/) / (a - cost(num(q, /PC B (\d+) %/)))));
+        seen.full++;
+      }
+    }
+    expect(Math.min(...Object.values(seen))).toBeGreaterThan(500);
+  });
 });

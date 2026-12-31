@@ -909,6 +909,27 @@ P<sub>zu</sub> = 300 W ÷ 0,90 = <b>333,3 W</b> aus der Steckdose. Verlust: 333,
           },
         },
         {
+          h: 'Netzteile vergleichen: Ab wann lohnt sich das bessere?',
+          body: `<p>Ein Gerät mit besserem Wirkungsgrad kostet oft mehr, spart aber jeden Monat Strom. <b>Amortisiert</b> hat es sich, wenn die Ersparnis den Mehrpreis hereingeholt hat.</p>
+<ol><li>Leistung aus dem Stromnetz für beide Geräte: P<sub>ab</sub> ÷ η</li><li>Energiekosten pro Monat für beide Geräte</li><li>Ersparnis = höhere Kosten − niedrigere Kosten</li><li>Mehrpreis ÷ Ersparnis pro Monat, auf volle Monate aufrunden</li></ol>
+<div class="formel">Amortisationszeit = Mehrpreis ÷ Ersparnis pro Monat</div>
+<div class="bsp"><b>Beispiel:</b> Zwei PCs brauchen je 90 W und laufen 168 h im Monat (8 h × 21 Tage). Strompreis 0,35 €/kWh. PC B kostet 45 € mehr.<br>
+1. PC A mit 60 %: 90 ÷ 0,6 = 150 W. PC B mit 90 %: 90 ÷ 0,9 = 100 W<br>
+2. PC A: 0,15 kW × 168 h × 0,35 € = 8,82 €. PC B: 0,1 kW × 168 h × 0,35 € = 5,88 €<br>
+3. 8,82 € − 5,88 € = 2,94 € Ersparnis pro Monat<br>
+4. 45 € ÷ 2,94 € = 15,31, also <b>16 Monate</b></div>
+<p>Auf der Seite <b>Rechnen</b> übst du das mit immer neuen Zahlen: „Netzteile vergleichen“.</p>
+<div class="fehler"><b>Typischer Fehler:</b> Den Mehrpreis durch die Kosten eines Geräts teilen. Richtig ist immer die <b>Ersparnis</b>, also der Unterschied zwischen beiden.</div>`,
+          check: {
+            type: 'num',
+            q: 'PC A kostet 7,40 € Strom im Monat, PC B nur 4,90 €. PC B kostet beim Kauf 60 € mehr. Nach wie vielen Monaten hat sich PC B amortisiert?',
+            answer: 24,
+            tol: 0,
+            unit: 'Monate',
+            explain: 'Ersparnis: 7,40 € − 4,90 € = 2,50 € pro Monat. 60 € ÷ 2,50 € = 24 Monate.',
+          },
+        },
+        {
           h: 'Gütesiegel für Energieeffizienz und Umwelt',
           body: `<table class="t"><thead><tr><th>Siegel</th><th>Aussage</th></tr></thead><tbody>
 <tr><td>EU-Energielabel</td><td>Energieeffizienzklasse A bis G, Pflicht z. B. für Monitore und Fernseher</td></tr>
