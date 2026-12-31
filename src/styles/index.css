@@ -1,0 +1,13 @@
+/* Einstieg für die Gestaltung. Die Begründung der Farben und Regeln steht in docs/DESIGN.md.
+   Tailwind liefert nur den Reset und einzelne Hilfsklassen. */
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css' layer(components);
+@import './layout.css' layer(components);
+@import './controls.css' layer(components);
+@import './home.css' layer(components);
+@import './progress.css' layer(components);
+@import './lesson.css' layer(components);
+@import './widgets.css' layer(components);
+@import './practice.css' layer(components);
+@import './simulation.css' layer(components);

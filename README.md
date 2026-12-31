@@ -99,6 +99,7 @@ docs/          Architektur und Bilder
 | Dokument                                 | Inhalt                                                          |
 | ---------------------------------------- | --------------------------------------------------------------- |
 | [Architektur](docs/ARCHITECTURE.md)      | Aufbau, Datenmodell, Sicherheitskonzept, Entwurfsentscheidungen |
+| [Gestaltung](docs/DESIGN.md)             | Farben, Schrift und Regeln, mit den Studien dahinter            |
 | [Lerninhalte schreiben](docs/INHALTE.md) | Datenformat für Lektionen, Aufgaben und Karteikarten            |
 | [Mitmachen](CONTRIBUTING.md)             | Fehler melden, Änderungen einreichen, Urheberrecht              |
 | [Sicherheit](SECURITY.md)                | Sicherheitslücken vertraulich melden                            |

@@ -72,7 +72,7 @@ export function NavIcon({ name }: { name: keyof typeof paths }) {
   );
 }
 
-/** Logo: ein Byte aus acht Bits. Fünf sind gelernt, das orange ist als Nächstes dran. */
+/** Logo: ein Byte aus acht Bits. Fünf sind gelernt, das gelbe ist als Nächstes dran. */
 export function Logo() {
   return (
     <svg className="logo" viewBox="0 0 40 28" aria-hidden="true">
@@ -84,8 +84,8 @@ export function Logo() {
           width="8"
           height="12"
           rx="2.5"
-          fill={i === 5 ? '#ff9a55' : '#ffffff'}
-          opacity={i > 5 ? 0.28 : 1}
+          className={i === 5 ? 'next' : undefined}
+          opacity={i > 5 ? 0.3 : 1}
         />
       ))}
     </svg>

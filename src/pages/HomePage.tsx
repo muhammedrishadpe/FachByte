@@ -60,8 +60,56 @@ export function HomePage() {
   return (
     <>
       <section className="band hero">
+        <div className="todo">
+          <h2>Heute</h2>
+          {reviewFirst && <WeeklyTask week={review} main />}
+          {next ? (
+            <Link className={`task ${reviewFirst ? '' : 'main'}`} to={`/lernen/${next.fk.id}/${next.lesson.id}`}>
+              <span className="k">
+                Weiterlernen · {next.fk.nr} {next.fk.title}
+              </span>
+              <b>{next.lesson.title}</b>
+              <span className="m">ca. {next.lesson.min} Minuten</span>
+              {!reviewFirst && <GoArrow />}
+            </Link>
+          ) : (
+            <div className="task">
+              <b>Alle Lektionen erledigt.</b>
+              <span className="m">Übe und wiederhole jetzt bis zur Prüfung.</span>
+            </div>
+          )}
+          {review.open.length > 0 && !reviewFirst && <WeeklyTask week={review} />}
+          <button type="button" className="task" disabled={!due} onClick={() => startPractice('due')}>
+            <span className="k">Wiederholen</span>
+            <b>{due ? `${due} fällig` : 'Nichts fällig'}</b>
+            <span className="m">
+              {due ? 'Kurz bevor du es vergisst' : 'Neue Wiederholungen entstehen, wenn du Lektionen abschließt'}
+            </span>
+          </button>
+          {later > 0 && (
+            <Link className="task" to="/merkliste">
+              <span className="k">Merkliste</span>
+              <b>{later} vorgemerkt</b>
+              <span className="m">Noch einmal lernen, wenn du Zeit hast</span>
+            </Link>
+          )}
+          <div className="goal">
+            <div className="gl">
+              <span>Tagesziel</span>
+              <span>
+                {xpToday} / {XP.dailyGoal} XP
+              </span>
+            </div>
+            <Bar value={xpToday / XP.dailyGoal} label="Tagesziel" />
+            <div className="gl">
+              <span>Lernserie</span>
+              <span>
+                {days} {days === 1 ? 'Tag' : 'Tage'}
+              </span>
+            </div>
+          </div>
+        </div>
         <div className="count">
-          <HeroArt />
           {settings.date ? (
             <>
               <Countdown exam={settings.date} />
@@ -125,55 +173,7 @@ export function HomePage() {
               </div>
             </>
           )}
-        </div>
-        <div className="todo">
-          <h2>Heute</h2>
-          {reviewFirst && <WeeklyTask week={review} main />}
-          {next ? (
-            <Link className={`task ${reviewFirst ? '' : 'main'}`} to={`/lernen/${next.fk.id}/${next.lesson.id}`}>
-              <span className="k">
-                Weiterlernen · {next.fk.nr} {next.fk.title}
-              </span>
-              <b>{next.lesson.title}</b>
-              <span className="m">ca. {next.lesson.min} Minuten</span>
-              {!reviewFirst && <GoArrow />}
-            </Link>
-          ) : (
-            <div className="task">
-              <b>Alle Lektionen erledigt.</b>
-              <span className="m">Übe und wiederhole jetzt bis zur Prüfung.</span>
-            </div>
-          )}
-          {review.open.length > 0 && !reviewFirst && <WeeklyTask week={review} />}
-          <button type="button" className="task" disabled={!due} onClick={() => startPractice('due')}>
-            <span className="k">Wiederholen</span>
-            <b>{due ? `${due} fällig` : 'Nichts fällig'}</b>
-            <span className="m">
-              {due ? 'Kurz bevor du es vergisst' : 'Neue Wiederholungen entstehen, wenn du Lektionen abschließt'}
-            </span>
-          </button>
-          {later > 0 && (
-            <Link className="task" to="/merkliste">
-              <span className="k">Merkliste</span>
-              <b>{later} vorgemerkt</b>
-              <span className="m">Noch einmal lernen, wenn du Zeit hast</span>
-            </Link>
-          )}
-          <div className="goal">
-            <div className="gl">
-              <span>Tagesziel</span>
-              <span>
-                {xpToday} / {XP.dailyGoal} XP
-              </span>
-            </div>
-            <Bar value={xpToday / XP.dailyGoal} label="Tagesziel" />
-            <div className="gl">
-              <span>Lernserie</span>
-              <span>
-                {days} {days === 1 ? 'Tag' : 'Tage'}
-              </span>
-            </div>
-          </div>
+          <HeroArt />
         </div>
       </section>
 

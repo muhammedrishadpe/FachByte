@@ -1,0 +1,100 @@
+/* Schriften, Farben und Maße. Farben werden nur hier festgelegt.
+
+   Jede Farbe hat genau eine Bedeutung:
+     acc  Blau   Bedienung und Fortschritt
+     cue  Honig  „hier hinschauen“: nächster Schritt und Merksätze
+     ok   Grün   richtig, erledigt, Tipp
+     no   Ton    Fehler und Warnung (kein Signalrot) */
+
+@font-face {
+  font-family: Gabarito;
+  src: url(../assets/fonts/gabarito.woff2) format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(../assets/fonts/inter.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url(../assets/fonts/jbm-400.woff2) format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url(../assets/fonts/jbm-600.woff2) format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Hell und Dunkel ohne light-dark(), denn das können iPhones erst ab iOS 17.5 (sonst fehlen alle Farben).
+   Jede Farbe steht als var(--light, hell) var(--dark, dunkel). Der leere Schalter verschwindet,
+   der Schalter mit „initial“ zeigt seine Farbe. */
+@layer base {
+  :root,
+  :root[data-theme='light'] {
+    --light: initial;
+    --dark: ;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --light: ;
+      --dark: initial;
+    }
+  }
+  :root[data-theme='dark'] {
+    --light: ;
+    --dark: initial;
+  }
+
+  :root {
+    color-scheme: light dark;
+
+    /* Flächen und Text */
+    --bg: var(--light, #eff1f6) var(--dark, #191e29);
+    --panel: var(--light, #fdfdfe) var(--dark, #222937);
+    --line: var(--light, #d8dde8) var(--dark, #394356);
+    --ink: var(--light, #262f42) var(--dark, #dfe4ee);
+    --ink2: var(--light, #566078) var(--dark, #a9b3c7);
+
+    /* Bedeutungsfarben, jeweils kräftig und als ruhige Fläche */
+    --acc: var(--light, #3f5688) var(--dark, #a3b8e6);
+    --accbg: var(--light, #dfe5f2) var(--dark, #2e3950);
+    --onacc: var(--light, #ffffff) var(--dark, #18213a);
+    --hero: var(--light, #3f5688) var(--dark, #3a4d7a);
+    --onhero: #e8edf8;
+    --cue: var(--light, #e8b954) var(--dark, #d9ae5c);
+    --cuebg: var(--light, #faf1dc) var(--dark, #373226);
+    --oncue: #262f42;
+    --ok: var(--light, #2c694e) var(--dark, #93cbab);
+    --okbg: var(--light, #e1efe7) var(--dark, #243a32);
+    --no: var(--light, #9a4722) var(--dark, #eda987);
+    --nobg: var(--light, #f9e9e0) var(--dark, #3e2f29);
+    --mid: var(--light, #775810) var(--dark, #dfbd75);
+
+    /* Diagramme: Orange für den kritischen Weg, a und b für zwei Angebote im Vergleich */
+    --crit: var(--light, #c4691f) var(--dark, #eb9c5a);
+    --a: var(--acc);
+    --b: var(--crit);
+
+    /* Maße */
+    --r-s: 8px;
+    --r: 14px;
+    --r-l: 24px;
+    --read: 68ch;
+
+    --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --display: Gabarito, var(--sans);
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+}

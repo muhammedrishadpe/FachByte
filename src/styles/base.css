@@ -1,0 +1,162 @@
+/* Grundregeln für Text und Elemente */
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+  overflow-x: clip;
+}
+a {
+  color: var(--acc);
+}
+b,
+strong {
+  font-weight: 600;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+}
+h1 {
+  margin: 0.2em 0 0.35em;
+  font-size: clamp(29px, 3.6vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-wrap: balance;
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.35;
+}
+p {
+  margin: 0 0 12px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+code {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+pre,
+.scroll {
+  overflow-x: auto;
+}
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+  border-radius: var(--r-s);
+}
+
+.muted,
+.hint {
+  color: var(--ink2);
+}
+.hint {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.lead {
+  max-width: var(--read);
+  color: var(--ink2);
+  font-size: 18px;
+}
+.lead + h2 {
+  margin-top: 28px;
+}
+.meta {
+  color: var(--ink2);
+  font-size: 14px;
+}
+.nr {
+  color: var(--ink2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.inline-link {
+  text-decoration: underline;
+}
+
+/* Tabellen */
+.t {
+  width: 100%;
+  margin: 6px 0 16px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.t th,
+.t td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.t th {
+  color: var(--ink2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Handy: jede Tabellenzeile wird zu einem Block mit Beschriftung */
+@media (max-width: 600px) {
+  .stack thead {
+    display: none;
+  }
+  .stack tr {
+    display: grid;
+    padding-block: 10px;
+  }
+  .stack td {
+    display: flow-root;
+    padding: 3px 0;
+    padding-inline-start: 8em;
+    border: 0;
+    text-align: start;
+  }
+  .stack td::before {
+    content: attr(data-l);
+    float: inline-start;
+    width: 7.5em;
+    margin-inline-start: -8em;
+  }
+}
+
+/* Wer Bewegung am Gerät abschaltet, bekommt keine */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

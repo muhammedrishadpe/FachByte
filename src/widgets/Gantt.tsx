@@ -48,7 +48,7 @@ export function Gantt() {
                 width={X(o.fez) - X(o.faz)}
                 height={rh - 12}
                 rx="4"
-                fill={crit ? 'var(--no)' : 'var(--acc)'}
+                fill={crit ? 'var(--crit)' : 'var(--acc)'}
                 opacity={crit ? 0.9 : 0.55}
               >
                 <title>
