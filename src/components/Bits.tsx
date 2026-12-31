@@ -1,4 +1,4 @@
-// Lernstand in Bits: jede Lektion ist ein Feld. Gefüllt = erledigt, orange = als Nächstes, halb = begonnen.
+// Lernstand in Bits: jede Lektion ist ein Feld. Gefüllt = erledigt, gelb = als Nächstes, halb = begonnen.
 import type { Fragenkomplex } from '@/content/catalog';
 import { lessonProgress } from '@/state/selectors';
 import type { LearnState } from '@/state/types';

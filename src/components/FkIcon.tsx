@@ -1,5 +1,5 @@
 // Eigene kleine Zeichnungen: ein Bild je Fragenkomplex, damit man die Themen auf einen Blick wiedererkennt.
-// „fill“ ist die helle Fläche, „solid“ der kräftige Akzent, der Rest sind Linien. Farben in app.css (.fk-icon).
+// „fill“ ist die helle Fläche, „solid“ der kräftige Akzent, der Rest sind Linien. Farben in styles/progress.css (.fk-icon).
 const ART: Record<string, React.ReactNode> = {
   // Arbeitsaufgaben planen: Gantt-Balken
   fk01: (

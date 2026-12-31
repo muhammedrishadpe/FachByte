@@ -1,0 +1,183 @@
+/* Prüfungssimulation über 90 Minuten */
+.sim-rules {
+  max-width: var(--read);
+  padding-left: 22px;
+  list-style: disc;
+}
+.sim-rules li {
+  margin-bottom: 10px;
+}
+
+/* Leiste mit Uhr und Aufgaben, bleibt oben stehen */
+.sim-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.sim-bar .confirm,
+.sim-bar .warn {
+  flex-basis: 100%;
+  margin: 0;
+}
+.sim-tabs {
+  display: grid;
+  flex-basis: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.sim-tabs button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 8px;
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-s);
+  background: var(--panel);
+  font-size: 15px;
+  font-weight: 600;
+}
+.sim-tabs span:last-child {
+  color: var(--ink2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.sim-tabs .full {
+  background: var(--accbg);
+}
+.sim-tabs [aria-current='true'] {
+  border-color: var(--acc);
+}
+
+/* Aufgabe mit Teilaufgaben */
+.sim-scenario {
+  padding: 14px 18px;
+  border-radius: var(--r);
+  background: var(--accbg);
+}
+.sim-task h1 {
+  margin: 20px 0 4px;
+  font-size: 26px;
+}
+.sim-task h1:focus,
+.sim-anchor:focus {
+  outline: none;
+}
+.sim-anchor {
+  scroll-margin-top: 150px;
+}
+.sim-part {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.sim-part .numrow {
+  margin-top: 10px;
+}
+.sim-q {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sim-pts {
+  color: var(--ink2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Eigene Antwort und Bewertung */
+.sim-own p {
+  margin: 4px 0 0;
+}
+.sim-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sim-ok {
+  color: var(--ok);
+}
+.sim-no {
+  color: var(--no);
+}
+.sim-marks {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sim-marks li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 0;
+}
+.sim-marks li + li {
+  border-top: 1px solid color-mix(in srgb, var(--acc) 20%, transparent);
+}
+.sim-marks li > span:first-child {
+  flex: 1 1 220px;
+}
+.sim-seg {
+  display: flex;
+  gap: 6px;
+}
+.sim-seg label {
+  position: relative;
+}
+.sim-seg input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.sim-seg label > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--panel);
+  font-weight: 600;
+}
+.sim-seg input:checked + span {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: var(--onacc);
+}
+.sim-seg input:focus-visible + span {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* Handy: Platz für den Farbschema-Knopf über der Leiste, dafür ist die Leiste selbst flach */
+@media (max-width: 900px) {
+  .sim-bar {
+    gap: 8px 12px;
+    margin-top: 44px;
+    padding-right: 0;
+  }
+  .sim-bar > b {
+    flex: 1 1 0;
+    font-size: 16px;
+  }
+}
+h1 + .sim-bar {
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .sim-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

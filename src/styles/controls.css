@@ -1,0 +1,312 @@
+/* Wiederkehrende Bausteine: Knöpfe, Felder, Balken, Kacheln, Dialog */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid var(--acc);
+  border-radius: 999px;
+  background: var(--acc);
+  color: var(--onacc);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--acc) 88%, var(--ink));
+}
+.btn.sec,
+.btn.warnb {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--acc);
+}
+.btn.warnb {
+  color: var(--no);
+}
+.btn.sec:hover,
+.btn.warnb:hover {
+  border-color: currentColor;
+}
+.btn.sm {
+  min-height: 38px;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+.btn:disabled {
+  opacity: 0.45;
+}
+.linkbtn {
+  padding: 4px;
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Merkliste-Knopf */
+.later-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.later-btn:hover {
+  border-color: var(--acc);
+}
+.later-btn[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--accbg);
+  color: var(--acc);
+}
+.bookmark {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.bookmark.filled {
+  fill: currentColor;
+}
+
+/* Eingaben */
+.num,
+select,
+textarea,
+.fields input {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ink2) 45%, var(--line));
+  border-radius: var(--r-s);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 16px;
+}
+.num,
+.fields input {
+  font-family: var(--mono);
+}
+.num {
+  width: min(100%, 240px);
+}
+.numrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.unit {
+  color: var(--ink2);
+}
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  resize: vertical;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 12px;
+}
+.fields.set {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  margin: 14px 0;
+}
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink2);
+  font-size: 14px;
+}
+
+/* Fortschrittsbalken */
+.bar {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acc);
+  transition: width 0.4s ease-out;
+}
+.bar.g i {
+  background: var(--ok);
+}
+.bar.m i {
+  background: var(--mid);
+}
+.bar.w i {
+  background: var(--no);
+}
+
+/* Kurze Zustände als Wort auf ruhiger Fläche */
+.pill,
+.cst,
+.st {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accbg);
+  color: var(--acc);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pill.g,
+.cst-ok,
+.st-done {
+  background: var(--okbg);
+  color: var(--ok);
+}
+.pill.w,
+.cst-run {
+  background: var(--nobg);
+  color: var(--no);
+}
+.pill.m,
+.st-run {
+  background: var(--cuebg);
+  color: var(--mid);
+}
+
+/* Kacheln */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 150px;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  background: var(--panel);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.tile:hover:not(:disabled) {
+  border-color: var(--acc);
+}
+.tile b {
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.25;
+}
+.tile span {
+  color: var(--ink2);
+  font-size: 15px;
+}
+.tile .n {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--acc);
+  font-size: 14px;
+  font-weight: 500;
+}
+.tile:disabled {
+  border-color: var(--line);
+  background: transparent;
+}
+.tile:disabled b,
+.tile:disabled .n {
+  color: var(--ink2);
+}
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: var(--r);
+  background: var(--accbg);
+}
+.tile-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tile .fk-icon {
+  margin-bottom: 6px;
+}
+
+/* Rückfragen, Hinweise, Dialog */
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: var(--r);
+  background: var(--nobg);
+}
+.warn {
+  margin-top: 10px;
+  color: var(--no);
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  max-width: min(92vw, 460px);
+  padding: 12px 20px;
+  transform: translateX(-50%);
+  border-radius: var(--r);
+  background: var(--ink);
+  color: var(--bg);
+  text-align: center;
+  pointer-events: none;
+}
+.dlg {
+  width: 100%;
+  max-width: min(620px, calc(100vw - 32px));
+  margin: auto;
+  padding: 28px;
+  border: 0;
+  border-radius: var(--r-l);
+  background: var(--panel);
+  color: var(--ink);
+}
+.dlg::backdrop {
+  background: rgb(20 34 40 / 0.5);
+}
+.dlg h2 {
+  margin-bottom: 8px;
+}
+.err {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  color: var(--no);
+}
+
+/* Handy: Hinweise stehen über der Navigation statt darauf */
+@media (max-width: 900px) {
+  .toast {
+    bottom: 124px;
+  }
+}

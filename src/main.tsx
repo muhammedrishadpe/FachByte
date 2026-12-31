@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { startDomTranslation } from './i18n/translateDom';
 import { initTheme } from './lib/theme';
-import './styles/app.css';
+import './styles/index.css';
 
 initTheme();
 const root = document.getElementById('root')!;

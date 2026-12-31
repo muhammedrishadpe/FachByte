@@ -1,0 +1,166 @@
+/* Interaktive Elemente in den Lektionen */
+.widget {
+  margin: 20px 0;
+}
+.calc,
+.osi-info {
+  padding: 18px;
+  border-radius: var(--r);
+  background: var(--bg);
+}
+.steps {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  font-family: var(--mono);
+  font-size: 14px;
+  list-style: decimal;
+}
+.steps li {
+  margin-bottom: 6px;
+}
+.be-chart,
+.gantt {
+  display: block;
+  width: 100%;
+}
+.be-chart {
+  margin-top: 12px;
+}
+.legend {
+  margin: 8px 0 0;
+  color: var(--ink2);
+  font-size: 14px;
+}
+.lg {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--acc);
+  opacity: 0.55;
+}
+.lg.crit {
+  background: var(--crit);
+  opacity: 0.9;
+}
+
+/* OSI-Modell */
+.osi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 16px;
+}
+.osi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.osi-l {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--r-s);
+  background: var(--bg);
+  text-align: left;
+  transition: background 0.25s;
+}
+.osi-l.on {
+  background: var(--acc);
+  color: var(--onacc);
+}
+.osi-n {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.osi-en {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.osi-info {
+  font-size: 15px;
+}
+.osi-info dl,
+.osi-info dd {
+  margin: 0;
+}
+.osi-info dt {
+  margin-top: 8px;
+  color: var(--ink2);
+  font-size: 14px;
+}
+.osi-cap {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* Netzplan */
+.np {
+  padding-bottom: 6px;
+  overflow-x: auto;
+}
+.np-cols {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 590px;
+}
+.np-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+.np-arr {
+  color: var(--ink2);
+  font-size: 15px;
+}
+.np-t {
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+.nk {
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-s);
+  background: var(--panel);
+  font-size: 12.5px;
+  transition: border-color 0.25s;
+}
+.nk.crit {
+  border-color: var(--crit);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--crit) 25%, transparent);
+}
+.nk3 {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr 1fr;
+  min-height: 22px;
+  font-family: var(--mono);
+  line-height: 22px;
+  text-align: center;
+  white-space: nowrap;
+}
+.nk3 span + span {
+  border-left: 1px solid var(--line);
+}
+.nk3 span:nth-child(2) {
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 11px;
+}
+.nkm {
+  padding: 5px 7px;
+  border-block: 1px solid var(--line);
+  line-height: 1.35;
+}
+.nkm small {
+  color: var(--ink2);
+}
+
+@media (max-width: 900px) {
+  .osi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

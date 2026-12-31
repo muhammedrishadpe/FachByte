@@ -1,0 +1,290 @@
+/* Lektion: Hier wird gelesen. Große Schrift, viel Zeilenabstand, begrenzte Zeilenlänge, keine Ablenkung. */
+.lesson > .later-btn {
+  margin-bottom: 26px;
+}
+.lgrid {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: start;
+  gap: 36px;
+}
+.toc {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.toc a {
+  padding: 8px 10px;
+  border-radius: var(--r-s);
+  color: var(--ink);
+  text-decoration: none;
+}
+.toc a:hover {
+  background: var(--accbg);
+}
+.toc a.lock {
+  background: none;
+  color: var(--ink2);
+  opacity: 0.65;
+  cursor: default;
+}
+.secs {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 760px;
+}
+.lsec {
+  padding: clamp(20px, 3.4vw, 44px);
+  border-radius: var(--r-l);
+  background: var(--panel);
+  scroll-margin-top: 16px;
+}
+.lsec + .lsec {
+  margin-top: 0;
+}
+.lesson > .lsec {
+  max-width: 860px;
+  margin-top: 24px;
+}
+.lsec h2 {
+  margin-bottom: 18px;
+  font-size: 26px;
+}
+
+.body {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.lsec .body {
+  font-size: 18px;
+}
+.body p {
+  margin-bottom: 16px;
+}
+.body ul,
+.body ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.body ul {
+  list-style: disc;
+}
+.body ol {
+  list-style: decimal;
+}
+.body li {
+  margin-bottom: 6px;
+}
+.body li::marker {
+  color: var(--ink2);
+}
+.body blockquote {
+  margin: 0 0 16px;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--line);
+}
+
+/* Lernkästen: gleiche Form, die Farbe sagt, worum es geht */
+.merke,
+.fehler,
+.tipp,
+.bsp {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-radius: var(--r);
+}
+.bsp {
+  background: var(--bg);
+}
+.tipp {
+  background: var(--okbg);
+}
+.fehler {
+  background: var(--nobg);
+}
+.merke {
+  background: var(--cuebg);
+}
+/* Textmarker auf dem ersten Wort: nur für Merksätze, damit er auffällt */
+.merke > b:first-child {
+  padding-inline: 3px;
+  margin-inline-start: -3px;
+  background: linear-gradient(
+    transparent 52%,
+    var(--light, #f3d189) var(--dark, #6b5729) 52%,
+    var(--light, #f3d189) var(--dark, #6b5729) 92%,
+    transparent 92%
+  );
+}
+.merke > :last-child,
+.fehler > :last-child,
+.tipp > :last-child,
+.bsp > :last-child {
+  margin-bottom: 0;
+}
+.formel {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border-block: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 16px;
+  text-align: center;
+}
+.bsp .formel {
+  margin-block: 12px;
+}
+.body pre,
+.q pre,
+.stage pre {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: var(--r-s);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre;
+}
+.bsp pre {
+  background: var(--panel);
+}
+
+/* Breite Tabellen und Code: Schatten am Rand zeigt, dass man seitlich weiterwischen kann */
+.body .t {
+  display: block;
+  margin: 16px 0 20px;
+  overflow-x: auto;
+}
+.lsec .body .t,
+.lsec .body pre {
+  --cover: var(--panel);
+  --edge: color-mix(in srgb, var(--acc) 35%, transparent);
+  background:
+    linear-gradient(var(--cover), var(--cover)) left / 24px 100% no-repeat local,
+    linear-gradient(var(--cover), var(--cover)) right / 24px 100% no-repeat local,
+    linear-gradient(to right, var(--edge), transparent) left / 12px 100% no-repeat scroll,
+    linear-gradient(to left, var(--edge), transparent) right / 12px 100% no-repeat scroll,
+    var(--cover);
+}
+.lsec .body pre,
+.lsec .body .bsp .t {
+  --cover: var(--bg);
+}
+.lsec .body .bsp pre {
+  --cover: var(--panel);
+}
+.lsec .body .merke .t {
+  --cover: var(--cuebg);
+}
+.lsec .body .tipp .t {
+  --cover: var(--okbg);
+}
+.lsec .body .fehler .t {
+  --cover: var(--nobg);
+}
+.uml {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 18px 0;
+}
+.uml.org {
+  max-width: 420px;
+}
+.uml.pdca {
+  max-width: 300px;
+}
+
+/* Kontrollfrage und Abschluss */
+.check {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.check summary {
+  min-height: 32px;
+  color: var(--acc);
+  font-weight: 500;
+  cursor: pointer;
+}
+.finish {
+  padding: clamp(20px, 3.4vw, 36px);
+  border-radius: var(--r-l);
+  background: var(--okbg);
+}
+.finish .bits {
+  --empty: color-mix(in srgb, var(--acc) 20%, var(--okbg));
+  margin-bottom: 16px;
+}
+.sum,
+.feyn {
+  margin-bottom: 16px;
+  padding: 20px 24px;
+  border-radius: var(--r);
+  background: var(--panel);
+}
+.sum ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.sum li {
+  margin-bottom: 8px;
+}
+.model {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: var(--r);
+  background: var(--accbg);
+}
+.later-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 16px 0 0;
+}
+
+@media (max-width: 900px) {
+  .lgrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .toc {
+    position: static;
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .toc a {
+    flex: none;
+    background: var(--accbg);
+  }
+}
+@media (max-width: 600px) {
+  .lsec .body {
+    font-size: 17px;
+  }
+  .lsec h2 {
+    font-size: 23px;
+  }
+  .body .t {
+    font-size: 14px;
+  }
+  .body .t th,
+  .body .t td {
+    padding: 8px 7px;
+  }
+  .merke,
+  .fehler,
+  .tipp,
+  .bsp {
+    padding: 14px 16px;
+  }
+}

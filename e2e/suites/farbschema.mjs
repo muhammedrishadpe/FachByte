@@ -10,7 +10,7 @@ export default async function ({ newPage, check }) {
     await clickText(p, 'Dunkel', '.side');
     check((await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Schalter Dunkel wirkt sofort');
     const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    check(bg !== 'rgb(244, 241, 251)', 'dunkler Hintergrund');
+    check(bg !== 'rgb(237, 242, 242)', 'dunkler Hintergrund');
     await p.reload({ waitUntil: 'networkidle0' });
     check(
       (await p.evaluate(() => document.documentElement.dataset.theme)) === 'dark',
@@ -24,11 +24,11 @@ export default async function ({ newPage, check }) {
       });
     await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
     await clickText(p, 'Hell', '.side');
-    check((await colors()) === 'rgb(244, 241, 251) rgb(29, 24, 48)', 'Hell gilt auch, wenn das Gerät dunkel ist');
+    check((await colors()) === 'rgb(237, 242, 242) rgb(34, 52, 60)', 'Hell gilt auch, wenn das Gerät dunkel ist');
     await clickText(p, 'Auto', '.side');
-    check((await colors()) === 'rgb(17, 14, 26) rgb(239, 235, 249)', 'Auto: dunkel auf dunklem Gerät');
+    check((await colors()) === 'rgb(23, 33, 38) rgb(220, 229, 230)', 'Auto: dunkel auf dunklem Gerät');
     await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
-    check((await colors()) === 'rgb(244, 241, 251) rgb(29, 24, 48)', 'Auto: hell auf hellem Gerät');
+    check((await colors()) === 'rgb(237, 242, 242) rgb(34, 52, 60)', 'Auto: hell auf hellem Gerät');
     const css = await p.evaluate(async () => {
       const files = [...document.querySelectorAll('link[rel=stylesheet]')].map((l) =>
         fetch(l.href).then((r) => r.text()),
