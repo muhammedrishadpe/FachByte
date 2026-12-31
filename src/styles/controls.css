@@ -294,7 +294,7 @@ textarea {
   color: var(--ink);
 }
 .dlg::backdrop {
-  background: rgb(24 28 20 / 0.5);
+  background: rgb(20 24 34 / 0.5);
 }
 .dlg h2 {
   margin-bottom: 8px;
