@@ -64,7 +64,7 @@
   border-color: var(--acc);
   background: radial-gradient(var(--acc) 45%, transparent 50%);
 }
-.opts[role='group'] .opt[aria-checked='true'] .box {
+.opts[role='group'] .opt[aria-checked='true']:not(.right, .wrong) .box {
   background: var(--acc);
 }
 .opt.right,
@@ -76,6 +76,27 @@
 .opt.wrong[aria-checked='true'] {
   border-color: var(--no);
   background: var(--nobg);
+}
+/* Haken und Kreuz: Das Ergebnis ist auch ohne Farbe erkennbar */
+.opts .opt.right .box,
+.opts .opt.wrong .box {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: var(--ok);
+  color: var(--panel);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+}
+.opts .opt.wrong .box {
+  background: var(--no);
+}
+.opt.right .box::after {
+  content: '✓';
+}
+.opt.wrong .box::after {
+  content: '✕';
 }
 .mrow {
   display: grid;

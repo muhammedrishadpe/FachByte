@@ -1,10 +1,10 @@
 /* Schriften, Farben und Maße. Farben werden nur hier festgelegt.
 
    Jede Farbe hat genau eine Bedeutung:
-     acc  Blau     Bedienung und Fortschritt
-     cue  Honig    „hier hinschauen“: nächster Schritt und Merksätze
-     ok   Grün     richtig, erledigt, Tipp
-     no   Ton      Fehler und Warnung (kein Signalrot) */
+     acc  Moosgrün  Bedienung und Fortschritt
+     cue  Honig     „hier hinschauen“: nächster Schritt und Merksätze
+     ok   Blaugrün  richtig, erledigt, Tipp
+     no   Ton       Fehler und Warnung (kein Signalrot) */
 
 @font-face {
   font-family: Gabarito;
@@ -55,23 +55,23 @@
     color-scheme: light dark;
 
     /* Flächen und Text */
-    --bg: var(--light, #eff1f6) var(--dark, #191e29);
-    --panel: var(--light, #fdfdfe) var(--dark, #222937);
-    --line: var(--light, #d8dde8) var(--dark, #394356);
-    --ink: var(--light, #262f42) var(--dark, #dfe4ee);
-    --ink2: var(--light, #566078) var(--dark, #a9b3c7);
+    --bg: var(--light, #f0f2ea) var(--dark, #1c2019);
+    --panel: var(--light, #fdfdfb) var(--dark, #262b22);
+    --line: var(--light, #dadfce) var(--dark, #3e4537);
+    --ink: var(--light, #2b3324) var(--dark, #e3e7dc);
+    --ink2: var(--light, #5a644e) var(--dark, #b0b9a4);
 
     /* Bedeutungsfarben, jeweils kräftig und als ruhige Fläche */
-    --acc: var(--light, #3f5688) var(--dark, #a3b8e6);
-    --accbg: var(--light, #dfe5f2) var(--dark, #2e3950);
-    --onacc: var(--light, #ffffff) var(--dark, #18213a);
-    --hero: var(--light, #3f5688) var(--dark, #3a4d7a);
-    --onhero: #e8edf8;
+    --acc: var(--light, #4f6238) var(--dark, #b3c894);
+    --accbg: var(--light, #e2e8d5) var(--dark, #343d2b);
+    --onacc: var(--light, #ffffff) var(--dark, #1d2614);
+    --hero: var(--light, #4f6238) var(--dark, #475733);
+    --onhero: #eef3e4;
     --cue: var(--light, #e8b954) var(--dark, #d9ae5c);
     --cuebg: var(--light, #faf1dc) var(--dark, #373226);
-    --oncue: #262f42;
-    --ok: var(--light, #2c694e) var(--dark, #93cbab);
-    --okbg: var(--light, #e1efe7) var(--dark, #243a32);
+    --oncue: #2b3324;
+    --ok: var(--light, #1f6a63) var(--dark, #8accc2);
+    --okbg: var(--light, #dcefec) var(--dark, #213b38);
     --no: var(--light, #9a4722) var(--dark, #eda987);
     --nobg: var(--light, #f9e9e0) var(--dark, #3e2f29);
     --mid: var(--light, #775810) var(--dark, #dfbd75);
