@@ -28,7 +28,7 @@ FachByte führt Schritt für Schritt durch alle sieben Fragenkomplexe, von den G
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Lernen**           | 65 Lektionen mit Kontrollfragen, Zusammenfassung und interaktiven Elementen                            |
 | **Üben**             | 473 Aufgaben und 333 Karteikarten, mit verteilter Wiederholung (FSRS) und Training für schwache Themen |
-| **Rechnen**          | 20 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
+| **Rechnen**          | 21 Arten von Rechenaufgaben mit Anleitung, Lösungsweg und immer neuen Zahlen                           |
 | **Prüfung**          | 3 Simulationen der ganzen AP1 (90 Minuten, 100 Punkte, offene Aufgaben) und Mini-Prüfungen je Thema    |
 | **Plan**             | Persönlicher Lernplan aus Prüfungsdatum, Lerntagen und Lernzeit                                        |
 | **Wiederholungstag** | Einmal pro Woche alle Themen der gelernten Lektionen schnell durchgehen, mit Kalender-Erinnerung       |
