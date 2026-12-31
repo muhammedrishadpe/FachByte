@@ -12,7 +12,7 @@ Farben machen niemanden schlauer. Belegt sind vor allem Lesbarkeit, klare Hervor
 | Heller Hintergrund      | [Drei Experimente](https://docserv.uni-duesseldorf.de/servlets/DerivateServlet/Derivate-31413): Fehler im Text werden bei dunkler Schrift auf hellem Grund besser gefunden, beim Lesetempo ist das Bild gemischt         | gut                          | Hell ist auf das Lesen abgestimmt, Dunkel bleibt wählbar                 |
 | Schriftgröße            | [Studie mit 104 Personen](https://editingresearch.byu.edu/?p=10398): Lesbarkeit und Verständnis stiegen bis 18 Punkt, der Zeilenabstand war weniger wichtig                                                              | mittel, eine Studie          | Lektionen in 18 px (Handy 17 px) mit Zeilenabstand 1,7                   |
 | Ansprechende Gestaltung | [Metaanalyse](https://ifp.nyu.edu/2020/journal-article-abstracts/s10648-020-09545-x/) mit 28 Artikeln: kleiner Vorteil beim Behalten (0,35) und Übertragen (0,27)                                                        | mittel, klein                | Freundliche, runde Formen, eigene Zeichnungen                            |
-| Kräftige Farben         | [Laborstudie](https://link.springer.com/article/10.1007%2Fs00426-017-0880-8): Gesättigte Farben regen stärker an, Rot mehr als Blau und Grün                                                                             | mittel, Labor statt Lern-App | Geringe Sättigung, Blaugrün als Leitfarbe                                |
+| Kräftige Farben         | [Laborstudie](https://link.springer.com/article/10.1007%2Fs00426-017-0880-8): Gesättigte Farben regen stärker an, Rot mehr als Blau und Grün                                                                             | mittel, Labor statt Lern-App | Geringe Sättigung, gedämpftes Blau als Leitfarbe                         |
 | Rot schadet, Blau hilft | [Metaanalyse](https://pmc.ncbi.nlm.nih.gov/articles/PMC7704521/): nach Korrektur nahe null. [Wiederholung](https://link.springer.com/content/pdf/10.3758/s13423-013-0548-3.pdf) mit 263 Personen: Effekt nicht bestätigt | schwach                      | Kein Versprechen. Der Tonwert für Fehler ist eine Geschmacksentscheidung |
 
 ## Farben
@@ -21,7 +21,7 @@ Alle Farben stehen in [`src/styles/tokens.css`](../src/styles/tokens.css), je ei
 
 | Farbe  | Variable | Bedeutung                                          |
 | ------ | -------- | -------------------------------------------------- |
-| Petrol | `--acc`  | Bedienung und Fortschritt                          |
+| Blau   | `--acc`  | Bedienung und Fortschritt                          |
 | Honig  | `--cue`  | Hier hinschauen: nächster Schritt und Merksätze    |
 | Grün   | `--ok`   | Richtig, erledigt, Prüfungstipp                    |
 | Ton    | `--no`   | Fehler und Warnungen                               |

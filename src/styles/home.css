@@ -54,7 +54,7 @@
   min-height: 168px;
   padding: 24px 92px 24px 28px;
   border-radius: var(--r-l);
-  background: var(--light, var(--acc)) var(--dark, #2f5663);
+  background: var(--hero);
   color: #fff;
 }
 .task.main b {
@@ -62,7 +62,7 @@
 }
 .task.main .k,
 .task.main .m {
-  color: #e3eff1;
+  color: var(--onhero);
   font-size: 15px;
 }
 .go {

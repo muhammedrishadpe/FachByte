@@ -1,7 +1,7 @@
 /* Schriften, Farben und Maße. Farben werden nur hier festgelegt.
 
    Jede Farbe hat genau eine Bedeutung:
-     acc  Petrol   Bedienung und Fortschritt
+     acc  Blau     Bedienung und Fortschritt
      cue  Honig    „hier hinschauen“: nächster Schritt und Merksätze
      ok   Grün     richtig, erledigt, Tipp
      no   Ton      Fehler und Warnung (kein Signalrot) */
@@ -55,19 +55,21 @@
     color-scheme: light dark;
 
     /* Flächen und Text */
-    --bg: var(--light, #edf2f2) var(--dark, #172126);
-    --panel: var(--light, #fcfdfd) var(--dark, #1f2b31);
-    --line: var(--light, #d5dfe0) var(--dark, #35454c);
-    --ink: var(--light, #22343c) var(--dark, #dce5e6);
-    --ink2: var(--light, #51656d) var(--dark, #a5b5ba);
+    --bg: var(--light, #eff1f6) var(--dark, #191e29);
+    --panel: var(--light, #fdfdfe) var(--dark, #222937);
+    --line: var(--light, #d8dde8) var(--dark, #394356);
+    --ink: var(--light, #262f42) var(--dark, #dfe4ee);
+    --ink2: var(--light, #566078) var(--dark, #a9b3c7);
 
     /* Bedeutungsfarben, jeweils kräftig und als ruhige Fläche */
-    --acc: var(--light, #2b6070) var(--dark, #8fc4cf);
-    --accbg: var(--light, #dce9eb) var(--dark, #2a3f48);
-    --onacc: var(--light, #ffffff) var(--dark, #13232a);
+    --acc: var(--light, #3f5688) var(--dark, #a3b8e6);
+    --accbg: var(--light, #dfe5f2) var(--dark, #2e3950);
+    --onacc: var(--light, #ffffff) var(--dark, #18213a);
+    --hero: var(--light, #3f5688) var(--dark, #3a4d7a);
+    --onhero: #e8edf8;
     --cue: var(--light, #e8b954) var(--dark, #d9ae5c);
     --cuebg: var(--light, #faf1dc) var(--dark, #373226);
-    --oncue: #22343c;
+    --oncue: #262f42;
     --ok: var(--light, #2c694e) var(--dark, #93cbab);
     --okbg: var(--light, #e1efe7) var(--dark, #243a32);
     --no: var(--light, #9a4722) var(--dark, #eda987);
